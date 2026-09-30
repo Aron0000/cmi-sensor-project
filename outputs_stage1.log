@@ -133,14 +133,20 @@ imu           7  0.366942  0.642148    2.568594
 thm           5  2.108271  5.789423   10.541356
 tof         320  1.914548  5.242588  612.655471
 
-  [ToF] -1 ('no sensor response') share of all tof cells : 59.404 %
+  [ToF] cells equal to -1 ('no sensor response')   : 57.489 %
+  [ToF] cells NaN (sensor column absent altogether) : 1.915 %
+  [ToF] unusable cells (-1 OR NaN)                  : 59.404 %
   [ToF] valid value range  : min=0  max=249  (documented uncalibrated range 0-254)
   [ToF] valid mean / std   : 108.47 / 63.20
-    sensor tof_1: -1 = 58.770%   valid range [0, 249]  mean=111.75
-    sensor tof_2: -1 = 62.932%   valid range [0, 249]  mean=101.65
-    sensor tof_3: -1 = 60.139%   valid range [0, 249]  mean=105.34
-    sensor tof_4: -1 = 52.344%   valid range [0, 249]  mean=112.38
-    sensor tof_5: -1 = 62.835%   valid range [0, 249]  mean=109.95
+    sensor tof_1: -1 = 57.687%  NaN = 1.083%  unusable = 58.770%   valid range [0, 249]  mean=111.75
+    sensor tof_2: -1 = 61.849%  NaN = 1.083%  unusable = 62.932%   valid range [0, 249]  mean=101.65
+    sensor tof_3: -1 = 59.056%  NaN = 1.083%  unusable = 60.139%   valid range [0, 249]  mean=105.34
+    sensor tof_4: -1 = 51.261%  NaN = 1.083%  unusable = 52.344%   valid range [0, 249]  mean=112.38
+    sensor tof_5: -1 = 57.593%  NaN = 5.243%  unusable = 62.835%   valid range [0, 249]  mean=109.95E:\cmi-detect\stage1_data_understanding.py:491: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  tr["_tof_all_nan"] = np.all(np.isnan(tof_block), axis=1)
+E:\cmi-detect\stage1_data_understanding.py:492: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  tr["_thm_nan"] = tr["thm_1"].isna().to_numpy()
+
 
   sequence-level absence:
     sequences with ANY NaN in acc_x        : 0
@@ -155,6 +161,12 @@ tof         320  1.914548  5.242588  612.655471
         (0.50, 0.75]  :   146 sequences
         (0.75, 1.00]  :    45 sequences
         == 1          :     0 sequences
+    sequences whose ToF block is NaN in >50% of rows   : 96
+    sequences whose thm_1 is NaN in >50% of rows        : 104
+    sequences with BOTH missing (the 'IMU-only' pattern): 96
+    sequences with EITHER missing                       : 104
+
+  [ToF] cell breakdown: NaN=1.9145%  -1=57.4893%  unusable total=59.4039%
 
 ==============================================================================
 8. SENSOR PHYSICAL RANGES  (empirical check of documented units)
@@ -174,7 +186,7 @@ thm_4 568721.0000   27.5591    2.2536   22.3759   23.5583   25.5950   27.7422   
 thm_5 541659.0000   26.6696    2.4384   22.0450   23.0705   24.5566   26.1852   28.5748   32.4513   37.6833
 
   |acc| gravity check : mean=10.013 median=9.927  (static accelerometer at rest should read ~9.807 m/s^2)
-  quaternion |q|      : mean=nan std=nan  (unit quaternion => |q| == 1)
+  quaternion |q|      : mean=1.000000 std=0.00e+00  (unit quaternion => |q| == 1; computed on the 571,253 rows without NaN, True)
   thm temperature     : min=-0.37 max=39.59  mean=27.03  (deg Celsius)
 
 ==============================================================================
@@ -242,30 +254,10 @@ Scratch knee/leg skin                               161          1.975   12328  
 Text on phone                                       640          7.852   58462    10.168      False
 Wave hello                                          478          5.864   34356     5.976      False
 Write name in air                                   477          5.852   31267     5.438      False
-Write name on leg                                   161          1.975   10138     1.763      FalseE:\cmi-detect\stage1_data_understanding.py:637: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+Write name on leg                                   161          1.975   10138     1.763      FalseE:\cmi-detect\stage1_data_understanding.py:675: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
   tr["_acc_mag"] = acc_mag.astype(np.float32)
-E:\cmi-detect\stage1_data_understanding.py:683: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+E:\cmi-detect\stage1_data_understanding.py:723: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
   plt.tight_layout()
-E:\cmi-detect\stage1_data_understanding.py:719: FutureWarning: 
-
-Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `y` variable to `hue` and set `legend=False` for the same effect.
-
-  sns.barplot(x=imb.loc[order, "n_sequences"].values, y=[str(g) for g in order],
-E:\cmi-detect\stage1_data_understanding.py:806: FutureWarning: 
-
-Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
-
-  sns.barplot(x=[str(i) for i in vc.index], y=vc.values, ax=a_, palette="Blues_d")
-E:\cmi-detect\stage1_data_understanding.py:806: FutureWarning: 
-
-Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
-
-  sns.barplot(x=[str(i) for i in vc.index], y=vc.values, ax=a_, palette="Blues_d")
-E:\cmi-detect\stage1_data_understanding.py:806: FutureWarning: 
-
-Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
-
-  sns.barplot(x=[str(i) for i in vc.index], y=vc.values, ax=a_, palette="Blues_d")
 
 
   imbalance ratio (largest/smallest gesture, sequences) : 3.98x
@@ -345,7 +337,7 @@ thm_3_mean     81.000   26.797    3.073    0.000   26.745   27.125   27.462   28
     cols: 336
     n_sequences: 2
     n_subjects: 2
-    missing_cols_vs_train: ['_seq', '_tof_row_all_missing', 'behavior', 'gesture', 'orientation', 'phase', 'sequence_type']
+    missing_cols_vs_train: ['behavior', 'gesture', 'orientation', 'phase', 'sequence_type']
     note: This PUBLIC test.csv is a tiny placeholder; the graded hidden test set contains ~3,500 sequences and is served sequence-by-sequence through the kaggle_evaluation inference API (official competition description).
 
 ==============================================================================

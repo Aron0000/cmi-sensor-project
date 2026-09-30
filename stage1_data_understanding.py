@@ -416,9 +416,12 @@ def main():
     # ---- ToF sentinel -1 statistics
     tof_valid = tof_block.copy()
     tof_valid[tof_valid == -1] = np.nan
-    overall_sentinel = float(np.isnan(tof_valid).mean() * 100)
+    overall_sentinel = float((tof_block == -1).mean() * 100)     # strictly '-1'
+    overall_unusable = float(np.isnan(tof_valid).mean() * 100)   # '-1' OR NaN
     vals = tof_valid[~np.isnan(tof_valid)]
-    print(f"\n  [ToF] -1 ('no sensor response') share of all tof cells : {overall_sentinel:.3f} %")
+    print(f"\n  [ToF] cells equal to -1 ('no sensor response')   : {overall_sentinel:.3f} %")
+    print(f"  [ToF] cells NaN (sensor column absent altogether) : {float(np.isnan(tof_block).mean()*100):.3f} %")
+    print(f"  [ToF] unusable cells (-1 OR NaN)                  : {overall_unusable:.3f} %")
     print(f"  [ToF] valid value range  : min={vals.min():.0f}  max={vals.max():.0f}  "
           f"(documented uncalibrated range 0-254)")
     print(f"  [ToF] valid mean / std   : {vals.mean():.2f} / {vals.std():.2f}")
@@ -428,12 +431,16 @@ def main():
         sub = tr[cc].to_numpy(dtype=np.float32)
         v2 = sub.copy(); v2[v2 == -1] = np.nan
         per_sensor[str(s)] = {
-            "sentinel_pct": round(float(np.isnan(v2).mean() * 100), 4),
+            "sentinel_minus1_pct": round(float((sub == -1).mean() * 100), 4),
+            "nan_pct": round(float(np.isnan(sub).mean() * 100), 4),
+            "unusable_pct": round(float(np.isnan(v2).mean() * 100), 4),
             "valid_min": float(np.nanmin(v2)), "valid_max": float(np.nanmax(v2)),
             "valid_mean": round(float(np.nanmean(v2)), 3),
             "valid_std": round(float(np.nanstd(v2)), 3),
         }
-        print(f"    sensor tof_{s}: -1 = {per_sensor[str(s)]['sentinel_pct']:>6.3f}%   "
+        print(f"    sensor tof_{s}: -1 = {per_sensor[str(s)]['sentinel_minus1_pct']:>6.3f}%  "
+              f"NaN = {per_sensor[str(s)]['nan_pct']:>5.3f}%  "
+              f"unusable = {per_sensor[str(s)]['unusable_pct']:>6.3f}%   "
               f"valid range [{per_sensor[str(s)]['valid_min']:.0f}, {per_sensor[str(s)]['valid_max']:.0f}]  "
               f"mean={per_sensor[str(s)]['valid_mean']:.2f}")
 
@@ -442,6 +449,8 @@ def main():
                      for p in range(64)] for s in range(1, 6)]).reshape(5, 8, 8)
     miss["tof"] = {
         "sentinel_minus1_pct_overall": round(overall_sentinel, 4),
+        "nan_pct_overall": round(float(np.isnan(tof_block).mean() * 100), 4),
+        "unusable_pct_overall": round(overall_unusable, 4),
         "valid_min": int(vals.min()), "valid_max": int(vals.max()),
         "valid_mean": round(float(vals.mean()), 4), "valid_std": round(float(vals.std()), 4),
         "per_sensor": per_sensor,
@@ -478,6 +487,32 @@ def main():
             n = int(((seq_tof_abs_frac > lo) & (seq_tof_abs_frac <= hi)).sum())
             tag = f"({lo:.2f}, {hi:.2f}]"
         print(f"        {tag:<14}: {n:>5} sequences")
+    # ---- modality co-absence: mimics the "IMU-only" half of the hidden test set
+    tr["_tof_all_nan"] = np.all(np.isnan(tof_block), axis=1)
+    tr["_thm_nan"] = tr["thm_1"].isna().to_numpy()
+    gmod = tr.groupby("_seq", observed=True)[["_tof_all_nan", "_thm_nan"]].mean()
+    both = int(((gmod["_tof_all_nan"] > 0.5) & (gmod["_thm_nan"] > 0.5)).sum())
+    either = int(((gmod["_tof_all_nan"] > 0.5) | (gmod["_thm_nan"] > 0.5)).sum())
+    print(f"    sequences whose ToF block is NaN in >50% of rows   : {int((gmod['_tof_all_nan'] > 0.5).sum())}")
+    print(f"    sequences whose thm_1 is NaN in >50% of rows        : {int((gmod['_thm_nan'] > 0.5).sum())}")
+    print(f"    sequences with BOTH missing (the 'IMU-only' pattern): {both}")
+    print(f"    sequences with EITHER missing                       : {either}")
+    miss["modality_co_absence"] = {
+        "sequences_tof_block_mostly_nan": int((gmod["_tof_all_nan"] > 0.5).sum()),
+        "sequences_thm_mostly_nan": int((gmod["_thm_nan"] > 0.5).sum()),
+        "sequences_both_missing": both,
+        "sequences_either_missing": either,
+    }
+    miss["tof_nan_vs_sentinel"] = {
+        "tof_cells_nan_pct": round(float(np.isnan(tof_block).mean() * 100), 4),
+        "tof_cells_equal_minus1_pct": round(overall_sentinel, 4),
+        "tof_cells_nan_or_minus1_pct": round(
+            float(((tof_block == -1) | np.isnan(tof_block)).mean() * 100), 4),
+    }
+    print(f"\n  [ToF] cell breakdown: NaN={miss['tof_nan_vs_sentinel']['tof_cells_nan_pct']:.4f}%  "
+          f"-1={miss['tof_nan_vs_sentinel']['tof_cells_equal_minus1_pct']:.4f}%  "
+          f"unusable total={miss['tof_nan_vs_sentinel']['tof_cells_nan_or_minus1_pct']:.4f}%")
+    tr.drop(columns=["_tof_all_nan", "_thm_nan"], inplace=True)
     M["missingness"] = miss
 
     # =====================================================================
@@ -667,7 +702,9 @@ def main():
         "rows": int(len(te)), "cols": int(te.shape[1]),
         "n_sequences": int(te['sequence_id'].nunique()) if 'sequence_id' in te else None,
         "n_subjects": int(te['subject'].nunique()) if 'subject' in te else None,
-        "missing_cols_vs_train": sorted(set(map(str, tr.columns)) - set(map(str, te.columns)))[:8],
+        "missing_cols_vs_train": sorted(
+            (set(map(str, tr.columns)) - {"_seq", "_tof_row_all_missing", "_acc_mag"})
+            - set(map(str, te.columns))),
         "note": "This PUBLIC test.csv is a tiny placeholder; the graded hidden test set "
                 "contains ~3,500 sequences and is served sequence-by-sequence through the "
                 "kaggle_evaluation inference API (official competition description).",
@@ -719,8 +756,10 @@ def main():
     order = imb.sort_values("n_sequences", ascending=False).index
     colors = ["#d62728" if str(g) in target_gestures else "#1f77b4" for g in order]
     fig, ax = plt.subplots(figsize=(12, 5))
-    sns.barplot(x=imb.loc[order, "n_sequences"].values, y=[str(g) for g in order],
-                palette=colors, ax=ax)
+    ax.barh(range(len(order)), imb.loc[order, "n_sequences"].values, color=colors)
+    ax.set_yticks(range(len(order)))
+    ax.set_yticklabels([str(g) for g in order], fontsize=9)
+    ax.invert_yaxis()
     for i, v in enumerate(imb.loc[order, "n_sequences"].values):
         ax.text(v + 3, i, f"{v}  ({v/len(seq_meta)*100:.1f}%)", va="center", fontsize=8)
     ax.set_xlabel("number of sequences")
@@ -792,9 +831,9 @@ def main():
     # Fig 8: missingness overview ------------------------------------------
     fig, ax = plt.subplots(figsize=(12, 4))
     ordermiss = miss_tbl["nan_or_sentinel_pct"].dropna().sort_values(ascending=False)
-    cols_plot = list(ordermiss.index[:40])
-    vals_plot = [na for na in ordermiss.values[:40]]
-    sns.barplot(x=[str(c) for c in cols_plot], y=vals_plot, ax=ax, color="#e08214")
+    cols_plot = [str(c) for c in ordermiss.index[:40]]
+    vals_plot = ordermiss.values[:40]
+    ax.bar(cols_plot, vals_plot, color="#e08214")
     ax.set_ylabel("% missing (NaN + ToF -1 sentinel)")
     ax.set_title("Fig.8  Top-40 columns by missing rate")
     ax.tick_params(axis="x", rotation=90, labelsize=6)
@@ -806,7 +845,7 @@ def main():
     axes[0].set_title("Fig.9a age (years)")
     for a_, c in zip(axes[1:], ["adult_child", "sex", "handedness"]):
         vc = trd[c].value_counts().sort_index()
-        sns.barplot(x=[str(i) for i in vc.index], y=vc.values, ax=a_, palette="Blues_d")
+        a_.bar([str(i) for i in vc.index], vc.values, color="#4c72b0")
         a_.set_title(f"Fig.9 {c}")
     savefig("fig09_demographics.png")
 
@@ -966,11 +1005,21 @@ def write_report(M: dict, OUT: Path) -> None:
       f"total NaN cells **{mis['total_nan_cells']:,}** = "
       f"**{mis['overall_nan_pct']:.4f}%** of all cells.")
     A(f"- NaN rate by group: " + ", ".join(f"{k}={v:.4f}%" for k, v in mis["by_group_nan_pct"].items()))
-    A(f"- ToF uses the sentinel `-1` for 'no sensor response'. Over all ToF cells, "
-      f"**{mis['tof']['sentinel_minus1_pct_overall']:.3f}%** equal -1.")
+    A(f"- ToF carries **two** distinct kinds of missingness at the same time:")
+    A(f"  - the documented sentinel `-1` ('no sensor response'): "
+      f"**{mis['tof']['sentinel_minus1_pct_overall']:.3f}%** of all 574,945 x 320 ToF cells;")
+    A(f"  - hard NaN (whole ToF column absent for that row): "
+      f"**{mis['tof']['nan_pct_overall']:.3f}%**;")
+    A(f"  - unusable total (-1 OR NaN): **{mis['tof']['unusable_pct_overall']:.3f}%**.")
     for s, v in mis["tof"]["per_sensor"].items():
-        A(f"  - `tof_{s}`: -1 rate {v['sentinel_pct']:.3f}%, valid range "
+        A(f"  - `tof_{s}`: -1 {v['sentinel_minus1_pct']:.3f}% / NaN {v['nan_pct']:.3f}% / "
+          f"unusable {v['unusable_pct']:.3f}%, valid range "
           f"[{v['valid_min']:.0f}, {v['valid_max']:.0f}], mean {v['valid_mean']:.2f}")
+    A(f"- **Modality dropout preview of the hidden test set:** "
+      f"{mis['modality_co_absence']['sequences_both_missing']} sequences lose ToF *and* "
+      f"thermopile together (the 'IMU-only' condition), and "
+      f"{mis['modality_co_absence']['sequences_either_missing']} sequences lose at least one. "
+      f"This must be handled explicitly by any feature pipeline.")
     A(f"- Per-pixel -1 rate varies between **{mis['tof']['per_pixel_min_pct']:.2f}%** and "
       f"**{mis['tof']['per_pixel_max_pct']:.2f}%** - missingness is strongly "
       f"position-dependent (see Fig.1), i.e. it is a structured, not random, artefact.")
@@ -1004,8 +1053,9 @@ def write_report(M: dict, OUT: Path) -> None:
       f"demographics row; {dm['subjects_demographics_not_in_train']} demographics rows have "
       f"no training data.")
     A(f"- Categorical counts: " + "; ".join(f"{k}={v}" for k, v in dm["categorical_columns"].items()))
+    nan_demo = {k: v for k, v in dm["nan_per_column"].items() if v}
     A("- NaN per demographics column: " +
-      ", ".join(f"{k}={v}" for k, v in dm["nan_per_column"].items() if v) or "none")
+      (", ".join(f"{k}={v}" for k, v in nan_demo.items()) if nan_demo else "none (complete table)"))
 
     A("\n## 8. Public test file\n")
     t = M["test_public_sample"]
@@ -1018,4 +1068,10 @@ def write_report(M: dict, OUT: Path) -> None:
     for p in M["figures"]:
         A(f"![{Path(p).name}](figures/{Path(p).name})")
 
-    rep = OUT / "st
+    rep = OUT / "stage1_report.md"
+    rep.write_text("\n".join(L), encoding="utf-8")
+    print(f"  wrote {rep}")
+
+
+if __name__ == "__main__":
+    main()
