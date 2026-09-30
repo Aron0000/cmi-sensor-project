@@ -1,0 +1,376 @@
+E:\cmi-detect\stage1_data_understanding.py:157: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  df["_seq"] = df["sequence_id"].astype(str)
+E:\cmi-detect\stage1_data_understanding.py:295: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  tr["_tof_row_all_missing"] = tof_all_missing_row
+
+==============================================================================
+0. FILE INVENTORY  (size on disk)
+==============================================================================
+  test.csv                               0.203 MB   rows=107
+  test_demographics.csv                  0.000 MB   rows=2
+  train.csv                           1121.546 MB   rows=574,945
+  train_demographics.csv                 0.003 MB   rows=81
+
+==============================================================================
+1. LOAD TRAIN / TEST / DEMOGRAPHICS
+==============================================================================
+[train.csv]
+  reading E:\cmi-detect\cmi-detect-behavior-with-sensor-data\train.csv  (1121.5 MB) ...
+  loaded shape=(574945, 342)  mem=795.3 MB
+[test.csv]
+
+  train shape        : 574,945 rows x 342 cols
+  test  shape        : 107 rows x 336 cols
+  train column groups: id/label=8  imu=7  thm=5  tof=320
+    id_label  :   8 columns
+    imu       :   7 columns
+    thm       :   5 columns
+    tof       : 320 columns
+
+==============================================================================
+2. SCHEMA  (dtypes / first rows)
+==============================================================================
+  category   declared for   8 cols -> dtypes found: ['category', 'str']
+  float32    declared for  12 cols -> dtypes found: ['float32']
+  float32_tof declared for 320 cols -> dtypes found: ['float32']
+  int32      declared for   1 cols -> dtypes found: ['int32']
+
+  first 3 rows (selected columns):
+           row_id sequence_type sequence_id  sequence_counter     subject                     orientation                                  behavior      phase            gesture    acc_x    acc_y    acc_z    rot_w     thm_1     thm_2  tof_1_v0  tof_1_v1  tof_1_v2
+SEQ_000007_000000        Target  SEQ_000007                 0 SUBJ_059520 Seated Lean Non Dom - FACE DOWN Relaxes and moves hand to target location Transition Cheek - pinch skin 6.683594 6.214844 3.355469 0.134399 28.943842 31.822186     131.0     134.0     132.0
+SEQ_000007_000001        Target  SEQ_000007                 1 SUBJ_059520 Seated Lean Non Dom - FACE DOWN Relaxes and moves hand to target location Transition Cheek - pinch skin 6.949219 6.214844 3.125000 0.143494 29.340816 31.874645     130.0     138.0     131.0
+SEQ_000007_000002        Target  SEQ_000007                 2 SUBJ_059520 Seated Lean Non Dom - FACE DOWN Relaxes and moves hand to target location Transition Cheek - pinch skin 5.722656 5.410156 5.421875 0.219055 30.339359 30.935045     137.0     136.0     147.0
+
+==============================================================================
+3. IDENTIFIER / LABEL CARDINALITY
+==============================================================================
+  row_id           unique = 574,945
+  sequence_id      unique = 8,151
+  subject          unique = 81
+  sequence_type    unique = 2
+  orientation      unique = 4
+  behavior         unique = 4
+  phase            unique = 2
+  gesture          unique = 18
+
+  sequence_type values : ['Non-Target', 'Target']
+  phase values         : ['Gesture', 'Transition']
+  orientation values   : 4 -> ['Lie on Back', 'Lie on Side - Non Dominant', 'Seated Lean Non Dom - FACE DOWN'] ...
+
+  behavior (4 unique):
+     - Hand at target location
+     - Moves hand to target location
+     - Performs gesture
+     - Relaxes and moves hand to target location
+
+  gesture (18 unique):
+     - Above ear - pull hair
+     - Cheek - pinch skin
+     - Drink from bottle/cup
+     - Eyebrow - pull hair
+     - Eyelash - pull hair
+     - Feel around in tray and pull out an object
+     - Forehead - pull hairline
+     - Forehead - scratch
+     - Glasses on/off
+     - Neck - pinch skin
+     - Neck - scratch
+     - Pinch knee/leg skin
+     - Pull air toward your face
+     - Scratch knee/leg skin
+     - Text on phone
+     - Wave hello
+     - Write name in air
+     - Write name on leg
+
+==============================================================================
+4. SEQUENCE <-> SUBJECT HIERARCHY
+==============================================================================
+  #sequences                      : 8,151
+  #subjects (train)               : 81
+  rows/sequence                   : {'n': 8151, 'min': 29.0, 'max': 700.0, 'mean': 70.537, 'std': 35.39, 'p01': 43.0, 'p05': 46.0, 'p25': 51.0, 'median': 59.0, 'p75': 78.0, 'p95': 127.0, 'p99': 210.0}
+  sequences/subject               : {'n': 81, 'min': 51.0, 'max': 102.0, 'mean': 100.63, 'std': 7.758, 'p01': 53.4, 'p05': 101.0, 'p25': 102.0, 'median': 102.0, 'p75': 102.0, 'p95': 102.0, 'p99': 102.0}
+  rows/subject                    : {'n': 81, 'min': 4008.0, 'max': 10848.0, 'mean': 7098.086, 'std': 1033.664, 'p01': 4249.6, 'p05': 6027.0, 'p25': 6506.0, 'median': 6954.0, 'p75': 7532.0, 'p95': 8718.0, 'p99': 10484.000000000002}
+  sequences spanning >1 subject   : 0
+  sequences spanning >1 gesture   : 0
+  sequences spanning >1 orientation: 0
+  #distinct `behavior` per sequence: {'n': 8151, 'min': 2.0, 'max': 3.0, 'mean': 3.0, 'std': 0.011, 'p01': 3.0, 'p05': 3.0, 'p25': 3.0, 'median': 3.0, 'p75': 3.0, 'p95': 3.0, 'p99': 3.0}
+  #distinct `phase` per sequence   : {'n': 8151, 'min': 1.0, 'max': 2.0, 'mean': 2.0, 'std': 0.011, 'p01': 2.0, 'p05': 2.0, 'p25': 2.0, 'median': 2.0, 'p75': 2.0, 'p95': 2.0, 'p99': 2.0}
+
+  sequences where sequence_counter is contiguous+unique 0..n-1 : 8,151/8,151 (100.0000%)
+
+==============================================================================
+5. PHASE STRUCTURE INSIDE A SEQUENCE
+==============================================================================
+  rows per phase (whole train): {'Gesture': 255817, 'Transition': 319128}
+  sequences missing >=1 phase     : 1
+  #phases present per sequence    : {'1': 1, '2': 8150}
+    rows in phase Gesture     : mean=    31.4  p25=   30.0  median=   31.0  p75=   32.0  max=     71
+    rows in phase Transition  : mean=    39.2  p25=   21.0  median=   28.0  p75=   46.0  max=    670
+
+==============================================================================
+6. SAMPLING FREQUENCY
+==============================================================================
+  The CSV files contain NO timestamp / time column.
+  Columns present are: ['row_id', 'sequence_type', 'sequence_id', 'sequence_counter', 'subject', 'orientation'] ... (no time column)
+  -> absolute sampling rate (Hz) : NOT DERIVABLE FROM DATA
+  -> what IS measurable: sequence_counter is a strictly ordered per-sequence
+     sample index (0..n-1), so relative sampling intervals are uniform by
+     construction, but their physical duration is unknown.
+
+==============================================================================
+7. MISSINGNESS
+==============================================================================
+  columns with NaN > 0                     : 329 / 342
+  total NaN cells                          : 3,597,807
+  overall NaN rate                         : 1.8297 %
+
+  NaN summarised by column group:
+          count      mean       max         sum
+group                                          
+id/label     11  0.000000  0.000000    0.000000
+imu           7  0.366942  0.642148    2.568594
+thm           5  2.108271  5.789423   10.541356
+tof         320  1.914548  5.242588  612.655471
+
+  [ToF] -1 ('no sensor response') share of all tof cells : 59.404 %
+  [ToF] valid value range  : min=0  max=249  (documented uncalibrated range 0-254)
+  [ToF] valid mean / std   : 108.47 / 63.20
+    sensor tof_1: -1 = 58.770%   valid range [0, 249]  mean=111.75
+    sensor tof_2: -1 = 62.932%   valid range [0, 249]  mean=101.65
+    sensor tof_3: -1 = 60.139%   valid range [0, 249]  mean=105.34
+    sensor tof_4: -1 = 52.344%   valid range [0, 249]  mean=112.38
+    sensor tof_5: -1 = 62.835%   valid range [0, 249]  mean=109.95
+
+  sequence-level absence:
+    sequences with ANY NaN in acc_x        : 0
+    sequences with ANY NaN in thm_1        : 104
+    sequences with thm_1 fully NaN         : 104
+    per-sequence fraction of rows whose 320 ToF pixels are all -1 (binned):
+        == 0          :  6360 sequences
+        (0.00, 0.00]  :     0 sequences
+        (0.00, 0.05]  :   488 sequences
+        (0.05, 0.25]  :   796 sequences
+        (0.25, 0.50]  :   316 sequences
+        (0.50, 0.75]  :   146 sequences
+        (0.75, 1.00]  :    45 sequences
+        == 1          :     0 sequences
+
+==============================================================================
+8. SENSOR PHYSICAL RANGES  (empirical check of documented units)
+==============================================================================
+            count      mean       std       min        1%       25%       50%       75%       99%       max
+acc_x 574945.0000    1.6400    5.7813  -34.5859  -10.0391   -2.9648    2.9727    6.3438   10.4805   46.3281
+acc_y 574945.0000    1.7907    5.0039  -24.4023   -7.7812   -2.1211    0.6953    6.8164   10.0898   27.1836
+acc_z 574945.0000   -0.4598    6.0965  -42.8555  -10.3750   -5.4180   -1.5625    5.1641   10.1875   30.0781
+rot_w 571253.0000    0.3604    0.2257    0.0000    0.0072    0.1802    0.3403    0.5035    0.9095    0.9994
+rot_x 571253.0000   -0.1199    0.4655   -0.9991   -0.9205   -0.4563   -0.1869    0.2046    0.8997    0.9998
+rot_y 571253.0000   -0.0600    0.5430   -0.9997   -0.9468   -0.5115   -0.1126    0.4401    0.9468    0.9995
+rot_z 571253.0000   -0.1883    0.5041   -0.9982   -0.9244   -0.6277   -0.2639    0.2511    0.8641    0.9999
+thm_1 567958.0000   27.0764    3.2319   -0.3704   22.5785   24.7535   26.9823   29.4250   32.6702   38.4577
+thm_2 567307.0000   27.1335    2.9414   21.9588   23.0792   24.5437   26.3543   29.6201   33.3838   37.5783
+thm_3 568473.0000   26.7030    4.1224    0.0000    0.0000   24.6404   26.9563   29.2318   32.3202   37.2950
+thm_4 568721.0000   27.5591    2.2536   22.3759   23.5583   25.5950   27.7422   29.2680   32.7607   39.5884
+thm_5 541659.0000   26.6696    2.4384   22.0450   23.0705   24.5566   26.1852   28.5748   32.4513   37.6833
+
+  |acc| gravity check : mean=10.013 median=9.927  (static accelerometer at rest should read ~9.807 m/s^2)
+  quaternion |q|      : mean=nan std=nan  (unit quaternion => |q| == 1)
+  thm temperature     : min=-0.37 max=39.59  mean=27.03  (deg Celsius)
+
+==============================================================================
+9. LABEL DEFINITION: BFRB target vs non-target
+==============================================================================
+  rows x gesture crosstab of `sequence_type` vs `gesture`:
+gesture        Above ear - pull hair  Cheek - pinch skin  Drink from bottle/cup  Eyebrow - pull hair  Eyelash - pull hair  Feel around in tray and pull out an object  Forehead - pull hairline  Forehead - scratch  Glasses on/off  Neck - pinch skin  Neck - scratch  Pinch knee/leg skin  Pull air toward your face  Scratch knee/leg skin  Text on phone  Wave hello  Write name in air  Write name on leg
+sequence_type                                                                                                                                                                                                                                                                                                                                                                                                 
+Non-Target                         0                   0                  13093                    0                    0                                       17114                         0                   0           13542                  0               0                 9844                      30743                  12328          58462       34356              31267              10138
+Target                         40560               40124                      0                44305                40218                                           0                     40802               40923               0              40507           56619                    0                          0                      0              0           0                  0                  0
+
+  sequence-level crosstab `gesture` x `sequence_type`:
+sequence_type                               Non-Target  Target
+gesture                                                       
+Above ear - pull hair                                0     638
+Cheek - pinch skin                                   0     637
+Drink from bottle/cup                              161       0
+Eyebrow - pull hair                                  0     638
+Eyelash - pull hair                                  0     640
+Feel around in tray and pull out an object         161       0
+Forehead - pull hairline                             0     640
+Forehead - scratch                                   0     640
+Glasses on/off                                     161       0
+Neck - pinch skin                                    0     640
+Neck - scratch                                       0     640
+Pinch knee/leg skin                                161       0
+Pull air toward your face                          477       0
+Scratch knee/leg skin                              161       0
+Text on phone                                      640       0
+Wave hello                                         478       0
+Write name in air                                  477       0
+Write name on leg                                  161       0
+
+  gestures labelled TARGET     (8): ['Above ear - pull hair', 'Cheek - pinch skin', 'Eyebrow - pull hair', 'Eyelash - pull hair', 'Forehead - pull hairline', 'Forehead - scratch', 'Neck - pinch skin', 'Neck - scratch']
+  gestures labelled NON-TARGET (10): ['Drink from bottle/cup', 'Feel around in tray and pull out an object', 'Glasses on/off', 'Pinch knee/leg skin', 'Pull air toward your face', 'Scratch knee/leg skin', 'Text on phone', 'Wave hello', 'Write name in air', 'Write name on leg']
+  gestures appearing under BOTH types: none
+
+  `behavior` x `sequence_type` (rows):
+sequence_type                              Non-Target  Target
+behavior                                                     
+Hand at target location                         39308   55865
+Moves hand to target location                   65085   91389
+Performs gesture                                97765  158052
+Relaxes and moves hand to target location       28729   38752
+
+==============================================================================
+10. CLASS IMBALANCE
+==============================================================================
+                                            n_sequences  pct_sequences  n_rows  pct_rows  is_target
+gesture                                                                                            
+Above ear - pull hair                               638          7.827   40560     7.055       True
+Cheek - pinch skin                                  637          7.815   40124     6.979       True
+Drink from bottle/cup                               161          1.975   13093     2.277      False
+Eyebrow - pull hair                                 638          7.827   44305     7.706       True
+Eyelash - pull hair                                 640          7.852   40218     6.995       True
+Feel around in tray and pull out an object          161          1.975   17114     2.977      False
+Forehead - pull hairline                            640          7.852   40802     7.097       True
+Forehead - scratch                                  640          7.852   40923     7.118       True
+Glasses on/off                                      161          1.975   13542     2.355      False
+Neck - pinch skin                                   640          7.852   40507     7.045       True
+Neck - scratch                                      640          7.852   56619     9.848       True
+Pinch knee/leg skin                                 161          1.975    9844     1.712      False
+Pull air toward your face                           477          5.852   30743     5.347      False
+Scratch knee/leg skin                               161          1.975   12328     2.144      False
+Text on phone                                       640          7.852   58462    10.168      False
+Wave hello                                          478          5.864   34356     5.976      False
+Write name in air                                   477          5.852   31267     5.438      False
+Write name on leg                                   161          1.975   10138     1.763      FalseE:\cmi-detect\stage1_data_understanding.py:637: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  tr["_acc_mag"] = acc_mag.astype(np.float32)
+E:\cmi-detect\stage1_data_understanding.py:683: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  plt.tight_layout()
+E:\cmi-detect\stage1_data_understanding.py:719: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `y` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(x=imb.loc[order, "n_sequences"].values, y=[str(g) for g in order],
+E:\cmi-detect\stage1_data_understanding.py:806: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(x=[str(i) for i in vc.index], y=vc.values, ax=a_, palette="Blues_d")
+E:\cmi-detect\stage1_data_understanding.py:806: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(x=[str(i) for i in vc.index], y=vc.values, ax=a_, palette="Blues_d")
+E:\cmi-detect\stage1_data_understanding.py:806: FutureWarning: 
+
+Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
+
+  sns.barplot(x=[str(i) for i in vc.index], y=vc.values, ax=a_, palette="Blues_d")
+
+
+  imbalance ratio (largest/smallest gesture, sequences) : 3.98x
+  Target vs Non-target sequence counts                 : {'Target': 5113, 'Non-Target': 3038}
+  imbalance ratio Target/Non-target                     : 1.683x
+
+  sequence length by gesture (shows why rows != sequences):
+                                            count    mean    std  min  max
+gesture                                                                   
+Above ear - pull hair                         638   63.57  19.52   38  191
+Cheek - pinch skin                            637   62.99  23.22   38  302
+Drink from bottle/cup                         161   81.32  29.39   34  176
+Eyebrow - pull hair                           638   69.44  36.65   34  371
+Eyelash - pull hair                           640   62.84  18.86   39  200
+Feel around in tray and pull out an object    161  106.30  52.26   50  322
+Forehead - pull hairline                      640   63.75  19.32   35  190
+Forehead - scratch                            640   63.94  21.19   36  245
+Glasses on/off                                161   84.11  41.04   43  293
+Neck - pinch skin                             640   63.29  21.34   39  234
+Neck - scratch                                640   88.47  73.30   41  700
+Pinch knee/leg skin                           161   61.14  18.04   35  133
+Pull air toward your face                     477   64.45  19.26   36  188
+Scratch knee/leg skin                         161   76.57  37.41   42  229
+Text on phone                                 640   91.35  43.44   29  390
+Wave hello                                    478   71.87  28.97   34  230
+Write name in air                             477   65.55  26.81   39  374
+Write name on leg                             161   62.97  17.63   42  123
+
+==============================================================================
+11. DEMOGRAPHICS
+==============================================================================
+  train_demographics: 81 subjects x 8 cols
+  subjects in train.csv not in demographics : 0
+  subjects in demographics not in train.csv : 0
+  test.csv subjects: ['SUBJ_016452', 'SUBJ_055840']   (rows=107)
+  subjects appearing in BOTH train and test  : 0
+
+  train_demographics head:
+    subject  adult_child  age  sex  handedness  height_cm  shoulder_to_wrist_cm  elbow_to_wrist_cm
+SUBJ_000206            1   41    1           1      172.0                    50               25.0
+SUBJ_001430            0   11    0           1      167.0                    51               27.0
+SUBJ_002923            1   28    1           0      164.0                    54               26.0
+
+  numeric description:
+                        count     mean      std      min      25%      50%      75%      max
+adult_child             81.00     0.52     0.50     0.00     0.00     1.00     1.00     1.00
+age                     81.00    21.81    10.29    10.00    13.00    22.00    27.00    53.00
+sex                     81.00     0.62     0.49     0.00     0.00     1.00     1.00     1.00
+handedness              81.00     0.88     0.33     0.00     1.00     1.00     1.00     1.00
+height_cm               81.00   167.99    10.61   135.00   163.00   170.00   174.00   190.50
+shoulder_to_wrist_cm    81.00    51.58     4.89    41.00    49.00    52.00    55.00    71.00
+elbow_to_wrist_cm       81.00    25.47     3.03    18.00    24.00    25.00    27.00    44.00
+
+  categorical counts:
+    adult_child: {'1': 42, '0': 39}
+    sex: {'1': 50, '0': 31}
+    handedness: {'1': 71, '0': 10}
+  NaN per demographics column: {'subject': 0, 'adult_child': 0, 'age': 0, 'sex': 0, 'handedness': 0, 'height_cm': 0, 'shoulder_to_wrist_cm': 0, 'elbow_to_wrist_cm': 0}
+
+==============================================================================
+12. BETWEEN-SUBJECT VARIABILITY  (motivates per-subject normalisation)
+==============================================================================
+                count     mean      std      min      25%      50%      75%      max
+acc_x_mean     81.000    1.608    1.644   -2.758    1.445    1.959    2.630    3.623
+acc_y_mean     81.000    1.824    0.977   -2.288    1.296    1.892    2.390    3.925
+acc_z_mean     81.000   -0.498    1.008   -3.185   -1.294   -0.400    0.263    1.327
+acc_mag_mean   81.000   10.015    0.095    9.796    9.954   10.010   10.047   10.523
+thm_1_mean     81.000   26.998    2.393    6.577   26.824   27.200   27.540   28.978
+thm_3_mean     81.000   26.797    3.073    0.000   26.745   27.125   27.462   28.734
+
+==============================================================================
+13. TEST SET INSPECTION (public sample)
+==============================================================================
+  test.csv rows: 107   cols: 336
+  test.csv columns missing vs train: ['_seq', '_tof_row_all_missing', 'behavior', 'gesture', 'orientation', 'phase']
+    rows: 107
+    cols: 336
+    n_sequences: 2
+    n_subjects: 2
+    missing_cols_vs_train: ['_seq', '_tof_row_all_missing', 'behavior', 'gesture', 'orientation', 'phase', 'sequence_type']
+    note: This PUBLIC test.csv is a tiny placeholder; the graded hidden test set contains ~3,500 sequences and is served sequence-by-sequence through the kaggle_evaluation inference API (official competition description).
+
+==============================================================================
+14. FIGURES
+==============================================================================
+  saved E:\cmi-detect\outputs\stage1\figures\fig01_tof_missing_map.png
+  saved E:\cmi-detect\outputs\stage1\figures\fig02_sequence_length.png
+  saved E:\cmi-detect\outputs\stage1\figures\fig03_class_distribution.png
+  saved E:\cmi-detect\outputs\stage1\figures\fig04_subject_distribution.png
+  saved E:\cmi-detect\outputs\stage1\figures\fig05_imu_thm_distributions.png
+  saved E:\cmi-detect\outputs\stage1\figures\fig06_physical_consistency.png
+  saved E:\cmi-detect\outputs\stage1\figures\fig07_mean_tof_per_gesture.png
+  saved E:\cmi-detect\outputs\stage1\figures\fig08_missingness_top40.png
+  saved E:\cmi-detect\outputs\stage1\figures\fig09_demographics.png
+  saved E:\cmi-detect\outputs\stage1\figures\fig10_example_sequence.png
+
+==============================================================================
+15. PERSIST ARTIFACTS
+==============================================================================
+  wrote E:\cmi-detect\outputs\stage1\train_sequence_index.csv  (8,151 rows)
+  wrote E:\cmi-detect\outputs\stage1\stage1_metrics.json
+  wrote E:\cmi-detect\outputs\stage1\train_cache.parquet (123.7 MB) - fast cache for stages 2/3
+  wrote E:\cmi-detect\outputs\stage1\stage1_report.md
+
+==============================================================================
+STAGE 1 COMPLETE
+==============================================================================
+  artifacts -> E:\cmi-detect\outputs\stage1
