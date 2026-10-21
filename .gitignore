@@ -1,0 +1,16 @@
+# ---- Large data / model artifacts (never commit) ----
+outputs/
+cmi-detect-behavior-with-sensor-data/train.csv
+cmi-detect-behavior-with-sensor-data/test.csv
+cmi-detect-behavior-with-sensor-data/train_demographics.csv
+
+# ---- Python ----
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
