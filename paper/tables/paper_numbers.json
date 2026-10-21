@@ -1,0 +1,98 @@
+{
+  "metrics": {
+    "baseline": {
+      "h_f1": 0.8745812555082102,
+      "binary": 0.9957763475462591,
+      "macro9": 0.7533861634701613,
+      "bfrb8": 0.723441786845108,
+      "macro18": 0.8127911275297818,
+      "acc": 0.7969044922612306
+    },
+    "argmax_final": {
+      "h_f1": 0.8719695615451643,
+      "binary": 0.9931534434152235,
+      "macro9": 0.750785679675105,
+      "bfrb8": 0.7210595857096357,
+      "macro18": 0.8183585181262029,
+      "acc": 0.7980369950924877
+    },
+    "final": {
+      "h_f1": 0.9079150534784216,
+      "binary": 0.9977933801404213,
+      "macro9": 0.8180367268164219,
+      "bfrb8": 0.7957555310378197,
+      "macro18": 0.8794487589142995,
+      "acc": 0.8591921479803699
+    }
+  },
+  "cap_search": {
+    "6": 0.784607,
+    "7": 0.84546,
+    "8": 0.903942,
+    "9": 0.894319,
+    "10": 0.888894,
+    "12": 0.879599
+  },
+  "exact": 0.907915,
+  "argmax": 0.87197,
+  "per_member_argmax": {
+    "cnn_hier": 0.864531,
+    "m42": 0.853902,
+    "m43": 0.852614,
+    "m44": 0.855911,
+    "tf42": 0.835227,
+    "gbt_s": 0.831055
+  },
+  "per_member_quota": {
+    "cnn_hier": 0.8957,
+    "m42": 0.886241,
+    "m43": 0.886392,
+    "m44": 0.884876,
+    "tf42": 0.861752,
+    "gbt_s": 0.838071
+  },
+  "loo": {
+    "cnn_hier": 0.893765,
+    "m43": 0.905062,
+    "gbt_s": 0.901255,
+    "m44": 0.907469,
+    "tf42": 0.904706,
+    "m42": 0.907291
+  },
+  "placebo_mean": 0.74291,
+  "placebo_std": 0.051528,
+  "per_fold_baseline": [
+    0.896029,
+    0.874515,
+    0.854948,
+    0.883071,
+    0.863197
+  ],
+  "per_fold_final": [
+    0.932247,
+    0.894713,
+    0.892722,
+    0.915236,
+    0.904319
+  ],
+  "quota": {
+    "Above ear - pull hair": 8,
+    "Cheek - pinch skin": 8,
+    "Drink from bottle/cup": 2,
+    "Eyebrow - pull hair": 8,
+    "Eyelash - pull hair": 8,
+    "Feel around in tray and pull out an object": 2,
+    "Forehead - pull hairline": 8,
+    "Forehead - scratch": 8,
+    "Glasses on/off": 2,
+    "Neck - pinch skin": 8,
+    "Neck - scratch": 8,
+    "Pinch knee/leg skin": 2,
+    "Pull air toward your face": 6,
+    "Scratch knee/leg skin": 2,
+    "Text on phone": 8,
+    "Wave hello": 6,
+    "Write name in air": 6,
+    "Write name on leg": 2
+  }
+}

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>ICLR preview</title>
+
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[
+        {left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+
+<style>
+@page { size: letter; margin: 1.0in 1.5in; }
+html { -webkit-print-color-adjust: exact; }
+body { font-family: "Times New Roman", Times, serif; font-size: 10pt;
+       line-height: 1.1; width: 5.5in; margin: 0 auto; color: #000;
+       text-align: justify; hyphens: auto; }
+/* ICLR: 17pt small-caps title, left aligned; bold author names */
+.title { font-size: 17pt; font-weight: bold; font-variant: small-caps;
+         text-align: left; line-height: 1.15; margin-bottom: 0.08in; }
+.author { text-align: center; font-weight: bold; }
+.affil { text-align: center; font-size: 9pt; margin-bottom: 0.12in; }
+/* ICLR: headings are small caps -- first level 12pt, second level 10pt;
+   one line space before / half line after (11pt baseline) */
+h2 { font-size: 12pt; font-variant: small-caps; font-weight: bold;
+     margin: 0.153in 0 0.055in 0; text-align: left; letter-spacing: 0.02em; }
+h3 { font-size: 10pt; font-variant: small-caps; font-weight: bold;
+     margin: 0.076in 0 0.045in 0; text-align: left; letter-spacing: 0.02em; }
+/* ICLR: abstract indented 1/2 inch on both sides, 10pt on 11pt baselines */
+.abstract { width: 4.5in; margin: 0.18in auto 0.14in auto;
+            font-size: 10pt; line-height: 1.1; }
+.abslabel { display: block; text-align: center; font-variant: small-caps;
+            font-size: 12pt; font-weight: bold; margin-bottom: 0.06in; }
+/* ICLR 2026: paragraphs separated by 1/2 line space (11pt/2 = 5.5pt),
+   no first-line indentation. */
+p { margin: 0 0 5.5pt 0; text-indent: 0; }
+h2 + p, h3 + p, .cap + p, .float + p { margin-top: 0; }
+sup.fn { font-size: 7.5pt; color: #444; }
+.float { margin: 0.07in 0 0.05in 0; text-align: center;
+         page-break-inside: avoid; }
+.float img { display: block; margin: 0 auto; }
+.cap { font-size: 9pt; text-align: left; margin: 0.024in auto;
+       width: 5.5in; line-height: 1.2; }
+table { border-collapse: collapse; margin: 0.015in auto;
+        font-size: 9pt; }
+th { border-top: 0.8pt solid #000; border-bottom: 0.4pt solid #000;
+     padding: 1.5pt 5pt; font-weight: bold; text-align: left; }
+td { padding: 0.8pt 5pt; }
+tbody tr:last-child td { border-bottom: 0.8pt solid #000; }
+.eq { text-align: center; margin: 0.10in 0; }
+.algbody { font-size: 9pt; text-align: left; border-top: 0.8pt solid #000;
+           border-bottom: 0.8pt solid #000; padding: 4pt 6pt; margin: 0.05in auto;
+           width: 5.5in; }
+ol { margin: 0.04in 0 0.06in 0; padding-left: 0.22in; }
+ul.refs { font-size: 9pt; padding-left: 0.25in; text-align: left;
+          list-style: none; }
+ul.refs li { margin-bottom: 3pt; text-indent: -0.25in; }
+ul.elist, ol.elist { margin: 0.04in 0 0.08in 0.28in; padding-left: 0.12in; }
+ul.elist li, ol.elist li { margin-bottom: 2.5pt; text-align: justify; }
+a.cite { color: #000; text-decoration: none; }
+code { font-family: "Courier New", monospace; font-size: 9pt; }
+.katex { font-size: 1.05em; }
+</style></head>
+<body>
+<p>  </p>
+<div class="title">OriOT: Orientation-Aware Optimal-Transport Decoding for Protocol-Driven Sensor-Based Behavior Recognition</div><div class="author">LI Huanrong</div><div class="affil">City University of Hong Kong, Hong Kong SAR, China</div>
+<p>  </p>
+<p>  </p>
+<div class="abstract"><span class="abslabel">Abstract</span> Per-row argmax is optimal for accuracy but not for the macro-averaged Hierarchical F1 (H-F1) of the CMI benchmark, where much of the remaining error is a <i>decoding</i> failure that group-level constraints can recover — and on this benchmark those constraints are supplied by the acquisition protocol. We cast constrained decoding as one balanced assignment per subject over a <i>slot multiset</i> and study two slot structures. <b>Quota-OT</b> replicates each gesture by its exact protocol quota and lifts H-F1 from $0.8720$ to $0.9079$, but fixes only <i>how many</i> sequences each class receives, not <i>which</i>. We therefore quantify the finer structure of the protocol — $3{,}947$ of the $4{,}000$ realised (subject, gesture, posture) triples contain <b>exactly two</b> sequences — and show that the posture, although absent from the released test file, is predictable from the IMU signal alone at <b>92.84%</b> out-of-fold accuracy via quaternion rotation of the measured acceleration. <b>OriOT</b> decodes over the realised (gesture, posture) slots with cost $-\log P_{\text{gesture}} - \lambda\log
+P_{\text{posture}}$. Soft fusion is the load-bearing choice: because posture enters as a likelihood term rather than a hard partition, OriOT with a 92.84%-accurate posture model attains H-F1 $\mathbf{0.9416}$ (bootstrap 95% CI $[0.9301, 0.9524]$) against $0.9436$ for hard bucketing given the <i>oracle</i> posture. All decoders consume the <i>same</i> fixed posterior, so only the decoder changes: OriOT improves all 8 BFRB classes by $+0.043$ to $+0.106$ F1 over Quota-OT and wins $5/5$ folds ($t = 11.93$, $p = 2.8\times10^{-4}$; paired bootstrap $\Delta = +0.0337$, 95% CI $[0.0280, 0.0394]$) at about $8\,\mu$s per sequence, while re-fitting the blend weights moves the result by $-0.0002$. </div>
+<p>  </p>
+<p>  </p>
+<h2>1. Introduction</h2>
+<p> </p>
+<p>Body-focused repetitive behaviors (BFRBs) such as hair pulling and skin picking are clinically significant and are conventionally assessed by unreliable self-report. The CMI <i>Detect Behavior with Sensor Data</i> benchmark <sup class="fn">[https://www.kaggle.com/competitions/cmi-detect-behavior-with-sensor-data]</sup> reframes the problem as supervised sequence classification over wrist-worn IMU, thermopile and time-of-flight recordings (<a class="cite" href="#ref-chen2021deep">Chen et al., 2021</a>; <a class="cite" href="#ref-fawaz2019deep">Ismail Fawaz et al., 2019</a>), scored by a hierarchical F1 (H-F1) averaging a binary Target/Non-Target F1 with a nine-class macro F1.</p>
+<p>The macro term is where the difficulty lives: our ensemble already reaches a binary F1 of $0.9932$ — effectively saturated — while the nine-class macro F1 is only $0.751$; essentially all remaining headroom is in resolving <i>which</i> BFRB occurred, and argmax is not the decision rule that recovers it.</p>
+<p>The competition winner already exploited part of this: it used the fixed (gesture, orientation) design with a Hungarian assignment under per-label <i>upper bounds</i>. Section 4.3 shows that the bound can be tightened to an <i>exact</i> equality — the protocol fixes the per-subject gesture multiset completely — and that doing so (<b>Quota-OT</b>) already raises H-F1 from $0.8720$ to $0.9079$. That gain is large but quickly exhausted: exact quotas pin down <i>how many</i> sequences each class receives and say nothing about <i>which</i> sequence goes where, so what remains is a pure within-class assignment problem.</p>
+<p>The contribution of this paper is to carry the constraint one level down, to the (gesture, posture) cell at which the protocol actually operates, while facing the fact that <b>the posture is unavailable at test time</b>. Two obstacles must be cleared first, and clearing them is half the paper: the cell-level prior must be shown to be real (Section 4.2), and the posture must be shown to be recoverable from a signal the test file actually contains (Section 4.4).</p>
+<p>  </p>
+<p class="par"><b>Contributions.</b>   </p>
+<ol class="elist"><li> <b>One formulation, two decoders.</b> Protocol-driven decoding as a single balanced assignment per subject over a <i>slot multiset</i> (Section 4.1), making Quota-OT and OriOT one algorithm with different slot structures and their comparison a controlled experiment on one shared posterior. </li><li> <b>Quota-OT: exact-quota gesture decoding.</b> Tightening the winner's per-label upper bound to an exact equality, with the quota derived from the released data and re-deriving identically in $5/5$ folds; H-F1 $0.8720 \to 0.9079$. </li><li> <b>The cell-level structural prior, quantified.</b> $3{,}947$ of $4{,}000$ realised (subject, gesture, posture) triples contain exactly 2 sequences and 53 contain 1; every complete subject realises exactly 51 of the $18\times4=72$ candidate pairs (Table A3, Figure A1). </li><li> <b>Posture is decodable from the signal the test file does provide:</b> a 46-feature LightGBM on the gravity vector obtained by quaternion rotation of the measured acceleration reaches $92.84\%$ out-of-fold accuracy, using only channels present in the released test set. </li><li> <b>OriOT, a soft-fusion decoder:</b> the same assignment over (gesture, posture) slots with cost $-\log P_{g} - \lambda \log P_{o}$, posture entering as evidence rather than as a hard partition, so posture errors are absorbed by the gesture likelihood instead of corrupting the constraint. </li><li> <b>A credibility-checked evaluation:</b> nestedly chosen $\lambda$, blend weights frozen across decoders, paired subject-level bootstrap, sensitivity curves, oracle comparisons, and an explicit statement of what a local cross-validation number does and does not imply about the leaderboard. </li></ol>
+<p>  </p>
+<p>The main text carries the figures and tables the argument depends on; the appendix holds only supplementary reference material: dataset and ToF-missingness detail (Appendix A), ensemble members and the weight-fitting control (Appendix B), the cell-level structural prior (Appendix C), per-class and significance results (Appendix D), and robustness to a mis-specified slot multiset (Appendix E).</p>
+<p>  </p>
+<h2>2. Related Work</h2>
+<p> </p>
+<p>  </p>
+<p class="par"><b>Constrained and structured decoding.</b>  Cardinality-constrained structured prediction has a long history (<a class="cite" href="#ref-tsochantaridis2005">Tsochantaridis et al., 2005</a>); with per-row-decomposable costs and exact column marginals the problem reduces to a balanced linear assignment with an exact Hungarian solution (<a class="cite" href="#ref-kuhn1955">Kuhn, 1955</a>). Differentiable relaxations (<a class="cite" href="#ref-niculae2018sparsemap">Niculae et al., 2018</a>; <a class="cite" href="#ref-mensch2018ddp">Mensch and Blondel, 2018</a>) and structured losses such as the Wasserstein loss (<a class="cite" href="#ref-frogner2015wasserstein">Frogner et al., 2015</a>) fold the constraint into <i>training</i>. We do the opposite: the posterior is frozen and the constraint is imposed at <i>decoding</i> time, where it is satisfied exactly and at no training cost. Within this benchmark, the winning team used the fixed (gesture, orientation) design with a Hungarian assignment under per-label upper bounds, and several top-10 teams used related subject-level constraints, so assignment decoding as such is <i>not</i> our claim. The claims are the quantified <i>exactness</i> of the structural prior (upper bounds tightened to equalities), the recovery of the missing posture variable from the IMU signal alone, and the soft-fusion mechanism that makes a cell-level constraint usable when the posture is <i>predicted</i> rather than observed.</p>
+<p>  </p>
+<p class="par"><b>Optimal transport with exact marginals.</b>  Entropy-regularised transport (<a class="cite" href="#ref-cuturi2013">Cuturi, 2013</a>; <a class="cite" href="#ref-peyre2019">Peyré and Cuturi, 2019</a>) relaxes the marginal constraints and returns an approximate coupling, and Sinkhorn-type algorithms have been extended to constrained (<a class="cite" href="#ref-tang2025sinkhorn">Tang et al., 2025</a>) and time-series (<a class="cite" href="#ref-wang2025otimpute">Wang et al., 2025</a>) settings. None of that machinery is needed here: the slot multiset pins the column marginals to small integers, so the problem is a <i>balanced</i> assignment solved exactly by the Hungarian algorithm (<a class="cite" href="#ref-kuhn1955">Kuhn, 1955</a>) in $O(N_s^3)$ — no regularisation parameter, no relaxation gap, no convergence check — which is the sense in which ``optimal transport'' is meant here and what makes the decoder a drop-in replacement for argmax.</p>
+<p>  </p>
+<p class="par"><b>Posture and orientation estimation.</b>  Recovering device attitude from inertial data is classical (<a class="cite" href="#ref-madgwick2010">Madgwick, 2010</a>). We need no such machinery: the corpus ships per-sample quaternions, so the gravity direction in the world frame is a closed-form rotation of the measured acceleration (Section 4.4).</p>
+<p>  </p>
+<p class="par"><b>Sensor backbones and ensembling.</b>  The members come from the convolutional and attention families standard in sensor time-series classification (<a class="cite" href="#ref-nie2023patchtst">Nie et al., 2023</a>; <a class="cite" href="#ref-wu2023timesnet">Wu et al., 2023</a>; <a class="cite" href="#ref-luo2024moderntcn">Luo and Wang, 2024</a>) plus a gradient-boosted model on sequence statistics, combined by a probability average (<a class="cite" href="#ref-huang2017snapshot">Huang et al., 2017</a>). Nothing here depends on which backbones are used: Section 4.6 fixes the posterior once and every decoder consumes the same matrix, so the contribution is orthogonal to backbone engineering (<a class="cite" href="#ref-chen2021deep">Chen et al., 2021</a>; <a class="cite" href="#ref-fawaz2019deep">Ismail Fawaz et al., 2019</a>).</p>
+<p>  </p>
+<p class="par"><b>Class imbalance, calibration and macro-metric remedies.</b>  Class-prior logit correction (<a class="cite" href="#ref-menon2021">Menon et al., 2021</a>), parametric reweighting (<a class="cite" href="#ref-cui2021">Cui et al., 2021</a>) and the broader imbalance literature (<a class="cite" href="#ref-he2009learning">He and Garcia, 2009</a>) address the macro term through the <i>model</i> rather than the decoder; under our protocol the standard logit correction produced no improvement ($0.8720$, identical to argmax), which locates the bottleneck in group-level structure. Our decoder does depend on calibration (<a class="cite" href="#ref-guo2017calibration">Guo et al., 2017</a>), since it consumes relative log-probability differences, but a <i>uniform</i> rescaling of the cost changes no argmin, so the decoder is invariant to that form of miscalibration, verified numerically in Section 5.3.</p>
+<p>  </p>
+<h2>3. Problem Formulation and Metric</h2>
+<p> </p>
+<p>Sequences are grouped by subject $s \in \mathcal{S}$, contributing $N_s$ sequences each; a model produces a posterior $P_i \in \Delta^{K-1}$ over $K=18$ gesture classes and the posture model produces $P^{o}_i \in \Delta^{3}$ over $O=4$ postures per sequence $i$, decoded conventionally by $\hat{y}_i = \arg\max_g P_{i,g}$. The official metric is </p>
+<div class="eq">$$\mathrm{H\text{-}F1} = \tfrac{1}{2}\,F_1^{\mathrm{binary}} + \tfrac{1}{2}\,F_1^{\mathrm{macro}(9)},$$</div>
+<p> where $F_1^{\mathrm{binary}}$ collapses labels to Target (8 BFRB classes) versus Non-Target (10 classes) and $F_1^{\mathrm{macro}(9)}$ averages per-class F1 over the 8 BFRB classes plus a collapsed <code>non_target</code> class. Our metric implementation agrees with two independent recomputations to within $10^{-9}$ on every prediction set reported here.</p>
+<p>  </p>
+<h2>4. Method</h2>
+<p> </p>
+<p>  </p>
+<div class="float fig"><img src="figures/fig4_1_overview.png" style="width:3.410in"><div class="cap"><b>Figure 1</b> Overview of the decoding framework. One subject's $N_s$ sequences are scored by a six-member ensemble to give an $N_s\times18$ gesture posterior and by the posture model to give an $N_s\times4$ posture posterior. A <i>slot multiset</i> of exactly $N_s$ slots is built from the acquisition protocol — Quota-OT: one slot per protocol repetition of each gesture; OriOT: one slot per repetition of each realised (gesture, posture) pair — with cost $-\log P_{i,g}$ or $-\log P_{i,g}-\lambda\log P^{o}_{i,o}$, and one Hungarian solve returns the assignment. Right: decoded composition for one subject — argmax mis-allocates whole classes; the constrained decoders recover it.</div></div>
+<p>  </p>
+<p>  </p>
+<h3>4.1 Constrained assignment decoding over a slot multiset</h3>
+<p> </p>
+<p>All three decoders compared here are instances of one formulation (Figure 1). Fix a subject $s$ with row index set $\mathcal{I}_s$, $|\mathcal{I}_s| = N_s$, and a gesture posterior $P_i \in \Delta^{K-1}$ over the $K = 18$ classes for every $i \in \mathcal{I}_s$. A <i>slot multiset</i> $\mathcal{M}_s = \{m_1,\dots,m_{N_s}\}$ is a multiset of exactly $N_s$ slots in which each slot $m$ carries a gesture label $g(m)$ and, optionally, a posture label $o(m)$; it encodes everything the decoder is permitted to assume about the composition of that subject's block. Given a per-row, per-slot cost $C_{i,m}$, the decoder returns the bijection $\pi : \mathcal{I}_s \to
+\mathcal{M}_s$ minimising </p>
+<div class="eq">$$\sum_{i \in \mathcal{I}_s} C_{i, \pi(i)} ,$$</div>
+<p> a balanced linear assignment solved exactly by the Hungarian algorithm (<a class="cite" href="#ref-kuhn1955">Kuhn, 1955</a>) in $O(N_s^3)$. Because every slot must be filled exactly once, the column marginals are fixed by construction: the protocol enters as an <i>equality</i> constraint, so there is no Lagrange multiplier to tune, no relaxation gap, and no trade-off between fit and constraint satisfaction. Exactly two choices determine a decoder — <b>which</b> slot multiset is used and <b>what</b> the cost is; Table 1 places the three decoders we evaluate in that design space. All decode the identical posterior of Section 4.6 under identical folds, making Section 6 a controlled comparison of the decoder alone.</p>
+<p>  </p>
+<div class="float tab"><div class="cap"><b>Table 1</b> The three decoders as instances of Eq. (2).</div><table><thead><tr><th>Decoder</th><th>Slot multiset $\mathcal{M}_s$  </th><th>Cost $C_{i,m}$  </th></tr></thead><tbody><tr><td>Argmax</td><td>none (rows decoded independently)</td><td>  $-\log P_{i,g}$, no coupling</td></tr><tr><td>Quota-OT (Sec. 4.3)</td><td>  $q_g$ copies of gesture $g$  </td><td>  $-\log P_{i,g(m)}$  </td></tr><tr><td>OriOT (Sec. 4.5)</td><td>  $c_{go}$ copies of pair $(g,o)$  </td><td>  $-\log P_{i,g(m)} - \lambda\log P^{o}_{i,o(m)}$  </td></tr></tbody></table></div>
+<p>  </p>
+<p>  </p>
+<h3>4.2 Structural prior in the acquisition protocol</h3>
+<p> </p>
+<p>Every subject performs the same 18 gestures a fixed number of times — eight instances each of the 8 BFRB classes and <i>Text on phone</i>, six each of three further gestures, two each of the remaining six (102 in total; Table A3, Appendix C) — and the repetitions are split across the realised postures almost perfectly regularly.</p>
+<p>The cell counts are equally rigid: $3{,}947$ of the $4{,}000$ realised (subject, gesture, posture) triples contain exactly two sequences and $53$ contain one (summing to $7{,}947$), and every complete subject realises exactly 51 of the $18\times4=72$ candidate pairs (Appendix C). Two properties make the prior usable at inference: it belongs to the protocol rather than to a split (re-deriving both the quota and the realised-pair set from the training portion of each fold reproduces them identically in $5/5$ folds), and applying the quota requires only $N_s$ whereas the cell-level prior additionally requires the <i>posture</i>, which the released test file does not contain — Section 4.4 shows it can be predicted, and Section 4.5 how to use the prediction without betting the decoder on it.</p>
+<p>  </p>
+<h3>4.3 Quota-OT: gesture-level slots</h3>
+<p> </p>
+<p>The protocol fixes the multiset of gestures in a subject's block by design rather than by label statistics. We take $\mathbf{q} = (q_1,\dots,q_{18})$ to be that per-subject count vector (Table A3, Appendix C), derived from the <i>training</i> subjects of each fold and rescaled by largest remainder when a subject realises fewer than 102 sequences, so that $\sum_g q_g = N_s$ holds exactly. Quota-OT instantiates Eq. (2) with one slot per protocol repetition, $\mathcal{M}_s = \{\,g,\dots,g\ |\ q_g\ \text{copies},\
+g=1,\dots,18\,\}$, and the cost $C_{i,m} = -\log P_{i,g(m)}$: </p>
+<div class="eq">$$\max_{\{y_i\}} \ \sum_{i \in \mathcal{I}_s} \log P_{i, y_i}
+  \quad \text{s.t.} \quad
+  \bigl|\{ i \in \mathcal{I}_s : y_i = g \}\bigr| = q_g \ \ \forall g .$$</div>
+<p> The problem is <i>balanced</i> precisely because $\sum_g q_g = N_s$, so it is an assignment and not a transportation problem with slack; the Hungarian algorithm (<a class="cite" href="#ref-kuhn1955">Kuhn, 1955</a>) returns the global optimum in $O(N_s^3)$, milliseconds for $N_s = 102$.</p>
+<p>  </p>
+<p class="par"><b>Relation to the winning solution.</b>  The winner imposed per-label <i>upper bounds</i>; exact equality is a strictly stronger prior, justified because the count is fixed by the protocol rather than merely bounded by it, and worth $+0.0359$ H-F1 over argmax on our splits (Table 2); Appendix E quantifies what a mis-specified quota costs. What Quota-OT adds beyond the winner's decoder is therefore not the assignment itself but the exactness of the marginals and the quantification of where they come from.</p>
+<p>  </p>
+<p class="par"><b>What Quota-OT cannot do — and why OriOT exists.</b>  Quota-OT determines the decoded <i>composition</i> of a subject's block almost perfectly: the L1 distance between decoded and true per-class counts falls from $25.29$ under argmax to $0.405$. But within a class the assignment is still driven only by $-\log P_{i,g}$, whose value is <i>identical</i> across all $q_g$ slots of gesture $g$; Eq. (3) is therefore indifferent to <i>which</i> candidate sequence is placed in a class. With eight mutually confusable BFRB gestures each required exactly eight times, that indifference is exactly where the remaining error lives — a within-class problem that no refinement at the gesture level can address, and which needs a second attribute along which the slots can be distinguished (Sections 4.2–4.5).</p>
+<p>  </p>
+<h3>4.4 Posture prediction from the IMU signal</h3>
+<p> </p>
+<p>The released training data contain per-sample quaternions; the test file contains the same IMU channels. Rotating the measured acceleration $\mathbf{a}_i$ by the quaternion $\mathbf{q}_i$ yields the gravity direction in the world frame, $\mathbf{g}_i = R(\mathbf{q}_i)\,\mathbf{a}_i$, which separates <i>how the subject is sitting</i> (world-frame gravity) from <i>how the device is strapped on</i> (device-frame gravity, also a feature). From 46 per-sequence summary features, a LightGBM classifier (1,500 trees, learning rate 0.04, 63 leaves, early stopping 100) reaches <b>92.84%</b> out-of-fold posture accuracy (per-fold $0.905$–$0.953$; per-class recall in Figure A2, Appendix D). Only channels present in the released test set are used, so the posture posterior is available at inference. This is not a contribution in itself — a four-way posture classifier is an easy problem — but a precondition: without it the cell-level prior of Section 4.2 is unusable, since the released test file does not contain the posture.</p>
+<p>  </p>
+<h3>4.5 OriOT: (gesture, posture) slots with soft fusion</h3>
+<p> </p>
+<p>OriOT keeps Eq. (2) and refines the slot multiset from gestures to the (gesture, posture) cells of Section 4.2. Let $\mathcal{P} = \{(g,o)\}$ be the realised pairs with protocol count $c_{go}$ (2 in $3{,}947$ triples, 1 in 53). For subject $s$ the slot multiset $\mathcal{M}_s$ contains $c_{go}$ copies of each pair, scaled by largest remainder so that $|\mathcal{M}_s| = N_s$ exactly; pairs absent from the training-derived set are never offered as slots. The cost of assigning sequence $i$ to slot $m$ is </p>
+<div class="eq">$$C_{i,m} \;=\; -\log P_{i, g(m)} \;-\; \lambda \, \log P^{o}_{i, o(m)},$$</div>
+<p> where $P^{o}_{i}$ is the posture posterior of Section 4.4, and the optimal bijection is returned by one Hungarian solve. $\lambda$ is the single tunable hyper-parameter of the decoder; it is chosen nestedly (Section 5.3) and equals $0.75$ in $5/5$ folds.</p>
+<p>Two properties matter. First, this is <i>not</i> a posture classifier bolted onto a gesture classifier: the two posteriors enter one additive cost, so either can outvote the other while the cardinality constraints stay exact. Second, $\lambda = 0$ yields the (gesture, posture) slot <i>structure</i> with no posture <i>evidence</i>, which is how Section 6.2 attributes the gain to evidence rather than to extra capacity.</p>
+<p>  </p>
+<p class="par"><b>Why soft fusion rather than hard bucketing.</b>  The natural alternative — partition each subject's sequences by <i>predicted</i> posture and solve a capped assignment per bucket — converts every posture error into a wrong constraint. Soft fusion instead treats the posture posterior as evidence: a confident gesture likelihood outvotes a mistaken posture term, while a gesture ambiguous between two postures is resolved by the posture term (quantified in Section 6.2).</p>
+<p>  </p>
+<h3>4.6 The posterior being decoded</h3>
+<p> </p>
+<p>Both decoders are applied on top of a six-member probability-average ensemble (Table A2, Appendix B), fitted once out-of-fold; the resulting posterior matrix is shared by every decoder in Section 6, which changes only the decoding step and therefore isolates it.</p>
+<p>  </p>
+<h2>5. Experimental Setup</h2>
+<p> </p>
+<p>  </p>
+<h3>5.1 Data and splits</h3>
+<p>  </p>
+<p>  </p>
+<p class="par"><b>Data.</b>  Two subjects recorded with an inverted device are excluded, consistent with published analyses of this benchmark, leaving 79 subjects and $7{,}947$ sequences (from 81 and $8{,}151$), $574{,}945$ rows $\times$ 341 columns, 18 gesture classes (8 BFRB, 10 non-target) and 7 IMU + 5 thermopile + 320 time-of-flight channels; full statistics in Table A1, Appendix A.</p>
+<p>  </p>
+<p class="par"><b>Sensors.</b>  The IMU provides triaxial linear acceleration, the thermopile array five infrared temperature channels, and the ToF subsystem five $8\times8$ distance grids (320 channels), with $-1$ encoding ``no sensor response''; ToF missingness, substantial and burst-like, is quantified in Appendix A.</p>
+<p>  </p>
+<p class="par"><b>Splits.</b>  All experiments use <code>StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)</code> with the <b>subject</b> as grouping variable, so no subject appears on both sides of a fold.</p>
+<p>  </p>
+<h3>5.2 Implementation</h3>
+<p>  </p>
+<p>All members use <code>SEED=42</code> and the same split. The posterior is a probability average of six members — four residual SE-CNN variants (<code>cnn_hier</code>, <code>m43</code>, <code>m44</code>, <code>m42</code>), a LightGBM on sequence-level statistics (<code>gbt_s</code>) and a convolution-free grouped Transformer (<code>tf42</code>); architectures, budgets and weights are tabulated in Appendix B. The blend weights were fitted once — during the Quota-OT stage, before OriOT existed — and are then <b>held fixed across all three decoders</b>: every row of Table 2 decodes one and the same posterior matrix under one and the same folds, so any difference is attributable to the decoder alone rather than to a posterior re-optimised for whichever decoder happened to win; the re-fitting control in Appendix B confirms it does not flatter OriOT.</p>
+<p>  </p>
+<h3>5.3 Evaluation protocol</h3>
+<p> </p>
+<p>Every tunable object is evaluated <b>nestedly</b>: the parameter is chosen on the other four folds and applied to the held-out fold. With the posterior held fixed, the only tunable object left is $\lambda$, selected over $\lambda \in \{0.25, 0.5, 0.75, 1.0, 1.5, 2.0\}$: for each outer fold every candidate is decoded — the slot multiset always derived from the <i>training</i> subjects of that fold, so no row ever contributes to the constraint that decodes it — scored on the four training folds, and the winner applied to the held-out fold. The selection returns $\lambda=0.75$ in $5/5$ folds, and the nested estimate ($0.9416$) equals the in-place value, i.e. zero illusory gain; the $\lambda$ surface is flat near the optimum ($0.9403$ at $\lambda=0.5$, $0.9406$ at $\lambda=1.0$). A control with a global temperature parameter, mathematically neutral for assignment decoding, returns exactly 0, confirming the measurement framework is unbiased.</p>
+<p>  </p>
+<h2>6. Results</h2>
+<p> </p>
+<p>  </p>
+<h3>6.1 Main results</h3>
+<p>  </p>
+<p>  </p>
+<div class="float tab"><div class="cap"><b>Table 2</b> Main results under the subject-grouped five-fold protocol; all quantities dimensionless in $[0,1]$.</div><table><thead><tr><th>Configuration (identical posterior throughout)</th><th>H-F1</th><th>Bin. F1</th><th>Macro (9)</th><th>BFRB-8</th><th>Acc.</th></tr></thead><tbody><tr><td>Argmax (unconstrained, Sec. 4.1)</td><td>0.8720</td><td>0.9932</td><td>0.7508</td><td>0.7211</td><td>0.7980</td></tr><tr><td>Quota-OT (Sec. 4.3), gesture quota only</td><td>0.9079</td><td>0.9978</td><td>0.8180</td><td>0.7958</td><td>0.8592</td></tr><tr><td>{OriOT (Sec. 4.5, $\lambda=0.75$ nested)}</td><td><b>0.9416</b></td><td><b>0.9968</b></td><td><b>0.8864</b></td><td><b>0.8729</b></td><td><b>0.9061</b></td></tr></tbody></table></div>
+<p>  </p>
+<p>Every row of Table 2 decodes the <i>same</i> posterior matrix under the <i>same</i> folds, so the differences across rows are caused by the decoder alone: OriOT improves H-F1 by $+0.0696$ over argmax and $+0.0337$ over Quota-OT. The gain lands almost entirely in the macro term of Eq. (1) — binary F1 is saturated throughout ($0.993$–$0.998$), macro F1 rises $0.751 \to 0.886$ — and is not driven by one fold: all five improve (Figure 2), by $+0.024$ to $+0.041$.</p>
+<p>  </p>
+<div class="float fig"><img src="figures/fig6_1_perfold.png" style="width:3.410in"><div class="cap"><b>Figure 2</b> Per-fold Hierarchical F1 for argmax, Quota-OT and OriOT; folds are grouped by subject. All five paired Quota-OT $\to$ OriOT differences are positive.</div></div>
+<p>  </p>
+<p>  </p>
+<h3>6.2 Isolating the contribution of the posture term</h3>
+<p> </p>
+<p>Table 3 separates the (gesture, posture) slot <i>structure</i> from the posture <i>evidence</i> by ablating the cost; three things follow.</p>
+<p>  </p>
+<div class="float tab"><div class="cap"><b>Table 3</b> Decoder information content; every row decodes the identical posterior. Rows 3–7 are OriOT variants, so this is a decoder ablation.</div><table><thead><tr><th>Decoder</th><th>Posture used</th><th>H-F1</th></tr></thead><tbody><tr><td>Argmax (unconstrained)</td><td>none</td><td>0.8720</td></tr><tr><td>Quota-OT (Sec. 4.3)</td><td>none</td><td>0.9079</td></tr><tr><td>OriOT slots, $\lambda=0$ (posture ignored)</td><td>structure only</td><td>0.9082</td></tr><tr><td>{OriOT, $\lambda=0.75$ (proposed)}</td><td><b>predicted</b></td><td><b>0.9416</b></td></tr><tr><td>OriOT with the blend re-fitted under OriOT</td><td>predicted</td><td>0.9414</td></tr><tr><td>OriOT, oracle posture</td><td>oracle</td><td>0.9450</td></tr><tr><td>Hard bucket + cap 2, oracle posture</td><td>oracle</td><td>0.9436</td></tr><tr><td>Hard bucket + cap 2, <i>predicted</i> posture</td><td>predicted</td><td>0.9119</td></tr></tbody></table></div>
+<p>  </p>
+<p>First, the slot structure alone is worth almost nothing ($+0.0003$ over Quota-OT): with $\lambda=0$ the posture dimension adds capacity but no information, and the entire $+0.0337$ comes from the posture <i>evidence</i> term. Second, the gain is not ensemble re-fitting: the fixed-posterior configuration ($0.9416$) is $0.0002$ <i>above</i> the re-fitted variant. Third, the oracle rows bound a perfect posture model at $+0.0034$, and the last two rows state Section 4.5's argument in numbers: the same hard-bucket decoder scores $0.9436$ with the oracle posture but $0.9119$ with the predicted one, whereas soft fusion recovers $0.9416$, retaining $96\%$ of the value of an oracle hard partition.</p>
+<p>  </p>
+<h3>6.3 Per-class effect</h3>
+<p>  </p>
+<p>  </p>
+<div class="float fig"><img src="figures/fig6_5_perclass.png" style="width:3.520in"><div class="cap"><b>Figure 3</b> Per-class F1 under identical out-of-fold posteriors, ordered by the OriOT $-$ Quota-OT difference; the eight BFRB classes (left) all improve, the ten non-target classes (right) are unchanged or marginally lower.</div></div>
+<p>  </p>
+<p>Under identical posteriors the gains fall precisely on the BFRB classes that remain hardest after gesture-quota decoding (Figure 3): all eight improve, by $+0.043$ to $+0.106$ F1, averaging $+0.077$ — the largest gain is <i>Eyebrow - pull hair</i> ($0.688 \to 0.795$). The ten non-target classes average $-0.003$ and none loses more than $0.013$; those small losses sit in classes already above $0.96$, exactly the trade a macro metric rewards. The mechanism is visible directly in the counts: sequences misallocated per subject (L1 against the true per-class counts) fall from $25.29$ under argmax to $0.405$ under Quota-OT and $0.380$ under OriOT — allocation was already near-exact, and the posture term decides <i>which</i> sequence goes to <i>which</i> slot.</p>
+<p>  </p>
+<h3>6.4 Robustness: how wrong can the posture be?</h3>
+<p>  </p>
+<p>  </p>
+<div class="float fig"><img src="figures/fig6_6_orisens.png" style="width:3.410in"><div class="cap"><b>Figure 4</b> Sensitivity to orientation-prediction error. Horizontal axis: probability that a sequence's posture label is flipped to a random other posture. Blue: OriOT with soft fusion. Orange dashed: hard bucketing given the <i>oracle</i> posture (independent of the horizontal axis). Grey dotted: Quota-OT (posture-free baseline). Shaded band: the $7.16\%$ error rate achieved by the Section 4.4 classifier.</div></div>
+<p>  </p>
+<p>The posture classifier of Section 4.4 predicts the four postures at $0.905$–$0.953$ per-fold accuracy (overall $0.9284$), with no class below $0.90$ recall and the errors concentrated on the two seated postures, the pair whose gesture sets overlap most (Appendix D). At that $7.16\%$ error rate (shaded band in Figure 4) OriOT lands at $0.9416$, degrading monotonically ($0.8987$ at $10\%$ error) and crossing Quota-OT at roughly $8$–$9\%$: it pays for itself whenever the posture classifier is better than ${\sim}91\%$ accurate, and stays above the oracle-constrained hard bucket ($0.9436$) up to about $1\%$ error.</p>
+<p>  </p>
+<h3>6.5 Statistical significance</h3>
+<p>  </p>
+<p>Per-fold H-F1 is $0.9078 \pm 0.0163$ under Quota-OT and $0.9416 \pm 0.0112$ under OriOT, with $5/5$ folds improved; the paired $t$-test gives $t = 11.926$, $p = 2.83\times10^{-4}$. The <b>paired</b> subject-level bootstrap — the same resampled subjects score both decoders; an unpaired interval here is about twice as wide — gives $\Delta = +0.0337$, 95% CI $[+0.0280, +0.0394]$, with $P(\Delta \le 0) = 0$ (0 of $B = 4{,}000$ replicates). Decoding is invariant to the fold-split seed because grouped splitting keeps subjects whole; the full battery, including the Wilcoxon floor at $n=5$ and the per-decoder CIs, is Table A4, Appendix D.</p>
+<p>  </p>
+<h3>6.6 Ablations</h3>
+<p>  </p>
+<p>Under leave-one-member-out every member contributes non-negatively except <code>m42</code>, whose removal is worth $+0.0006$; the largest drop is $-0.0112$ (<code>cnn_hier</code>), so the decoder does not erase differences in member quality. Since members and weights are shared by all three decoders, this characterises the <i>posterior</i> rather than the decoder (Table A5, Appendix D, which also lists the further directions tested and rejected under the same protocol: hard bucketing by predicted posture, per-class logit bias, rank averaging, assignment-level voting and a metric-aligned assignment cost).</p>
+<p>  </p>
+<p class="par"><b>Computational cost.</b>  Decoding all 79 subjects takes <b>61–94&#8202;ms</b> in total ({7.7–11.9&#8202;$\mu$s per sequence}) on a single CPU core, including slot construction; the posture model adds one LightGBM inference per sequence, so OriOT adds no meaningful inference cost and no retraining.</p>
+<p>  </p>
+<h3>6.7 Positioning against published methods</h3>
+<p>  </p>
+<p>Table A6 (Appendix D) separates external references — a public single model at $0.8813$ out-of-fold and the third-place solution at $0.8970$ CV, both comparable in protocol — from the three decoders of this work; Quota-OT already sits above every comparable external reference, so the ladder $0.8720 \to 0.9079 \to 0.9416$ is not a race against weak baselines. We do <b>not</b> claim a margin over the competition winner: $0.886193$ is a private-leaderboard score on different subjects and $0.9416$ a local CV score; the one team publishing both for one method reported CV $0.897$ against private LB $0.852$, and discounting ours by that gap gives ${\approx}\,0.897$, inside the extrapolation's uncertainty.</p>
+<p>  </p>
+<h2>7. Discussion</h2>
+<p> </p>
+<p>  </p>
+<h3>7.1 Why the posture term helps</h3>
+<p>  </p>
+<p>After gesture-quota decoding the residual errors are confusions the quota cannot separate: the question is no longer <i>how many</i> but <i>which</i>, and the hardest are between gestures performed in different postures (pulling an eyebrow versus pinching a cheek versus scratching the neck). The posture posterior is near-orthogonal evidence for exactly these — it is computed from the gravity direction, which the members' short temporal kernels do not reliably exploit — and folding it into the assignment resolves the ambiguity collectively, while the exact cardinality constraints stop any class from being over- or under-filled. Soft fusion dominates hard bucketing for the same reason ensembling dominates hard prediction: a hard partition turns each 7% posture error into a wrong constraint, whereas a likelihood term is outvoted when the gesture evidence is strong.</p>
+<p>  </p>
+<h3>7.2 Limitations</h3>
+<p>  </p>
+<p>  </p>
+<ol class="elist"><li> <b>One cross-validation split, used repeatedly and sequentially.</b> The members, the blend weights and both decoders were all developed on this same five-fold split. Holding the posterior fixed removes the <i>ensemble</i>-selection confound and the nested protocol removes the <i>parameter</i>-selection bias, but neither removes <i>method</i>-selection (winner's-curse) bias; $0.9416$ is an estimate on this split, and the bootstrap interval cannot undo it. </li><li> <b>Both decoders are ours.</b> Quota-OT is not an external reference point, so the $0.9079 \to 0.9416$ step is an internal comparison — made as auditable as we can (identical posterior, identical folds, one nestedly chosen parameter, a re-fitting control worth $-0.0002$), but the external anchors in Table A6 remain the only independent points of reference. </li><li> <b>Extrapolation of the protocol.</b> OriOT assumes unseen subjects follow the same acquisition protocol — exactly true for all complete training subjects, unverifiable on test subjects. Figure 4 and Appendix E bound violations expressed as posture error and gesture-count corruption respectively; both are measured under Quota-OT, and neither speaks to a test set whose protocol itself differs. </li><li> <b>Dependence on posterior calibration.</b> The decoder relies on relative log-probability differences; the sharpest member required weight reduction under both Quota-OT and OriOT. </li><li> <b>Streaming evaluation.</b> The official gateway streams test sequences in a <b>randomised per-run order</b>, so a decoder requiring the full per-subject count $N_s$ up front is not literally implementable online; buffering a subject's sequences until its count stabilises recovers both the quota and the cell prior. All reported numbers assume the offline setting. </li><li> <b>Scope.</b> The approach requires the evaluation unit to be groupable into blocks with known (class, context) composition; it complements rather than substitutes for better architectures. </li></ol>
+<p>  </p>
+<p>  </p>
+<h2>8. Conclusion</h2>
+<p> </p>
+<p>For protocol-driven sensor benchmarks, the acquisition protocol determines far more of the answer than per-row decoding uses. We cast constrained decoding as one balanced assignment per subject over a <i>slot multiset</i> derived from that protocol and studied two slot structures under a single shared posterior: exact gesture quotas (Quota-OT, H-F1 $0.8720 \to 0.9079$) and the realised (gesture, posture) cells, each containing exactly two sequences (OriOT, $\to \mathbf{0.9416}$). Moving between them required showing that the posture — absent from the released test file — is recoverable from the IMU signal at 92.8% accuracy, and then using it as evidence rather than as a partition. OriOT improves all 8 BFRB classes and all 5 folds, survives nested selection and a paired subject-level bootstrap ($\Delta = +0.0337$, 95% CI $[0.0280, 0.0394]$), and re-fitting the ensemble changes the number by $-0.0002$: the gain belongs to the decoder. Decoder-level use of experimental-design knowledge — including context variables the test set does not contain but the signal does — deserves attention alongside the pursuit of stronger architectures.</p>
+<p>  </p>
+</body></html>

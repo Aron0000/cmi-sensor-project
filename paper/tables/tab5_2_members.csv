@@ -1,0 +1,7 @@
+Member,Architecture,Epochs / trees,Blend weight
+cnn_hier,"Residual SE-CNN, hierarchical head",160,0.55
+m43,"Residual SE-CNN (seed family), 180 ep",180,0.20
+m42,"Residual SE-CNN (seed family), 180 ep",180,0.05
+m44,"Residual SE-CNN (seed family), 180 ep",180,0.10
+tf42,Convolution-free grouped Transformer,180,0.10
+gbt_s,LightGBM on sequence-level statistics,600,0.15

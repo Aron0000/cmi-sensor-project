@@ -1,0 +1,14 @@
+[device] cuda
+[data] sequences=7947  subjects=79  dropped_subjects=['SUBJ_045235', 'SUBJ_019262']
+[data] channels built (1s): shape[0]=39, len p50=59
+[data] classes=18
+[loss] metric-aligned hierarchical loss enabled (lambda=1.0)
+[fold 0] n=1626 best_H-F1=0.8872 | full H-F1=0.8872 | IMU-only H-F1=0.8260 (814s)
+[fold 1] n=1581 best_H-F1=0.8665 | full H-F1=0.8665 | IMU-only H-F1=0.8152 (836s)
+[fold 2] n=1626 best_H-F1=0.8376 | full H-F1=0.8376 | IMU-only H-F1=0.8063 (820s)
+[fold 3] n=1584 best_H-F1=0.8738 | full H-F1=0.8738 | IMU-only H-F1=0.8039 (825s)
+[fold 4] n=1530 best_H-F1=0.8554 | full H-F1=0.8554 | IMU-only H-F1=0.8025 (857s)
+[OOF full] H-F1=0.8645 (bin=0.9901, macro9=0.7389) macro18=0.8135 acc=0.7881
+[OOF imu_only] H-F1=0.8109 (bin=0.9870, macro9=0.6347) macro18=0.7616 acc=0.7157
+[done] 4153s
+EXIT=0

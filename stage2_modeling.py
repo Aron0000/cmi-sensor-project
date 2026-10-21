@@ -216,8 +216,11 @@ def build_features(df):
 # 3. Per-subject normalization
 # ----------------------------------------------------------------------------
 def add_subject_zscore(feat, subject_arr):
-    norm = feat.groupby(subject_arr).transform(
-        lambda c: (c - c.mean()) / (c.std().replace(0, np.nan).fillna(1.0)))
+    g = feat.groupby(subject_arr)
+    mean = g.transform("mean")
+    std = g.transform("std")
+    std = std.fillna(1.0).replace(0.0, 1.0)  # constant within subject -> keep deviation 0
+    norm = (feat - mean) / std
     norm.columns = ["z_" + c for c in feat.columns]
     return pd.concat([feat, norm], axis=1)
 
@@ -233,7 +236,14 @@ def main():
     seq_subj = df[["sequence_id", "subject"]].drop_duplicates().set_index("sequence_id")["subject"]
     seq_gesture = df[["sequence_id", "gesture"]].drop_duplicates().set_index("sequence_id")["gesture"]
 
-    feat = build_features(df)
+    feat_cache = OUT / "features_raw.parquet"
+    if feat_cache.exists():
+        feat = pd.read_parquet(feat_cache)
+        print(f"[features] loaded cached {feat.shape}")
+    else:
+        feat = build_features(df)
+        feat.to_parquet(feat_cache)
+        print(f"[features] cached -> {feat_cache}")
 
     # align
     feat = feat.loc[seq_subj.index]

@@ -1,0 +1,15 @@
+Quantity,Value,Unit
+Training rows,"574,945",rows
+Training columns,342,columns
+Sequences,"8,151",sequences
+Subjects,81,subjects
+Subjects after removing inverted-device subjects,79,subjects
+Sequences retained,"7,947",sequences
+Sequences per subject (min / median / max),51 / 102 / 102,sequences
+Samples per sequence (min / median / max),29 / 59 / 700,samples
+Gesture classes,18,classes
+BFRB (Target) classes,8,classes
+Non-target classes,10,classes
+IMU channels,7,channels
+Thermopile channels,5,channels
+Time-of-flight channels,320,channels

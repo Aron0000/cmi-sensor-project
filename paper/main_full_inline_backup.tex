@@ -1,0 +1,794 @@
+% =====================================================================
+%  Quota-OT: Exact-Quota Optimal Transport Decoding for
+%  Protocol-Driven Sensor-Based Behavior Recognition
+%
+%  ICLR 2025 TEMPLATE COMPLIANCE
+%  The official template is \documentclass{article} +
+%  \usepackage{iclr2025_conference} + \usepackage{times}: 10pt Times,
+%  SINGLE column, text area 5.5in x 9in on US letter (1.5in side / 1in
+%  top-bottom margins).  The preamble below reproduces exactly that
+%  geometry so the file compiles without the official .sty; to submit,
+%  replace the block marked [LOCAL STAND-IN] with the official lines
+%  shown in [OFFICIAL TEMPLATE].  Citations are numbered (natbib
+%  numbers), and the bibliography is the SINGLE references section.
+%
+%  STRUCTURE NOTE (this revision): there is no appendix.  All formerly
+%  appendix material -- the algorithm, the dataset table, the
+%  significance table, the constraint/robustness and per-class and
+%  member figures, the negative-results list and the tau sweep -- has
+%  been integrated into the main-text sections it supports.
+%
+%  Build:  pdflatex main && bibtex main && pdflatex main && pdflatex main
+%
+%  DATA PROVENANCE: every number below is copied verbatim from the run
+%  artefacts in outputs/stage3a/ and paper/tables/paper_numbers_review.json.
+%  No result has been altered.
+% =====================================================================
+% --- [OFFICIAL TEMPLATE] ---------------------------------------------
+% \documentclass{article}
+% \usepackage{iclr2025_conference}
+% \usepackage{times}
+% --- [LOCAL STAND-IN] -------------------------------------------------
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.5in,right=1.5in,top=1.0in,bottom=1.0in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}                    % Times text (template font)
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[ruled,linesnumbered]{algorithm2e}
+\usepackage[numbers]{natbib}          % numbered citations, numbered refs
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
+% ----------------------------------------------------------------------
+
+% --- numbering of the form  4-1  /  6-2 ------------------------------
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+
+% --- tight float spacing ---------------------------------------------
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{1pt}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0pt}
+
+\newcommand{\hfone}{\mathrm{H\text{-}F1}}
+\newcommand{\qvec}{\mathbf{q}}
+\newcommand{\logP}{\log P}
+
+\title{Quota-OT: Exact-Quota Optimal Transport Decoding for
+Protocol-Driven Sensor-Based Behavior Recognition}
+
+% Affiliation omitted on purpose: the author is a student of City University
+% of Hong Kong (Department of Electrical Engineering).  To show the
+% department instead, replace the second line by
+%   $^1$Department of Electrical Engineering,\\
+\author{%
+  LI Huanrong$^1$\\
+  $^1$City University of Hong Kong, Hong Kong SAR, China\\
+  \texttt{huanrong.li@connect.cityu.edu.hk}
+}
+
+\begin{document}
+\maketitle
+
+% STRICT ICLR LAYOUT: the PDF contains only title, author, abstract and
+% body.  TL;DR / Keywords / Primary Area are OpenReview submission-form
+% fields and are therefore NOT printed here (they belong in the web form).
+
+% ==============================  ABSTRACT  =============================
+\begin{abstract}
+\noindent
+Wearable-sensor behavior recognition is conventionally cast as independent
+per-sequence classification decoded by per-row argmax. We argue that for
+protocol-driven collections much of the remaining error is a \emph{decoding}
+failure, not a modeling failure. In the CMI benchmark every subject performs a
+deterministic multiset of gestures, so per-subject class cardinalities are fixed
+\textit{a priori} and recoverable from the released data without labels; at
+inference they require only the number of sequences a subject contributes. We
+exploit this with \textbf{Quota-OT}, which replaces per-row argmax by a
+per-subject linear assignment maximising joint log-likelihood under exact
+per-class cardinality constraints, solved exactly by the Hungarian algorithm
+\citep{kuhn1955} with no tunable hyper-parameter. Under subject-grouped
+five-fold cross-validation Quota-OT raises Hierarchical F1 from $0.8746$ to
+$\mathbf{0.9079}$ (subject-level bootstrap $95\%$ CI $[0.8966, 0.9193]$),
+improves all $5/5$ folds (paired $t = 9.25$, $p = 7.6\times10^{-4}$), and costs
+$3.6\,\mu$s per sequence. The derived quota is exact for $74/74$ complete
+subjects, comes within $0.0011$ H-F1 of a label-using oracle, and randomly
+permuting it collapses performance to $0.7429 \pm 0.0515$. A class-prior logit
+correction \citep{menon2021}, the standard remedy for macro-metric degradation
+under imbalance, yields $0.8720$ --- no gain --- indicating that the bottleneck
+is decoding structure, not class imbalance.
+\end{abstract}
+
+% ============================  1. INTRODUCTION  ========================
+\section{Introduction}
+\label{sec:intro}
+
+Body-focused repetitive behaviors (BFRBs) such as hair pulling, skin picking
+and nail biting are clinically significant: they cause tissue damage, distress
+and impairment, yet in clinical practice they are assessed almost exclusively
+through retrospective self-report, which is known to be unreliable because
+episodes occur outside observation and often outside awareness. Wearable
+sensing offers an objective alternative --- see \citet{chen2021deep} for a
+survey of deep-learning-based activity recognition from multi-modal sensor
+data --- a wrist-worn device records the
+inertial and thermal signature of each hand-to-body contact --- and the CMI
+\emph{Detect Behavior with Sensor Data}
+benchmark\footnote{\url{https://www.kaggle.com/competitions/cmi-detect-behavior-with-sensor-data}}
+organises this task as an 18-class classification problem over wrist-worn IMU,
+thermopile and time-of-flight recordings, scored by a hierarchical F1 (H-F1)
+that averages a binary Target/Non-Target F1 with a nine-class macro F1.
+
+Deep networks have become the default encoder for both time-series
+classification in general \citep{fawaz2019deep} and wearable-sensor
+recognition in particular \citep{chen2021deep}. Progress on such backbones
+has been rapid --- Transformers with patched input \citep{nie2023patchtst},
+2D-variation convolutional networks \citep{wu2023timesnet}, and modern
+pure-TCN structures \citep{luo2024moderntcn} --- and they define the modeling
+frontier of this benchmark. All of them, however, inherit the same
+\emph{decoding} convention: score every sequence independently, then predict
+the argmax class per sequence. Published competition solutions decode this
+way as well.\footnote{Two public solutions with released code and reported
+cross-validation scores are used as references throughout: a single-model
+public solution (OOF H-F1 $0.8813$) and the third-place ensemble
+(full-modality CV $0.897$, private LB $0.852$); both are public GitHub
+repositories, referenced in the text only, since they are code releases
+rather than publications.}
+
+We show that this convention is the dominant remaining error source. Argmax is
+Bayes-optimal for \emph{accuracy}, while H-F1 is macro-averaged and dominated
+by the weakest classes; in our baseline the binary F1 is already $0.9958$
+while the nine-class macro F1 is only $0.7534$, so all remaining headroom lies
+in the macro term and argmax is not the rule that recovers it. What makes the
+headroom recoverable is that the collection is \emph{protocol-driven}: every
+subject performs the same fixed multiset of gestures, so the number of
+sequences each class must receive is determined before any model is consulted.
+Averaged over subjects, argmax misallocates \textbf{25.29} of a subject's
+sequences across the 18 classes --- the model ranks the correct class highly,
+but decoding fails at the group level. We therefore reformulate decoding: given
+out-of-fold posteriors for the $N_s$ sequences of subject $s$ and a protocol
+quota $\qvec$, we solve a balanced linear assignment giving each class
+\emph{exactly} its mandated number of slots (Figure~\ref{fig:overview}); we
+call this \textbf{Quota-OT}.
+
+\paragraph{Contributions.} (i) The per-subject gesture quota is deterministic
+($\{2,6,8\}$, sum 102), recoverable without labels, and a property of the
+protocol rather than of a fold (identical in $5/5$ folds) --- unlike the
+winner's constraint, which needs the \texttt{orientation} field absent from
+the released \texttt{test.csv}; ours needs only $N_s$. (ii) Quota-OT is exact
+and parameter-free: a globally optimal Hungarian solution \citep{kuhn1955} in
+$O(N_s^3)$ at $3.6\,\mu$s per sequence. (iii) It is evaluated under a nested
+protocol with placebo, oracle, corruption-robustness and subject-level
+bootstrap checks, and all supporting material is integrated into the main text.
+
+% ============================  2. RELATED WORK  ========================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Constrained decoding and structured prediction.} Cardinality-
+constrained structured prediction has a long history in large-margin methods
+\citep{tsochantaridis2005}. In the optimal-transport view, entropic
+regularisation \citep{cuturi2013} made the unconstrained problem practical at
+scale \citep{peyre2019}, led to OT-based losses for learning
+\citep{frogner2015wasserstein}, and recent work develops Sinkhorn-type
+algorithms for OT under equality and inequality constraints
+\citep{tang2025sinkhorn} as well as OT formulations for temporal data
+\citep{wang2025otimpute}. Our
+constraint fixes the column marginals \emph{exactly} and the cost decomposes
+per row, so the problem reduces to a balanced linear assignment with an exact
+Hungarian solution \citep{kuhn1955} --- no iterative scheme, no regularization
+parameter, and an exactness guarantee the entropy-regularised family does not
+provide. The alternative of making inference differentiable and end-to-end
+trainable \citep{niculae2018sparsemap,mensch2018ddp} is orthogonal: it still
+defines a decoder, but one whose parameters must be fitted, whereas Quota-OT
+is parameter-free and applies to an already-trained ensemble. Within this benchmark the winning team used the fixed
+(gesture, orientation) design with the Hungarian algorithm under a per-label
+\emph{upper-bound} constraint, worth roughly $+0.03$ on the leaderboard.
+Quota-OT differs in using \textbf{exact} counts, being applicable from $N_s$
+alone (hence usable on the released test file), and validating the prior
+against an oracle rather than assuming it.
+
+\paragraph{Imbalance remedies.} Class imbalance is a long-standing subject in
+its own right \citep{he2009learning}, and class-prior logit correction
+\citep{menon2021} or parametric contrastive rebalancing \citep{cui2021} are the
+standard responses to macro-metric degradation under imbalance; we include the
+former as an explicit baseline (Section~\ref{sec:baselines}) and find no
+improvement, separating our diagnosis from that literature.
+
+\paragraph{Time-series architectures.} The modeling frontier is set by patched
+Transformers \citep{nie2023patchtst}, 2D-variation CNNs \citep{wu2023timesnet}
+and modern TCNs \citep{luo2024moderntcn}. Our ensemble deliberately reuses
+members from these families unchanged: we alter only the decoding step,
+isolating the decoder's contribution from any architecture effect.
+
+% =======================  3. PROBLEM AND METRIC  ========================
+\section{Problem Formulation and Metric}
+\label{sec:problem}
+
+Sequences are grouped by subject $s \in \mathcal{S}$, contributing $N_s$
+sequences each; a model produces a posterior $P_i \in \Delta^{K-1}$ over
+$K = 18$ classes per sequence $i$, decoded conventionally by
+$\hat{y}_i = \arg\max_g P_{i,g}$. The official metric is
+\begin{equation}
+  \label{eq:hf1}
+  \hfone = \tfrac{1}{2}\,F_1^{\mathrm{binary}} + \tfrac{1}{2}\,F_1^{\mathrm{macro}(9)},
+\end{equation}
+where $F_1^{\mathrm{binary}}$ collapses labels to Target (8 BFRB classes)
+versus Non-Target (10 classes) and $F_1^{\mathrm{macro}(9)}$ averages
+per-class F1 over the 8 BFRB classes plus a collapsed \texttt{non\_target}
+class. The macro term is what makes decoding structure matter: a class that
+is never predicted contributes zero F1 through both its precision and its
+recall terms, so errors concentrate on the weakest classes. Our metric
+implementation agrees with two independent recomputations (sklearn
+primitives, hand-counted confusion statistics) to within $10^{-9}$ on every
+prediction set reported here.
+
+% ==============================  4. METHOD  ============================
+\section{Method}
+\label{sec:method}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig4_1_overview.pdf}
+  \caption{Overview of Quota-OT. One subject's multi-modal sequences are scored
+  by a six-member ensemble into an $N_s \times 18$ posterior matrix; a Hungarian
+  assignment maximises joint log-likelihood subject to the protocol quota
+  $\qvec$ (lower panel), which fixes the number of sequences per class. The
+  quota comes from the acquisition protocol and uses no labels.}
+  \label{fig:overview}
+\end{figure}
+
+\subsection{Structural prior and decoder}
+
+Every subject performs the same 18 gestures with protocol-fixed repetitions,
+giving a three-level quota vector $\qvec \in \mathbb{Z}^{K}$
+(Table~\ref{tab:quota}; per-class view in Figure~\ref{fig:quota}). For
+$N_s \neq 102$ the vector is scaled by the largest-remainder method so
+$\sum_g q_g = N_s$ holds exactly. Re-deriving $\qvec$ from the training
+portion of each fold reproduces the identical vector in $5/5$ folds, so it is
+a property of the protocol, not of a split; and applying it needs only $N_s$,
+readable from the released test file --- not \texttt{orientation},
+\texttt{sequence\_type} or any label.
+
+\begin{table}[!t]
+  \centering
+  \small
+  \caption{Per-subject gesture quota implied by the acquisition protocol. Unit:
+  instances per subject; measured on the training corpus, no labels used at
+  inference.}
+  \label{tab:quota}
+  \begin{tabular}{@{}lrrc@{}}
+    \toprule
+    Gesture group & Per subj. & \# classes & Subtotal \\
+    \midrule
+    8 BFRB classes $+$ \emph{Text on phone} & 8 & 9 & 72 \\
+    \emph{Pull air}, \emph{Wave hello}, \emph{Write name in air} & 6 & 3 & 18 \\
+    Remaining 6 non-target classes & 2 & 6 & 12 \\
+    \midrule
+    \textbf{Total} & & \textbf{18} & \textbf{102} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/fig4_2_quota.pdf}
+  \caption{Per-subject gesture quota implied by the acquisition protocol
+  (supports Table~\ref{tab:quota}). Horizontal axis: gesture class $g$;
+  vertical axis: instances per subject (count). Legend distinguishes the three
+  quota levels; the vector sums to 102.}
+  \label{fig:quota}
+\end{figure}
+
+For subject $s$ with row index set $\mathcal{I}_s$ we solve
+\begin{equation}
+  \label{eq:ot}
+  \max_{\{y_i\}} \ \sum_{i \in \mathcal{I}_s} \logP_{i,\,y_i}
+  \quad \text{s.t.} \quad
+  \bigl| \{ i \in \mathcal{I}_s : y_i = g \} \bigr| = q_g
+  \ \ \forall g \in \{1,\ldots,K\}.
+\end{equation}
+The constraints fix the column marginals \emph{exactly}, so this is a balanced
+linear assignment: replicating class $g$ exactly $q_g$ times as columns and
+applying the Hungarian algorithm \citep{kuhn1955} returns the global optimum
+in $O(N_s^3)$ --- negligible at $N_s \approx 10^2$ (Algorithm~\ref{alg:quotat}).
+Three properties matter. First, there is \textbf{no tunable hyper-parameter}:
+$\qvec$ comes from the protocol, so nothing is fitted to the validation fold
+and there is no optimistic bias to correct. Second, the objective is the
+\emph{joint} log-likelihood, so ambiguities are resolved collectively rather
+than row by row, from out-of-fold posteriors that never saw the subject's
+labels. Third, unlike entropy-regularised constrained OT
+\citep{cuturi2013,tang2025sinkhorn}, the solution is exact: no regularisation
+approximation error is introduced. Quota-OT sits on top of an existing
+six-member ensemble (Table~\ref{tab:members}); only the decoding step changes.
+
+\begin{algorithm}[!t]
+  \caption{Quota-OT decoding for one subject $s$}
+  \label{alg:quotat}
+  \KwIn{posterior $P \in \mathbb{R}^{N_s \times K}$; protocol quota $\qvec$}
+  \KwOut{assignment $(y_i)_{i \in \mathcal{I}_s}$}
+  scale $\qvec$ by largest remainder so that $\sum_g q_g = N_s$\;
+  build column index $\ell \mapsto g(\ell)$ replicating class $g$ $q_g$ times\;
+  form cost $C_{i\ell} = -\logP_{i,\,g(\ell)}$\;
+  $(i^\star, \ell^\star) \leftarrow \textsc{Hungarian}(C)$\;
+  \KwRet{$y_{i^\star_j} = g(\ell^\star_j)$ for all $j$}
+\end{algorithm}
+
+% =========================  5. EXPERIMENTAL SETUP  =====================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\begin{table}[!t]
+  \centering
+  \small
+  \caption{Dataset statistics; unit given per row.}
+  \label{tab:data}
+  \begin{tabular}{@{}lrl@{}}
+    \toprule
+    Quantity & Value & Unit \\
+    \midrule
+    Training rows & 574,945 & rows \\
+    Training columns & 342 & columns \\
+    Sequences (all / retained) & 8,151 / 7,947 & sequences \\
+    Subjects (all / retained) & 81 / 79 & subjects \\
+    Sequences per subject (min/med/max) & 51 / 102 / 102 & sequences \\
+    Samples per sequence (min/med/max) & 29 / 59 / 700 & samples \\
+    Gesture classes (BFRB / non-target) & 18 (8 / 10) & classes \\
+    IMU / thermopile / ToF channels & 7 / 5 / 320 & channels \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The corpus has 574,945 training rows over 8,151 sequences from 81 subjects; two
+subjects recorded with an inverted device are excluded, leaving 7,947
+sequences from 79 subjects, 18 classes (8 BFRB, 10 non-target) and
+$7+5+320$ sensor channels (Table~\ref{tab:data}).
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/fig5_1_signals.pdf}
+  \caption{One representative sequence (\texttt{SEQ\_000007}, \emph{Cheek --
+  pinch skin}, $T = 57$ samples). (a) IMU triaxial acceleration; horizontal axis
+  sample index, vertical axis acceleration (m\,s$^{-2}$); $a_x$ solid, $a_y$
+  dashed, $a_z$ dash-dot. (b) Thermopile array, five channels ($^{\circ}$C),
+  differing in colour \emph{and} line style. (c) Time-of-flight sensor 1, 64
+  pixels over time; colour is the uncalibrated ToF value, grey marks the $-1$
+  ``no response'' sentinel (18\% here).}
+  \label{fig:signals}
+\end{figure}
+
+Figure~\ref{fig:signals} shows one sequence across the three modalities: IMU
+triaxial acceleration (m\,s$^{-2}$), five thermopile channels
+($^{\circ}$C), and five $8\times8$ ToF distance grids (320 channels) as
+uncalibrated integers in $[0, 249]$ with $-1$ for ``no response''. Two
+properties that shape the modeling are visible: variable length (57 samples
+here, median 59) and substantial, burst-like ToF missingness (18\% here).
+
+The six-member ensemble (Table~\ref{tab:members}) deliberately reuses
+established backbone families --- residual convolutional networks in the TCN
+lineage \citep{luo2024moderntcn}, a convolution-free Transformer related to
+patch-based models \citep{nie2023patchtst,wu2023timesnet}, and
+gradient-boosted trees --- because the claim of this paper is about decoding,
+not architecture; a stronger backbone \citep{fawaz2019deep} would only raise
+the posterior quality that Quota-OT consumes. Members obtained by varying the
+training seed are cheap and effective \citep{huang2017snapshot}, which is why
+the convolutional family contributes three differently-seeded variants
+(Table~\ref{tab:members}).
+
+\begin{table}[!t]
+  \centering
+  \small
+  \caption{Ensemble members; ``weight'' is the final probability-average
+  weight.}
+  \label{tab:members}
+  \begin{tabular}{@{}llrl@{}}
+    \toprule
+    Member & Architecture & Budget & Weight \\
+    \midrule
+    \texttt{cnn\_hier} & Residual SE-CNN, hierarchical head & 160 ep & 0.55 \\
+    \texttt{m43} & Residual SE-CNN, seed family & 180 ep & 0.20 \\
+    \texttt{m44} & Residual SE-CNN, seed family & 180 ep & 0.10 \\
+    \texttt{m42} & Residual SE-CNN, seed family & 180 ep & 0.05 \\
+    \texttt{tf42} & Convolution-free grouped Transformer & 180 ep & 0.10 \\
+    \texttt{gbt\_s} & LightGBM on sequence-level statistics & 600 tr & 0.15 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+All experiments use
+\texttt{StratifiedGroupKFold(n\_splits=5, shuffle=True, random\_state=42)} with
+the \textbf{subject} as grouping variable, so no subject appears on both sides
+of a fold; all members share this identical split, the precondition for
+row-aligned ensembling. All members use \texttt{SEED = 42}; blend weights are
+re-optimised under Quota-OT by coordinate ascent (step $0.05$, three rounds).
+Every tunable step is evaluated \textbf{nestedly} --- chosen on the other four
+folds, applied to the held-out fold. The effect this guards against is
+measurable: per-class logit bias scores $+0.0029$ in place against $-0.0022$
+nested, an illusion of $+0.0051$, while a global temperature control,
+mathematically neutral for argmax and optimal transport alike, returns exactly
+$-0.0000$. For the two nested steps reaching the final configuration the
+estimates coincide (quota selection $0.8961$; blend weights $0.9079$), i.e.\
+zero illusory gain.
+
+% ==============================  6. RESULTS  ===========================
+\section{Results}
+\label{sec:results}
+
+\begin{table}[!t]
+  \centering
+  \small
+  \caption{Main results under the subject-grouped five-fold protocol; all
+  quantities dimensionless in $[0,1]$.}
+  \label{tab:main}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Configuration & \hfone & Bin.\ F1 & Macro (9) & BFRB-8 & Acc. \\
+    \midrule
+    Baseline: argmax, frozen blend & 0.8746 & 0.9958 & 0.7534 & 0.7234 & 0.7969 \\
+    Argmax, re-tuned blend & 0.8720 & 0.9932 & 0.7508 & 0.7211 & 0.7980 \\
+    \textbf{Quota-OT (proposed)} & \textbf{0.9079} & \textbf{0.9978} &
+    \textbf{0.8180} & \textbf{0.7958} & \textbf{0.8592} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Quota-OT improves H-F1 by $+0.0333$ over the baseline and $+0.0359$ over argmax
+with the same blend (Table~\ref{tab:main}). The gain sits almost entirely in
+the macro term ($+0.0646$), consistent with Section~\ref{sec:intro}; accuracy
+also rises ($+0.0623$) although it was never the target, since a decoder
+enforcing the true cardinalities is closer to the truth.
+Figure~\ref{fig:perfold} shows the gain is not driven by one fold: all five
+improve, by $+0.0202$ to $+0.0411$.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig6_1_perfold.pdf}
+  \caption{Per-fold Hierarchical F1, baseline versus Quota-OT. Horizontal axis:
+  cross-validation fold (grouped by subject); vertical axis \hfone\ in $[0,1]$.
+  Thin connectors join paired measurements within a fold; all five differences
+  are positive.}
+  \label{fig:perfold}
+\end{figure}
+
+\subsection{Validity of the prior and alternative decoders}
+\label{sec:baselines}
+
+We test the prior three ways. \textbf{Fidelity:} all 74 subjects with the
+complete protocol ($N_s = 102$) match the quota exactly (L1 deviation 0); 75 of
+79 match exactly overall, mean L1 $0.41$ instances. \textbf{Oracle headroom:}
+replacing the derived quota by each subject's \emph{true} counts --- a
+label-using, non-deployable oracle --- gives $0.9090$, only $+0.0011$ above the
+derived rule, with $99.62\%$ prediction agreement. \textbf{Placebo:} keeping
+the multiset $\{2,6,8\}$ but permuting which gesture receives which count
+collapses H-F1 to $0.7429 \pm 0.0515$, a gap of $+0.1650$
+(Figure~\ref{fig:placebo}): the gain comes from knowing the protocol, not from
+the mere presence of a constraint.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig6_2_placebo.pdf}
+  \caption{Placebo test (supports Section~\ref{sec:baselines}). Horizontal
+  axis: \hfone\ in $[0,1]$; vertical axis: frequency (count of permutations,
+  $n = 20$). Grey histogram: quota multiset permuted over gesture classes.
+  Red solid: correct assignment (proposed). Blue dashed: unconstrained argmax.}
+  \label{fig:placebo}
+\end{figure}
+
+\begin{table}[!t]
+  \centering
+  \small
+  \caption{Alternative decoding strategies on identical out-of-fold posteriors;
+  the class-prior correction is tuned nestedly over
+  $\tau \in \{0, 0.25, \ldots, 2.0\}$.}
+  \label{tab:alt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Decoding strategy & Tunable & \hfone & $\Delta$ vs argmax \\
+    \midrule
+    Argmax (per-row) & none & 0.8720 & --- \\
+    Class-prior logit correction, nested $\tau$ & $\tau \ge 0$ & 0.8720 & $+0.0000$ \\
+    Uniform quota (equal counts) & none & 0.7809 & $-0.0911$ \\
+    Per-class upper bound $q_g \le 8$ & $c = 8$ & 0.9039 & $+0.0319$ \\
+    \textbf{Quota-OT, exact quota (proposed)} & \textbf{none} & \textbf{0.9079} &
+    \textbf{$+0.0359$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:alt} compares Quota-OT with the standard alternatives on the
+identical ensemble, folds and metric. The class-prior correction
+\citep{menon2021} is flat: every $\tau > 0$ is neutral or mildly harmful
+($\tau = 0.25 \to 0.8721$; $\tau = 2.0 \to 0.8646$) and the nested selection
+picks $\tau \in \{0, 0.25\}$ in all five folds, returning exactly the argmax
+value. The bottleneck is therefore not class imbalance but the absence of
+group-level cardinality structure. The exact quota also dominates the best
+upper bound ($+0.0040$), while a uniform quota is far worse, confirming that
+the \emph{specific} protocol values matter. The mechanism is directly
+visible: averaged over the 79 subjects, sequences misallocated across the 18
+classes (L1 against the true counts) fall from \textbf{25.29} under argmax to
+\textbf{0.41} under Quota-OT, a 62-fold reduction --- argmax mis-allocates
+sequences more than it mis-ranks them.
+
+\subsection{Constraint strength, robustness and per-class effects}
+
+Figure~\ref{fig:constraint}a varies constraint strength: an upper bound
+$q_g \le c$ peaks sharply at $c = 8$, the true protocol value, degrading on
+both sides (Table~\ref{tab:capapp}). Figure~\ref{fig:constraint}b corrupts the
+quota for a fraction $\rho$ of subjects (random permutation of $\{2,6,8\}$):
+performance degrades monotonically from $0.9079$ at $\rho = 0$ to
+$0.8927 \pm 0.0015$ at $\rho = 0.1$ and $0.8703 \pm 0.0021$ at $\rho = 0.25$,
+remaining \textbf{no worse than argmax ($0.8720$) up to $\rho \approx 0.25$}
+--- the method tolerates a quarter of protocol-violating subjects.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig6_3_constraint_robust.pdf}
+  \caption{(a) Constraint strength: horizontal axis per-class upper bound $c$
+  (count), vertical axis \hfone; legend gives the upper-bound sweep (blue,
+  markers), exact quota (red solid), argmax (grey dashed) and uniform quota
+  (orange dotted). (b) Robustness: horizontal axis fraction $\rho$ of subjects
+  with a corrupted quota, vertical axis \hfone; error bars $\pm 1$ s.d.\ over
+  10 replicates; horizontal references mark argmax (grey dashed) and the
+  proposed method at $\rho = 0$ (blue dotted).}
+  \label{fig:constraint}
+\end{figure}
+
+\begin{table}[!t]
+  \centering
+  \small
+  \caption{Decoder constraint ablation (supports Figure~\ref{fig:constraint}a).}
+  \label{tab:capapp}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    Decoder constraint & \hfone \\
+    \midrule
+    Upper bound $c = 6$ & 0.7846 \\
+    Upper bound $c = 7$ & 0.8455 \\
+    Upper bound $c = 8$ & 0.9039 \\
+    Upper bound $c = 9$ & 0.8943 \\
+    Upper bound $c = 10$ & 0.8889 \\
+    Upper bound $c = 12$ & 0.8796 \\
+    Uniform quota (equal counts) & 0.7809 \\
+    No constraint (argmax) & 0.8720 \\
+    \textbf{Exact quota $\qvec$ (Quota-OT)} & \textbf{0.9079} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Per-class (Figure~\ref{fig:perclass}, full values in
+Table~\ref{tab:perclassapp}), the largest gains fall on the classes weakest
+under argmax --- \emph{Scratch knee/leg skin} $+0.1813$, \emph{Write name on
+leg} $+0.1703$, \emph{Pinch knee/leg skin} $+0.1278$, \emph{Eyelash -- pull
+hair} $+0.1152$ --- while saturated classes such as \emph{Drink from
+bottle/cup} move by only $+0.0032$. This is exactly the pattern the metric
+rewards: macro F1 is dominated by the rare-prediction classes, and those are
+the rows the cardinality constraint forces the decoder to repair.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig6_5_perclass.pdf}
+  \caption{Per-class F1, baseline versus Quota-OT. Horizontal axis: gesture
+  class, ordered by improvement; vertical axis: per-class F1. Gains concentrate
+  on the classes argmax sacrifices.}
+  \label{fig:perclass}
+\end{figure}
+
+\begin{table}[!t]
+  \centering
+  \footnotesize
+  \caption{Per-class F1, baseline versus Quota-OT, ordered by improvement
+  (supports Figure~\ref{fig:perclass}).}
+  \label{tab:perclassapp}
+  \begin{tabular}{@{}p{3.0in}ccc@{}}
+    \toprule
+    Gesture class & Baseline & Quota-OT & $\Delta$ \\
+    \midrule
+    Scratch knee/leg skin & 0.6174 & 0.7987 & $+0.1813$ \\
+    Write name on leg & 0.6923 & 0.8626 & $+0.1703$ \\
+    Pinch knee/leg skin & 0.7412 & 0.8690 & $+0.1278$ \\
+    Eyelash -- pull hair & 0.6119 & 0.7271 & $+0.1152$ \\
+    Eyebrow -- pull hair & 0.5824 & 0.6881 & $+0.1056$ \\
+    Neck -- pinch skin & 0.6848 & 0.7576 & $+0.0729$ \\
+    Cheek -- pinch skin & 0.6840 & 0.7540 & $+0.0700$ \\
+    Forehead -- pull hairline & 0.7890 & 0.8590 & $+0.0700$ \\
+    Write name in air & 0.9173 & 0.9818 & $+0.0645$ \\
+    Above ear -- pull hair & 0.8212 & 0.8796 & $+0.0584$ \\
+    Forehead -- scratch & 0.8594 & 0.9038 & $+0.0445$ \\
+    Neck -- scratch & 0.7548 & 0.7968 & $+0.0419$ \\
+    Wave hello & 0.9532 & 0.9850 & $+0.0318$ \\
+    Text on phone & 0.9749 & 0.9904 & $+0.0154$ \\
+    Pull air toward your face & 0.9781 & 0.9925 & $+0.0144$ \\
+    Feel around in tray, pull out an object & 0.9810 & 0.9904 & $+0.0094$ \\
+    Glasses on/off & 0.9936 & 0.9968 & $+0.0032$ \\
+    Drink from bottle/cup & 0.9936 & 0.9968 & $+0.0032$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Member contribution, cost and significance}
+
+Per-member effects (Figure~\ref{fig:members}, Table~\ref{tab:looapp}) are
+positive for all six but uneven ($+0.029$ to $+0.034$ convolutional,
+$+0.0070$ gradient-boosted); we attribute this to posterior sharpness
+compressing the log-probability differences the transport relies on, which
+also explains why that member's weight dropped from $0.30$ to $0.15$.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig6_4_members.pdf}
+  \caption{Effect of Quota-OT on each member individually. Horizontal axis:
+  ensemble member; vertical axis: \hfone. Numbers above bars give the absolute
+  gain; every member improves.}
+  \label{fig:members}
+\end{figure}
+
+\begin{table}[!t]
+  \centering
+  \small
+  \caption{Leave-one-member-out ablation under Quota-OT; $\Delta$ relative to
+  the full ensemble ($0.9079$).}
+  \label{tab:looapp}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Configuration & \hfone & $\Delta$ \\
+    \midrule
+    Full ensemble & 0.9079 & $0.0000$ \\
+    without \texttt{cnn\_hier} & 0.8938 & $-0.0141$ \\
+    without \texttt{gbt\_s} & 0.9013 & $-0.0067$ \\
+    without \texttt{tf42} & 0.9047 & $-0.0032$ \\
+    without \texttt{m43} & 0.9051 & $-0.0029$ \\
+    without \texttt{m42} & 0.9073 & $-0.0006$ \\
+    without \texttt{m44} & 0.9075 & $-0.0004$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Every member contributes non-negatively and the strongest member accounts for
+the largest drop, so the decoder does not erase differences in member quality.
+
+Decoding all 79 subjects takes \textbf{10.48 ms} (mean 0.133 ms, max 0.288 ms;
+28.90 ms wall time including matrix setup, i.e.\ \textbf{3.6 $\mu$s per
+sequence}) on one CPU core: no meaningful inference cost, no retraining, no new
+parameters. The paired $t$-test is significant but rests on five folds, and
+Wilcoxon reaches its $n = 5$ floor of $p = 0.0625$, so we treat the
+\textbf{subject-level bootstrap} as primary evidence: over 2\,000 replicates
+the 95\% interval for the improvement is $[+0.0159, +0.0510]$, excluding zero
+in every replicate (Table~\ref{tab:stats}). The decoder is invariant to the
+fold-split seed (identical output for \texttt{random\_state} $\in
+\{0, 1, 7, 42, 2024\}$), and a guard excluding subjects with $N_s < 36$ is
+inert (smallest $N_s = 51$).
+
+\begin{table}[!t]
+  \centering
+  \small
+  \caption{Statistical significance and stability of the main result.}
+  \label{tab:stats}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Statistic & Value \\
+    \midrule
+    Per-fold mean $\pm$ s.d.\ (Quota-OT) & $0.9078 \pm 0.0163$ \\
+    Per-fold mean $\pm$ s.d.\ (baseline) & $0.8744 \pm 0.0162$ \\
+    Per-fold values (baseline) & $0.8960,\, 0.8745,\, 0.8549,\, 0.8831,\, 0.8632$ \\
+    Per-fold values (Quota-OT) & $0.9322,\, 0.8947,\, 0.8927,\, 0.9152,\, 0.9043$ \\
+    Paired $t$-test (5 folds) & $t = 9.246$, $p = 7.61\times10^{-4}$ \\
+    Wilcoxon signed-rank & $p = 0.0625$ (floor at $n = 5$) \\
+    Folds improved & $5 / 5$ \\
+    Bootstrap 95\% CI (Quota-OT / baseline) & $[0.8966, 0.9193]$ / $[0.8611, 0.8874]$ \\
+    Bootstrap 95\% CI ($\Delta$) & $[+0.0159, +0.0510]$ \\
+    $P(\Delta \le 0)$ under bootstrap & $0.0000$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Negative results}
+\label{sec:negatives}
+
+The following directions were tested and rejected under the same nested
+protocol, with $\Delta$\hfone\ against the final configuration in parentheses:
+per-class logit bias ($-0.0022$ nested, but $+0.0029$ in place --- an
+artefact), rank averaging ($-0.0013$), global temperature scaling ($0.0000$;
+mathematically neutral), logit-space blending ($-0.0019$ under Quota-OT),
+assignment-level voting ($-0.0090$), solution-informed probability injection
+($-0.0080$), a metric-aligned assignment cost $-P \cdot w_g$ ($-0.0114$), a
+seventh convolutional member ($-0.0018$), and an additional 300-epoch
+Transformer member ($-0.0002$ nested, 2\,h\,48\,min). The last establishes
+that the member pool is saturated: a single-model gain of $+0.0080$ produced
+no ensemble gain.
+
+\paragraph{Class-prior logit correction, full sweep (supports
+Table~\ref{tab:alt}).} The nested sweep gives $0.8720$ ($\tau{=}0$), $0.8721$
+($0.25$), $0.8716$ ($0.5$), $0.8709$ ($0.75$), $0.8702$ ($1.0$), $0.8684$
+($1.5$), $0.8646$ ($2.0$); nested picks across the five folds are
+$\{0.25, 0.25, 0.0, 0.25, 0.25\}$, returning exactly the argmax value $0.8720$.
+
+\subsection{Comparison with published references}
+
+\begin{table}[!t]
+  \centering
+  \small
+  \caption{Comparison against public references (footnote 2); cross-validation
+  and leaderboard scores are not interchangeable.}
+  \label{tab:bench}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Reference & \hfone & Protocol / comparability \\
+    \midrule
+    Public single model, OOF (footnote 2) & 0.8813 & OOF CV / comparable \\
+    TheoViel (3rd), full modality (footnote 2) & 0.8970 & CV / comparable \\
+    Competition winner & 0.886193 & Private LB / \textbf{not comparable} \\
+    \midrule
+    \textbf{Quota-OT (proposed)} & \textbf{0.9079} & 5-fold grouped CV \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Against the two comparable cross-validation references Quota-OT is $+0.0266$
+and $+0.0109$ (Table~\ref{tab:bench}). We deliberately do \textbf{not} claim a
+margin over the competition winner: $0.886193$ is a private-leaderboard score
+on different subjects whereas $0.9079$ is a local cross-validation score, and
+the only team publishing both numbers for one method reported CV $0.897$
+against private LB $0.852$ --- a gap of $0.045$ in the same direction and of
+the same order as our putative margin. Claiming to surpass the winner would
+require a leaderboard submission, unavailable to us.
+
+% =============================  7. DISCUSSION  =========================
+\section{Discussion}
+\label{sec:discussion}
+
+The baseline already separates targets from non-targets almost perfectly
+(binary F1 $0.9958$); what it fails to resolve is \emph{which} BFRB. A rarely
+predicted class is penalised twice under a macro metric, through precision and
+through recall, and argmax --- optimal for accuracy --- under-predicts exactly
+those classes (25.29 misallocated sequences per subject). The protocol
+constraint removes this at the group level: eight sequences must be assigned to
+each BFRB gesture and only the question ``which'' remains, turning independent
+marginal decisions into one joint decision resolved by the likelihood.
+Optimising a linearisation of the metric instead performed worse ($-0.0114$):
+it assumes predicted counts equal true counts, whereas the likelihood carries
+more information about \emph{which} rows should move. The finding also
+clarifies where not to look: the modern time-series-backbone line of work
+\citep{wu2023timesnet,nie2023patchtst,luo2024moderntcn} targets the modeling
+term, while our analysis shows the decoding term is where this benchmark's
+remaining error concentrates.
+
+\paragraph{Limitations.} (1) All selection used one five-fold split, so
+$0.9079$ is an optimistic estimate; the bootstrap interval quantifies sampling
+variability but not selection bias. (2) Quota-OT assumes unseen subjects follow
+the same protocol --- true for $74/74$ complete training subjects, unverifiable
+on test subjects; Figure~\ref{fig:constraint}b bounds the consequence at about
+$25\%$ corruption. (3) The decoder relies on relative log-probability
+differences, benefiting most from well-calibrated members; temperature scaling
+\citep{guo2017calibration} is a cheap way to recover that calibration, and
+methods that sharpen posteriors may need re-tuning. (4) It requires the evaluation unit to
+be groupable into blocks of known class composition, and is complementary to,
+not a substitute for, better architectures.
+
+% =============================  8. CONCLUSION  =========================
+\section{Conclusion}
+\label{sec:conclusion}
+
+For protocol-driven sensor benchmarks, much of the remaining error under a
+macro-averaged metric is a decoding artefact. Recovering the per-subject
+gesture quota implied by the acquisition protocol and solving the resulting
+exact-quota optimal-transport problem raises Hierarchical F1 from $0.8746$ to
+$0.9079$ with no change to any model, no new hyper-parameter and $3.6\,\mu$s
+per sequence. The gain is positive in $5/5$ folds, survives nested evaluation,
+leaves only $+0.0011$ of oracle headroom, is unaffected by the standard
+class-imbalance remedy, and concentrates on exactly the classes argmax
+sacrifices. Decoder-level use of experimental-design knowledge deserves
+attention alongside the usual pursuit of stronger architectures.
+
+% ==============================  REFERENCES  ===========================
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

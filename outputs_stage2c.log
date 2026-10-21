@@ -1,0 +1,13 @@
+[device] cuda
+[data] sequences=7947  subjects=79  dropped_subjects=['SUBJ_045235', 'SUBJ_019262']
+[data] channels built (1s): shape[0]=39, len p50=59
+[data] classes=18
+[fold 0] n=1626 best_H-F1=0.8707 | full H-F1=0.8707 | IMU-only H-F1=0.7915 (519s)
+[fold 1] n=1581 best_H-F1=0.8472 | full H-F1=0.8472 | IMU-only H-F1=0.7875 (523s)
+[fold 2] n=1626 best_H-F1=0.8200 | full H-F1=0.8200 | IMU-only H-F1=0.7541 (519s)
+[fold 3] n=1584 best_H-F1=0.8575 | full H-F1=0.8575 | IMU-only H-F1=0.7750 (523s)
+[fold 4] n=1530 best_H-F1=0.8346 | full H-F1=0.8346 | IMU-only H-F1=0.7566 (525s)
+[OOF full] H-F1=0.8459 (bin=0.9878, macro9=0.7040) macro18=0.7756 acc=0.7568
+[OOF imu_only] H-F1=0.7730 (bin=0.9803, macro9=0.5657) macro18=0.7039 acc=0.6592
+[done] 2611s
+EXIT=0

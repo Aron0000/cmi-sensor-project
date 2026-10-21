@@ -1,0 +1,148 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chen et~al.(2021)Chen, Zhang, Yao, Guo, Yu, and Liu]{chen2021deep}
+Kaixuan Chen, Dalin Zhang, Lina Yao, Bin Guo, Zhiwen Yu, and Yunhao Liu.
+\newblock Deep learning for sensor-based human activity recognition: Overview,
+  challenges, and opportunities.
+\newblock \emph{ACM Computing Surveys}, 54\penalty0 (4):\penalty0 1--40, 2021.
+
+\bibitem[Cui et~al.(2021)Cui, Zhong, Liu, Yu, and Jia]{cui2021}
+Jiequan Cui, Zhisheng Zhong, Shu Liu, Bei Yu, and Jiaya Jia.
+\newblock Parametric contrastive learning.
+\newblock In \emph{IEEE/CVF International Conference on Computer Vision
+  (ICCV)}, pp.\  715--724, 2021.
+
+\bibitem[Cuturi(2013)]{cuturi2013}
+Marco Cuturi.
+\newblock Sinkhorn distances: Lightspeed computation of optimal transport.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~26, pp.\  2292--2300, 2013.
+
+\bibitem[Frogner et~al.(2015)Frogner, Zhang, Mobahi, Araya, and
+  Poggio]{frogner2015wasserstein}
+Charlie Frogner, Chiyuan Zhang, Hossein Mobahi, Mauricio Araya, and Tomaso~A.
+  Poggio.
+\newblock Learning with a {W}asserstein loss.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~28, 2015.
+
+\bibitem[Guo et~al.(2017)Guo, Pleiss, Sun, and Weinberger]{guo2017calibration}
+Chuan Guo, Geoff Pleiss, Yu~Sun, and Kilian~Q. Weinberger.
+\newblock On calibration of modern neural networks.
+\newblock In \emph{International Conference on Machine Learning (ICML)},
+  volume~70, pp.\  1321--1330, 2017.
+
+\bibitem[He \& Garcia(2009)He and Garcia]{he2009learning}
+Haibo He and Edwardo~A. Garcia.
+\newblock Learning from imbalanced data.
+\newblock \emph{IEEE Transactions on Knowledge and Data Engineering},
+  21\penalty0 (9):\penalty0 1263--1284, 2009.
+
+\bibitem[Huang et~al.(2017)Huang, Li, Pleiss, Liu, Hopcroft, and
+  Weinberger]{huang2017snapshot}
+Gao Huang, Yixuan Li, Geoff Pleiss, Zhuang Liu, John~E. Hopcroft, and Kilian~Q.
+  Weinberger.
+\newblock Snapshot ensembles: Train 1, get {M} for free.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2017.
+
+\bibitem[Ismail~Fawaz et~al.(2019)Ismail~Fawaz, Forestier, Weber, Idoumghar,
+  and Muller]{fawaz2019deep}
+Hassan Ismail~Fawaz, Germain Forestier, Jonathan Weber, Lhassane Idoumghar, and
+  Pierre-Alain Muller.
+\newblock Deep learning for time series classification: A review.
+\newblock \emph{Data Mining and Knowledge Discovery}, 33\penalty0 (4):\penalty0
+  917--963, 2019.
+
+\bibitem[Kuhn(1955)]{kuhn1955}
+Harold~W. Kuhn.
+\newblock The {H}ungarian method for the assignment problem.
+\newblock \emph{Naval Research Logistics Quarterly}, 2\penalty0
+  (1--2):\penalty0 83--97, 1955.
+
+\bibitem[Luo \& Wang(2024)Luo and Wang]{luo2024moderntcn}
+Donghao Luo and Xue Wang.
+\newblock {ModernTCN}: A modern pure convolution structure for general time
+  series analysis.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+
+\bibitem[Madgwick(2010)]{madgwick2010}
+Sebastian Madgwick.
+\newblock An efficient orientation filter for inertial and inertial/magnetic
+  sensor arrays.
+\newblock Technical report, University of Bristol, 2010.
+
+\bibitem[Menon et~al.(2021)Menon, Jayasumana, Rawat, Jain, Veit, and
+  Kumar]{menon2021}
+Aditya~Krishna Menon, Sadeep Jayasumana, Ankit~Singh Rawat, Himanshu Jain,
+  Andreas Veit, and Sanjiv Kumar.
+\newblock Long-tail learning via logit adjustment.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2021.
+
+\bibitem[Mensch \& Blondel(2018)Mensch and Blondel]{mensch2018ddp}
+Arthur Mensch and Mathieu Blondel.
+\newblock Differentiable dynamic programming for structured prediction and
+  attention.
+\newblock In \emph{International Conference on Machine Learning (ICML)},
+  volume~80, 2018.
+
+\bibitem[Niculae et~al.(2018)Niculae, Martins, Blondel, and
+  Cardie]{niculae2018sparsemap}
+Vlad Niculae, Andr{\'e} F.~T. Martins, Mathieu Blondel, and Claire Cardie.
+\newblock {SparseMAP}: Differentiable sparse structured inference.
+\newblock In \emph{International Conference on Machine Learning (ICML)},
+  volume~80, 2018.
+
+\bibitem[Nie et~al.(2023)Nie, Nguyen, Sinthong, and
+  Kalagnanam]{nie2023patchtst}
+Yuqi Nie, Nam~H. Nguyen, Phanwadee Sinthong, and Jayant Kalagnanam.
+\newblock A time series is worth 64 words: Long-term forecasting with
+  transformers.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+
+\bibitem[Peyr{\'e} \& Cuturi(2019)Peyr{\'e} and Cuturi]{peyre2019}
+Gabriel Peyr{\'e} and Marco Cuturi.
+\newblock Computational optimal transport: With applications to data science.
+\newblock \emph{Foundations and Trends in Machine Learning}, 12\penalty0
+  (4--5):\penalty0 354--607, 2019.
+
+\bibitem[Tang et~al.(2025)Tang, Rahmanian, Shavlovsky, Thekumparampil, Xiao,
+  and Ying]{tang2025sinkhorn}
+Xun Tang, Holakou Rahmanian, Michael Shavlovsky, Kiran~Koshy Thekumparampil,
+  Tesi Xiao, and Lexing Ying.
+\newblock A {S}inkhorn-type algorithm for constrained optimal transport.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+
+\bibitem[Tsochantaridis et~al.(2005)Tsochantaridis, Joachims, Hofmann, and
+  Altun]{tsochantaridis2005}
+Ioannis Tsochantaridis, Thorsten Joachims, Thomas Hofmann, and Yasemin Altun.
+\newblock Large margin methods for structured and interdependent output
+  variables.
+\newblock \emph{Journal of Machine Learning Research}, 6:\penalty0 1453--1484,
+  2005.
+
+\bibitem[Wang et~al.(2025)Wang, Li, Li, Chen, Gong, Chen, and
+  Chen]{wang2025otimpute}
+Hao Wang, {zhengnan li} Li, Haoxuan Li, Xu~Chen, Mingming Gong, {BinChen} Chen,
+  and Zhichao Chen.
+\newblock Optimal transport for time series imputation.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+
+\bibitem[Wu et~al.(2023)Wu, Hu, Liu, Zhou, Wang, and Long]{wu2023timesnet}
+Haixu Wu, Tengge Hu, Yong Liu, Hang Zhou, Jianmin Wang, and Mingsheng Long.
+\newblock {TimesNet}: Temporal 2{D}-variation modeling for general time series
+  analysis.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+
+\end{thebibliography}

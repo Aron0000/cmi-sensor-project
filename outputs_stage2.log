@@ -1,0 +1,22 @@
+[load] parquet cache found -> E:\cmi-detect\outputs\stage1\train_cache.parquet
+[load] shape=(574945, 341)
+  features 1000/8151  (24s)
+  features 2000/8151  (47s)
+  features 3000/8151  (69s)
+  features 4000/8151  (91s)
+  features 5000/8151  (113s)
+  features 6000/8151  (137s)
+  features 7000/8151  (159s)
+  features 8000/8151  (184s)
+[features] built (8151, 268) in 188.9s
+[features] cached -> E:\cmi-detect\outputs\stage2\features_raw.parquet
+[data] X=(8151, 536)  n_classes=18  n_subjects=81
+[baseline] Dummy(most_frequent) macro-F1 = 0.0081
+[fold 0] subjects held-out; val_seq=1632  macro-F1=0.7169
+[fold 1] subjects held-out; val_seq=1631  macro-F1=0.6559
+[fold 2] subjects held-out; val_seq=1627  macro-F1=0.6560
+[fold 3] subjects held-out; val_seq=1626  macro-F1=0.6764
+[fold 4] subjects held-out; val_seq=1635  macro-F1=0.7075
+[OOF] overall macro-F1 = 0.6825  (mean fold 0.6825 +/- 0.0255)
+[save] metrics -> E:\cmi-detect\outputs\stage2\stage2_metrics.json
+[done] total runtime 614.7s

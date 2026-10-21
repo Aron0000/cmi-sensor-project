@@ -1,0 +1,12 @@
+[device] cuda (NVIDIA GeForce RTX 2080)
+[data] sequences=8151  channels=24  classes=18  subjects=81
+[data] cached tensors -> E:\cmi-detect\outputs\stage2_deep\seq_tensors.pt
+[fold 0] val_seq=1632  best_val_macro-F1=0.5389  (89s)
+[fold 1] val_seq=1631  best_val_macro-F1=0.4882  (114s)
+[fold 2] val_seq=1627  best_val_macro-F1=0.5130  (149s)
+[fold 3] val_seq=1626  best_val_macro-F1=0.5094  (183s)
+[fold 4] val_seq=1635  best_val_macro-F1=0.5063  (217s)
+[OOF] overall macro-F1 = 0.5108  (mean fold 0.5112 +/- 0.0163)
+[compare] GBT OOF macro-F1 = 0.6825  |  Deep OOF macro-F1 = 0.5108
+[done] total runtime 217.6s
+EXIT=0

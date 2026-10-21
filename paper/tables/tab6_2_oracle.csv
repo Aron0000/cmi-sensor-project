@@ -1,0 +1,4 @@
+Decoder,H-F1
+Unconstrained argmax,0.8719695615451643
+"Proposed: derived quota {2, 6, 8}",0.9079150534784216
+Oracle: true per-subject counts (not deployable),0.909

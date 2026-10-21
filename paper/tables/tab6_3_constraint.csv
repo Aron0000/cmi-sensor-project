@@ -1,0 +1,10 @@
+Decoder constraint,H-F1
+upper bound $c = 6$,0.7846065220074152
+upper bound $c = 7$,0.8454596518792394
+upper bound $c = 8$,0.9039421555876332
+upper bound $c = 9$,0.8943188521742642
+upper bound $c = 10$,0.8888941292096821
+upper bound $c = 12$,0.8795988988406593
+uniform quota (equal counts),0.7808891176878874
+no constraint (argmax),0.8719695615451643
+exact quota $\mathbf{q}$ (proposed),0.9079150534784216

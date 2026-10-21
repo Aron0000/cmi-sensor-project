@@ -1,0 +1,9 @@
+Statistic,Value
+Per-fold mean $\pm$ std (proposed),0.9078 $\pm$ 0.0163
+Per-fold mean $\pm$ std (baseline),0.8744 $\pm$ 0.0162
+Paired $t$-test (5 folds),"$t$ = 9.246, $p$ = 0.00076"
+Wilcoxon signed-rank,$p$ = 0.0625
+Folds improved,5 / 5
+Subject-level bootstrap 95% CI (proposed),"[0.8966, 0.9193]"
+Subject-level bootstrap 95% CI ($\Delta$),"[+0.0159, +0.0510]"
+$P(\Delta \leq 0)$ under bootstrap,0.0000
