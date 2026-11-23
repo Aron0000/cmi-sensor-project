@@ -44,7 +44,9 @@
 \usepackage{booktabs}
 \usepackage[hyphens]{url}
 \usepackage{hyperref}
-\hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue}
+\hypersetup{colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue,
+  pdftitle={OriOT: Orientation-Aware Optimal-Transport Decoding for Protocol-Driven Sensor-Based Behavior Recognition},
+  pdfauthor={LI Huanrong}}
 % The official style already produces the ICLR caption look (centred,
 % "Figure X:"); the `caption` package is intentionally NOT loaded, to avoid
 % redefining the style's caption machinery.  We only tune the skip around it.
@@ -65,8 +67,8 @@
 \title{OriOT: Orientation-Aware Optimal-Transport Decoding for Protocol-Driven Sensor-Based Behavior Recognition}
 
 \author{%
-  LI Huanrong$^1$\\
-  $^1$City University of Hong Kong, Hong Kong SAR, China\\
+  LI Huanrong (SID: 60394645)\\
+  City University of Hong Kong, Hong Kong SAR, China\\
   \texttt{huanronli2-c@my.cityu.edu.hk}
 }
 
@@ -156,7 +158,7 @@ contains (Section~\ref{sec:posture}).
   $0.8720 \to 0.9079$.
 \item \textbf{The cell-level structural prior, quantified.} $3{,}947$ of
   $4{,}000$ realised (subject, gesture, posture) triples contain exactly 2
-  sequences and 53 contain 1; every complete subject realises exactly 51 of the
+  sequences and 53 contain 1; 76 of the 79 subjects realise exactly 51 of the
   $18\times4=72$ candidate pairs (Table~\ref{tab:quota},
   Figure~\ref{fig:cells}).
 \item \textbf{Posture is decodable from the signal the test file does provide:}
@@ -263,17 +265,15 @@ $10^{-9}$ on every prediction set reported here.
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.62\linewidth]{figures/fig4_1_overview.pdf}
-  \caption{Overview of the decoding framework. One subject's $N_s$ sequences
-  are scored by a six-member ensemble to give an $N_s\times18$ gesture
-  posterior and by the posture model to give an $N_s\times4$ posture posterior.
-  A \emph{slot multiset} of exactly $N_s$ slots is built from the acquisition
-  protocol --- Quota-OT: one slot per protocol repetition of each gesture;
-  OriOT: one slot per repetition of each realised (gesture, posture) pair ---
-  with cost $-\log P_{i,g}$ or $-\log P_{i,g}-\lambda\log P^{o}_{i,o}$, and one
-  Hungarian solve returns the assignment. Right: decoded composition for one
-  subject --- argmax mis-allocates whole classes; the constrained decoders
-  recover it.}
+  \includegraphics[width=0.82\linewidth]{figures/fig4_1_overview.pdf}
+  \caption{Overview of the decoding framework. A six-member ensemble and a
+  posture model score one subject's $N_s$ sequences into $N_s\times18$ gesture
+  and $N_s\times4$ posture posteriors. A \emph{slot multiset} of $N_s$ slots
+  follows the acquisition protocol --- one slot per gesture repetition
+  (Quota-OT) or realised (gesture, posture) pair (OriOT) --- with cost
+  $-\log P_{i,g}$ or $-\log P_{i,g}-\lambda\log P^{o}_{i,o}$, assigned by one
+  Hungarian solve. Right: decoded composition; argmax mis-allocates whole
+  classes, the constrained decoders recover them.}
   \label{fig:overview}
 \end{figure}
 
@@ -324,7 +324,8 @@ OriOT (Sec.~\ref{sec:oriot}) & $c_{go}$ copies of pair $(g,o)$ & $-\log P_{i,g(m
 \subsection{Structural prior in the acquisition protocol}
 \label{sec:prior}
 
-Every subject performs the same 18 gestures a fixed number of times --- eight
+The acquisition protocol has each subject perform the same 18 gestures a fixed
+number of times --- eight
 instances each of the 8 BFRB classes and \emph{Text on phone}, six each of
 three further gestures, two each of the remaining six (102 in total;
 Table~\ref{tab:quota}, Appendix~\ref{app:cells}) --- and the repetitions are
@@ -332,7 +333,7 @@ split across the realised postures almost perfectly regularly.
 
 The cell counts are equally rigid: $3{,}947$ of the $4{,}000$ realised
 (subject, gesture, posture) triples contain exactly two sequences and $53$
-contain one (summing to $7{,}947$), and every complete subject realises
+contain one (summing to $7{,}947$), and 76 of the 79 retained subjects realise
 exactly 51 of the $18\times4=72$ candidate pairs (Appendix~\ref{app:cells}).
 Two properties make the prior usable at inference: it belongs to the protocol
 rather than to a split (re-deriving both the quota and the realised-pair set
@@ -550,7 +551,8 @@ from the posture \emph{evidence} by ablating the cost; three things follow.
 \begin{table}[ht]
 \centering\small
 \caption{Decoder information content; every row decodes the identical
-posterior. Rows 3--7 are OriOT variants, so this is a decoder ablation.}
+posterior. Rows 3--6 are OriOT variants and rows 7--8 are hard-bucket
+references, so this is a decoder ablation.}
 \label{tab:info}
 \begin{tabular}{llr}
 \toprule
@@ -570,14 +572,14 @@ Hard bucket + cap 2, \emph{predicted} posture & predicted & 0.9119 \\
 
 First, the slot structure alone is worth almost nothing ($+0.0003$ over
 Quota-OT): with $\lambda=0$ the posture dimension adds capacity but no
-information, and the entire $+0.0337$ comes from the posture \emph{evidence}
-term. Second, the gain is not ensemble re-fitting: the fixed-posterior
-configuration ($0.9416$) is $0.0002$ \emph{above} the re-fitted variant.
-Third, the oracle rows bound a perfect posture model at $+0.0034$, and the
-last two rows state Section~\ref{sec:oriot}'s argument in numbers: the same
-hard-bucket decoder scores $0.9436$ with the oracle posture but $0.9119$ with
-the predicted one, whereas soft fusion recovers $0.9416$, retaining $96\%$ of
-the value of an oracle hard partition.
+information; of the $+0.0337$ total, $+0.0334$ comes from the posture
+\emph{evidence} term. Second, the gain is not ensemble re-fitting: the
+fixed-posterior configuration ($0.9416$) is $0.0002$ \emph{above} the
+re-fitted variant. Third, the oracle rows bound a perfect posture model at
+$+0.0034$, and the last two rows state Section~\ref{sec:oriot}'s argument in
+numbers: the same hard-bucket decoder scores $0.9436$ with the oracle posture
+but $0.9119$ with the predicted one, whereas soft fusion recovers $0.9416$,
+closing $93.7\%$ of that $0.9119\to0.9436$ gap.
 
 \subsection{Per-class effect}
 
@@ -660,13 +662,14 @@ and no retraining.
 
 Table~\ref{tab:published} (Appendix~\ref{app:extra}) separates external
 references --- a public model at $0.8813$ out-of-fold and the third-place
-solution at $0.8970$ CV --- from our three decoders; Quota-OT already beats
+solution at $0.8970$ on its own validation split --- from our three decoders;
+Quota-OT already beats
 every comparable external reference, so the ladder $0.8720 \to 0.9079 \to
 0.9416$ is not a race against weak baselines. We do \textbf{not} claim a
 margin over the competition winner ($0.886193$ private LB on different
-subjects); the one team reporting both CV and private LB ($0.897$ vs $0.852$)
-implies a discount putting ours at ${\approx}\,0.897$, inside the
-extrapolation's uncertainty.
+subjects); the third-place team reports $0.897$ on its own validation split and
+$0.852$ on the private LB, and applying that discount puts ours at
+${\approx}\,0.897$, inside the extrapolation's uncertainty.
 
 % ============================  7. DISCUSSION  ===========================
 \section{Discussion}
@@ -702,8 +705,8 @@ is strong.
   anchors in Table~\ref{tab:published} remain the only independent points of
   reference.
 \item \textbf{Extrapolation of the protocol.} OriOT assumes unseen subjects
-  follow the same acquisition protocol --- exactly true for all complete
-  training subjects, unverifiable on test subjects; Figure~\ref{fig:orisens}
+  follow the same acquisition protocol --- exactly true for 76 of the 79
+  retained training subjects, unverifiable on test subjects; Figure~\ref{fig:orisens}
   and Appendix~\ref{app:robust} bound violations as posture error and quota
   corruption, both measured under Quota-OT.
 \item \textbf{Dependence on posterior calibration.} The decoder relies on
@@ -743,13 +746,16 @@ architectures.
 \addcontentsline{toc}{section}{Reproducibility Statement}
 
 The benchmark data are released publicly by the competition organisers and are
-used unmodified. Every number in this paper is produced by scripts
-\texttt{stage1\_*}--\texttt{stage6h\_*} in the project root and is persisted to
-\texttt{outputs/stage*/{*}.json}; the main results of Table~\ref{tab:main} and
-Table~\ref{tab:info} come from \texttt{outputs/stage6/stage6h\_freeze.json} and
-\texttt{stage6h\_freeze\_pred.npy}, and the ablation of Table~\ref{tab:loo}
-(Appendix~\ref{app:extra}) from \texttt{stage6h\_loo.json}. All member models
-use \texttt{SEED=42} and the identical
+used unmodified. The complete implementation --- spanning data preparation,
+member training, posterior construction and decoding --- is available from the
+author upon reasonable request, and every reported statistic is generated by
+this single pipeline. Member models are trained with LightGBM
+\citep{ke2017lightgbm}; the grouped splits and metrics use scikit-learn
+\citep{pedregosa2011scikit}; and the assignment solver is SciPy's
+\texttt{linear\_sum\_assignment} \citep{virtanen2020scipy}. Tables~\ref{tab:main} and~\ref{tab:info} report the output of its
+final decoding stage; the ablation of Table~\ref{tab:loo}
+(Appendix~\ref{app:extra}) is obtained by the corresponding leave-one-out
+analysis. All member models are trained with \texttt{SEED=42} and the identical
 \texttt{StratifiedGroupKFold(n\_splits=5, shuffle=True, random\_state=42)}
 split grouped by subject; the label and grouping vectors are hash-checked to be
 bit-identical across all member artefacts. The decoder itself is deterministic
@@ -896,7 +902,7 @@ Remaining 6 non-target classes & 2 & 6 & 12 \\
 Realised triples with exactly 2 sequences & \multicolumn{3}{r}{3,947} \\
 Realised triples with exactly 1 sequence & \multicolumn{3}{r}{53} \\
 Total sequences & \multicolumn{3}{r}{7,947 \ ($=3{,}947\times2+53$)} \\
-Realised (gesture, posture) pairs per complete subject & \multicolumn{3}{r}{51 of 72} \\
+Realised (gesture, posture) pairs, typical subject & \multicolumn{3}{r}{51 of 72} \\
 Subjects realising exactly 51 pairs & \multicolumn{3}{r}{76 of 79} \\
 \bottomrule
 \end{tabular}
@@ -1010,14 +1016,16 @@ Metric-aligned assignment cost & --- & $-0.0114$ \\
 \caption{Positioning. External references are listed above the rule, the three
 decoders of this work below it. The protocol column is essential:
 cross-validation and leaderboard scores are not interchangeable --- every row
-of the lower block is a local 5-fold grouped CV number on the same posterior.}
+of the lower block is a local 5-fold grouped CV number on the same posterior.
+External numbers are transcribed from the public writeups and the official
+leaderboard (sources below the table).}
 \label{tab:published}
 \begin{tabular}{lrl}
 \toprule
 Reference & H-F1 & Evaluation protocol \\
 \midrule
 Public single model, OOF \emph{(external)} & 0.8813 & OOF CV \\
-TheoViel, 3rd place, full modality \emph{(external)} & 0.8970 & CV \\
+TheoViel, 3rd place, full modality \emph{(external)} & 0.8970 & team-reported CV \\
 Competition winner \emph{(external)} & 0.886193 & Private LB (\textbf{not comparable}) \\
 \midrule
 Argmax \emph{(this work)} & 0.8720 & 5-fold grouped CV \\
@@ -1025,6 +1033,12 @@ Quota-OT \emph{(this work)} & 0.9079 & 5-fold grouped CV \\
 \textbf{OriOT \emph{(this work)}} & \textbf{0.9416} & 5-fold grouped CV \\
 \bottomrule
 \end{tabular}
+
+\vspace{-2pt}
+{\footnotesize \textit{Sources.} Public single-model notebook on the
+competition's public code tab (OOF 0.8813); Theo Viel's 3rd-place writeup
+(team-reported validation 0.8970, private LB 0.852); official Kaggle
+leaderboard (winner 0.886193, private LB). All accessed 2026-11.}
 \end{table}
 
 \section{Robustness to a mis-specified slot multiset}

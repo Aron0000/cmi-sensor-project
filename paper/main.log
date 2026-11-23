@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  21 OCT 2026 09:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  23 NOV 2026 10:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -22,23 +22,29 @@ File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 \abovecaptionskip=\skip49
 \belowcaptionskip=\skip50
 \bibindent=\dimen150
-) (./iclr2026_conference.sty (e:/TexLive/texlive/2026/texmf-dist/tex/latex/eso-
-pic/eso-pic.sty
+)
+(./iclr2026_conference.sty
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/eso-pic/eso-pic.sty
 Package: eso-pic 2026/05/31 v3.0e eso-pic (RN)
 \ESO@tempdima=\dimen151
 \ESO@tempdimb=\dimen152
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/graphics/keyval.sty
 Package: keyval 2026-05-17 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
-) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/graphics-def/pdftex.def
 File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
-) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/graphics/mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
 Package xcolor Info: Model `RGB' extended on input line 1365.
@@ -48,7 +54,8 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-)) (./fancyhdr.sty
+))
+(./fancyhdr.sty
 \fancy@headwidth=\skip51
 \f@ncyO@elh=\skip52
 \f@ncyO@erh=\skip53
@@ -75,24 +82,31 @@ LaTeX Info: Redefining \cite on input line 694.
 \cv@tot=\count287
 \cv@tmpc@=\count288
 \cv@tmpc=\count289
-) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty
 Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
-) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/psnfss/times.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/psnfss/times.sty
 Package: times 2020/03/25 PSNFSS-v9.3 (SPQR) 
-) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2026/05/19 v2.18d AMS math features
 \@mathmargin=\skip62
+
 For additional information on amsmath, use the `?' option.
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty
 Package: amstext 2024/11/17 v2.01 AMS text
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks18
 \ex@=\dimen156
-)) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty
+))
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen157
-) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count290
@@ -142,8 +156,10 @@ LaTeX Info: Redefining \Relbar on input line 970.
 \mathdisplay@stack=\toks22
 LaTeX Info: Redefining \[ on input line 2965.
 LaTeX Info: Redefining \] on input line 2966.
-) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/amsfonts/amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/amsfonts/amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
@@ -151,20 +167,25 @@ Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-)) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
+))
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/graphics/graphicx.sty
 Package: graphicx 2026-05-17 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/graphics/graphics.sty
 Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/graphics/trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
 )
 \Gin@req@height=\dimen165
 \Gin@req@width=\dimen166
-) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen167
 \lightrulewidth=\dimen168
@@ -183,62 +204,79 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisruleclass=\count304
 \@lastruleclass=\count305
 \@thisrulewidth=\dimen179
-) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/url/url.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
-) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2026-10-09 v7.01s Hypertext links for LaTeX
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/generic/iftex/iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
-) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
-) (e:/TexLive/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-) (e:/TexLive/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/generic/pdfescape/pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
-) (e:/TexLive/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
 Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
 )
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/generic/infwarerr/infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
-)) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty
+))
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/hycolor/hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/refcount/refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 )
 (e:/TexLive/texlive/2026/texmf-dist/tex/generic/gettitlestring/gettitlestring.s
 ty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
-(e:/TexLive/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+ (e:/TexLive/texlive/2026/texmf-dist/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
 \c@section@level=\count306
-) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count307
-) (e:/TexLive/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/generic/stringenc/stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
 \@linkdim=\dimen180
 \Hy@linkcounter=\count308
 \Hy@pagecounter=\count309
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2026-10-09 v7.01s Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
-) (e:/TexLive/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count310
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/hyperref/puenc.def
 File: puenc.def 2026-10-09 v7.01s Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
@@ -254,8 +292,10 @@ Package hyperref Info: Bookmarks ON on input line 4466.
 \c@Hy@tempcnt=\count311
 LaTeX Info: Redefining \url on input line 4805.
 \XeTeXLinkMargin=\dimen181
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
@@ -275,6 +315,7 @@ Package hyperref Info: PDF/A mode OFF on input line 6121.
 \c@Hfootnote=\count315
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/hyperref/hpdftex.def
 File: hpdftex.def 2026-10-09 v7.01s Hyperref driver for pdfTeX
 \Fld@listcount=\count316
@@ -291,35 +332,38 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip65
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 47.
-LaTeX Font Info:    Trying to load font information for T1+ptm on input line 73
+Package hyperref Info: Option `colorlinks' set `true' on input line 49.
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 75
 .
-(e:/TexLive/texlive/2026/texmf-dist/tex/latex/psnfss/t1ptm.fd
+ (e:/TexLive/texlive/2026/texmf-dist/tex/latex/psnfss/t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
-) (e:/TexLive/texlive/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def
+)
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count318
-) (./main.aux)
+)
+(./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 73.
-LaTeX Font Info:    ... okay on input line 73.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 75.
+LaTeX Font Info:    ... okay on input line 75.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 75.
+LaTeX Font Info:    ... okay on input line 75.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 75.
+LaTeX Font Info:    ... okay on input line 75.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 75.
+LaTeX Font Info:    ... okay on input line 75.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 75.
+LaTeX Font Info:    ... okay on input line 75.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 75.
+LaTeX Font Info:    ... okay on input line 75.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 75.
+LaTeX Font Info:    ... okay on input line 75.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 75.
+LaTeX Font Info:    ... okay on input line 75.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 75.
+LaTeX Font Info:    ... okay on input line 75.
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count319
@@ -337,31 +381,36 @@ LaTeX Font Info:    ... okay on input line 73.
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 85.
+
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring ON on input line 73.
+Package hyperref Info: Link coloring ON on input line 75.
+
 (./main.out) (./main.out)
 \@outlinefile=\write3
 \openout3 = `main.out'.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 78.
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 80
+.
+
+(e:/TexLive/texlive/2026/texmf-dist/tex/latex/psnfss/t1pcr.fd
+File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
+)
+LaTeX Font Info:    Trying to load font information for U+msa on input line 93.
+
 
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 78.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 93.
+
 
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 78
-.
-(e:/TexLive/texlive/2026/texmf-dist/tex/latex/psnfss/t1pcr.fd
-File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
-)
-Underfull \hbox (badness 10000) in paragraph at lines 117--117
+Underfull \hbox (badness 10000) in paragraph at lines 119--119
 [][][][][]$\T1/pcr/m/n/9 https : / / www . kaggle . com / competitions / cmi -[
 ] detect -[] behavior -[] with -[] sensor -[]
  []
@@ -370,42 +419,46 @@ Underfull \hbox (badness 10000) in paragraph at lines 117--117
 
 {e:/TexLive/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{e:/TexLi
 ve/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}] [2]
-<figures/fig4_1_overview.pdf, id=260, 420.94325pt x 232.92807pt>
+<figures/fig4_1_overview.pdf, id=260, 570.08914pt x 294.2519pt>
 File: figures/fig4_1_overview.pdf Graphic file (type pdf)
 <use figures/fig4_1_overview.pdf>
-Package pdftex.def Info: figures/fig4_1_overview.pdf  used on input line 266.
-(pdftex.def)             Requested size: 246.43874pt x 136.3672pt.
-[3 <./figures/fig4_1_overview.pdf>] [4] [5]
-<figures/fig6_1_perfold.pdf, id=388, 354.49008pt x 169.38861pt>
+Package pdftex.def Info: figures/fig4_1_overview.pdf  used on input line 268.
+(pdftex.def)             Requested size: 325.9406pt x 168.24167pt.
+ [3] [4 <./figures/fig4_1_overview.pdf>] [5]
+<figures/fig6_1_perfold.pdf, id=388, 385.69312pt x 181.09492pt>
 File: figures/fig6_1_perfold.pdf Graphic file (type pdf)
 <use figures/fig6_1_perfold.pdf>
-Package pdftex.def Info: figures/fig6_1_perfold.pdf  used on input line 537.
-(pdftex.def)             Requested size: 246.43874pt x 117.75703pt.
-[6]
-<figures/fig6_5_perclass.pdf, id=401, 350.72601pt x 248.28195pt>
+Package pdftex.def Info: figures/fig6_1_perfold.pdf  used on input line 538.
+(pdftex.def)             Requested size: 246.43874pt x 115.70967pt.
+ [6]
+<figures/fig6_5_perclass.pdf, id=401, 512.97087pt x 222.48843pt>
 File: figures/fig6_5_perclass.pdf Graphic file (type pdf)
 <use figures/fig6_5_perclass.pdf>
-Package pdftex.def Info: figures/fig6_5_perclass.pdf  used on input line 586.
-(pdftex.def)             Requested size: 254.39014pt x 180.08502pt.
-<figures/fig6_6_orisens.pdf, id=403, 354.49008pt x 181.17043pt>
+Package pdftex.def Info: figures/fig6_5_perclass.pdf  used on input line 588.
+(pdftex.def)             Requested size: 254.39014pt x 110.3341pt.
+ [7 <./figures/fig6_1_perfold.pdf> <./figures/fig6_5_perclass.pdf>]
+<figures/fig6_6_orisens.pdf, id=429, 385.69312pt x 193.76874pt>
 File: figures/fig6_6_orisens.pdf Graphic file (type pdf)
 <use figures/fig6_6_orisens.pdf>
-Package pdftex.def Info: figures/fig6_6_orisens.pdf  used on input line 609.
-(pdftex.def)             Requested size: 246.43874pt x 125.94762pt.
-[7 <./figures/fig6_1_perfold.pdf>] [8 <./figures/fig6_5_perclass.pdf> <./figure
-s/fig6_6_orisens.pdf>] [9] (./main.bbl [10]) [11]
-<figures/fig4_3_cells.pdf, id=492, 411.31456pt x 183.9516pt>
+Package pdftex.def Info: figures/fig6_6_orisens.pdf  used on input line 611.
+(pdftex.def)             Requested size: 246.43874pt x 123.80754pt.
+ [8 <./figures/fig6_6_orisens.pdf>]
+Underfull \vbox (badness 1097) has occurred while \output is active []
+
+ [9]
+(./main.bbl [10] [11])
+<figures/fig4_3_cells.pdf, id=501, 411.31456pt x 183.9516pt>
 File: figures/fig4_3_cells.pdf Graphic file (type pdf)
 <use figures/fig4_3_cells.pdf>
-Package pdftex.def Info: figures/fig4_3_cells.pdf  used on input line 907.
+Package pdftex.def Info: figures/fig4_3_cells.pdf  used on input line 913.
 (pdftex.def)             Requested size: 397.48499pt x 177.76477pt.
-<figures/fig6_7_oriacc.pdf, id=496, 350.72601pt x 147.20586pt>
+<figures/fig6_7_oriacc.pdf, id=505, 350.72601pt x 147.20586pt>
 File: figures/fig6_7_oriacc.pdf Graphic file (type pdf)
 <use figures/fig6_7_oriacc.pdf>
-Package pdftex.def Info: figures/fig6_7_oriacc.pdf  used on input line 930.
+Package pdftex.def Info: figures/fig6_7_oriacc.pdf  used on input line 936.
 (pdftex.def)             Requested size: 397.48499pt x 166.83258pt.
-[12] [13 <./figures/fig4_3_cells.pdf> <./figures/fig6_7_oriacc.pdf>] [14] [15] 
-(./main.aux)
+ [12] [13 <./figures/fig4_3_cells.pdf>] [14 <./figures/fig6_7_oriacc.pdf>] [15]
+ [16] (./main.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
@@ -414,13 +467,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: E35958C64085853BCED6E23B9E3F1D9A;6865.
  ) 
 Here is how much of TeX's memory you used:
- 11482 strings out of 467050
- 172227 string characters out of 5406317
- 614304 words of memory out of 5000000
- 40577 multiletter control sequences out of 15000+600000
+ 11495 strings out of 467050
+ 172521 string characters out of 5406317
+ 614550 words of memory out of 5000000
+ 40586 multiletter control sequences out of 15000+600000
  685087 words of font info for 100 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,12n,90p,823b,566s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,11n,90p,697b,596s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <e:/TexLive/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ><e:/TexLive/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb><
 e:/TexLive/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><e
@@ -442,10 +495,10 @@ onts/type1/urw/times/utmb8a.pfb><e:/TexLive/texlive/2026/texmf-dist/fonts/type1
 /urw/times/utmbi8a.pfb><e:/TexLive/texlive/2026/texmf-dist/fonts/type1/urw/time
 s/utmr8a.pfb><e:/TexLive/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.
 pfb>
-Output written on main.pdf (15 pages, 571724 bytes).
+Output written on main.pdf (16 pages, 592360 bytes).
 PDF statistics:
- 662 PDF objects out of 1000 (max. 8388607)
- 554 compressed objects within 6 object streams
- 122 named destinations out of 1000 (max. 500000)
+ 675 PDF objects out of 1000 (max. 8388607)
+ 566 compressed objects within 6 object streams
+ 126 named destinations out of 1000 (max. 500000)
  327 words of extra memory for PDF output out of 10000 (max. 10000000)
 

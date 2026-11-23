@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1792546176.47501 "main.aux" "main.bbl" "main" 1792546179.78436 0
+["bibtex main"] 1795401099.63561 "main.aux" "main.bbl" "main" 1795401103.12899 0
   "./iclr2026_conference.bst" 1792541834 26973 af983813ca1a1414954dbceae7baa2a1 ""
-  "./refs.bib" 1792546170 6730 e090d652b8b410dfcd6430348f0b2c8e ""
-  "main.aux" 1792546178 21133 141be91a37bd568272ac85460841fb95 "pdflatex"
+  "./refs.bib" 1795397882 8586 7fa2432f05c27691719b2633eddc2d36 ""
+  "main.aux" 1795401101 21985 98c73ceed451e6dcde825c21fc5d33ba "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1792546177.03037 "main.tex" "main.pdf" "main" 1792546179.78563 0
+["pdflatex"] 1795401100.17763 "main.tex" "main.pdf" "main" 1795401103.13035 0
   "e:/TexLive/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1792512501 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "e:/TexLive/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1792512765 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "e:/TexLive/texlive/2026/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm" 1792512304 1292 bd42be2f344128bff6d35d98474adfe3 ""
@@ -129,17 +129,17 @@
   "e:/TexLive/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1792515295 3668328 e5bf365f10154f26897456e721d46ca4 ""
   "e:/TexLive/texlive/2026/texmf.cnf" 1792515167 713 e69b156964470283e0530f5060668171 ""
   "fancyhdr.sty" 1792541834 20521 e5d13d98d57bd53d4fed3aa61bd29c86 ""
-  "figures/fig4_1_overview.pdf" 1792502788 94435 f6189d129342f946772dac7f6c2f0341 ""
-  "figures/fig4_3_cells.pdf" 1792502789 42304 79effbc5ff2e1cffff8849dc03ace6bf ""
-  "figures/fig6_1_perfold.pdf" 1792502790 33629 1eacdc3412e6e4e0bb5e1e644f4c429b ""
-  "figures/fig6_5_perclass.pdf" 1792502790 40144 f39929ffbf70fba753d6fc3ce159a490 ""
-  "figures/fig6_6_orisens.pdf" 1792502791 33211 5afd127b54fede0e2f55f81e6440139e ""
-  "figures/fig6_7_oriacc.pdf" 1792502791 34388 f8ae8a511f4ecb8fae4c41d5922108d8 ""
+  "figures/fig4_1_overview.pdf" 1795015292 109742 ff1f01d6802de432a9237360e95c2c24 ""
+  "figures/fig4_3_cells.pdf" 1795011921 42304 79effbc5ff2e1cffff8849dc03ace6bf ""
+  "figures/fig6_1_perfold.pdf" 1795015293 33616 139c08aa91d53252f9387a324537f7a2 ""
+  "figures/fig6_5_perclass.pdf" 1795015294 40382 5ca031b95e80dd70ffe9be582a55eb67 ""
+  "figures/fig6_6_orisens.pdf" 1795015294 33378 5e4a2a835f2bc626e68907b72509d085 ""
+  "figures/fig6_7_oriacc.pdf" 1795011921 34388 f8ae8a511f4ecb8fae4c41d5922108d8 ""
   "iclr2026_conference.sty" 1792541833 9025 a040392a6cfee8dc54aae17eb2635282 ""
-  "main.aux" 1792546178 21133 141be91a37bd568272ac85460841fb95 "pdflatex"
-  "main.bbl" 1792546176 6379 a120fe36dfb5a3bcacd599eb591571bd "bibtex main"
-  "main.out" 1792546178 6865 e35958c64085853bced6e23b9e3f1d9a "pdflatex"
-  "main.tex" 1792543291 55209 5b67d67ab78a0817a95ffe1c9df90111 ""
+  "main.aux" 1795401101 21985 98c73ceed451e6dcde825c21fc5d33ba "pdflatex"
+  "main.bbl" 1795401100 8502 f4f183b5746ce408e98b586e4a15a9d7 "bibtex main"
+  "main.out" 1795401101 6865 e35958c64085853bced6e23b9e3f1d9a "pdflatex"
+  "main.tex" 1795401094 57154 575164c03dedd31e7641135abee90996 ""
   "natbib.sty" 1792541834 45154 40088ce024445d7ee2bca59e704cdd01 ""
   (generated)
   "main.aux"

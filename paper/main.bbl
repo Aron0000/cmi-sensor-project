@@ -1,4 +1,4 @@
-\begin{thebibliography}{20}
+\begin{thebibliography}{23}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -23,10 +23,10 @@ Marco Cuturi.
 \newblock In \emph{Advances in Neural Information Processing Systems
   (NeurIPS)}, volume~26, pp.\  2292--2300, 2013.
 
-\bibitem[Frogner et~al.(2015)Frogner, Zhang, Mobahi, Araya, and
+\bibitem[Frogner et~al.(2015)Frogner, Zhang, Mobahi, Araya-Polo, and
   Poggio]{frogner2015wasserstein}
-Charlie Frogner, Chiyuan Zhang, Hossein Mobahi, Mauricio Araya, and Tomaso~A.
-  Poggio.
+Charlie Frogner, Chiyuan Zhang, Hossein Mobahi, Mauricio Araya-Polo, and
+  Tomaso~A. Poggio.
 \newblock Learning with a {W}asserstein loss.
 \newblock In \emph{Advances in Neural Information Processing Systems
   (NeurIPS)}, volume~28, 2015.
@@ -58,6 +58,14 @@ Hassan Ismail~Fawaz, Germain Forestier, Jonathan Weber, Lhassane Idoumghar, and
 \newblock Deep learning for time series classification: A review.
 \newblock \emph{Data Mining and Knowledge Discovery}, 33\penalty0 (4):\penalty0
   917--963, 2019.
+
+\bibitem[Ke et~al.(2017)Ke, Meng, Finley, Wang, Chen, Ma, Ye, and
+  Liu]{ke2017lightgbm}
+Guolin Ke, Qi~Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei
+  Ye, and Tie-Yan Liu.
+\newblock {LightGBM}: A highly efficient gradient boosting decision tree.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, volume~30, pp.\  3146--3154, 2017.
 
 \bibitem[Kuhn(1955)]{kuhn1955}
 Harold~W. Kuhn.
@@ -108,19 +116,29 @@ Yuqi Nie, Nam~H. Nguyen, Phanwadee Sinthong, and Jayant Kalagnanam.
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2023.
 
+\bibitem[Pedregosa et~al.(2011)Pedregosa, Varoquaux, Gramfort, Michel, Thirion,
+  Grisel, Blondel, Prettenhofer, Weiss, Dubourg, Vanderplas, Passos,
+  Cournapeau, Brucher, Perrot, and Duchesnay]{pedregosa2011scikit}
+Fabian Pedregosa, Ga{\"e}l Varoquaux, Alexandre Gramfort, Vincent Michel,
+  Bertrand Thirion, Olivier Grisel, Mathieu Blondel, Peter Prettenhofer, Ron
+  Weiss, Vincent Dubourg, Jake Vanderplas, Alexandre Passos, David Cournapeau,
+  Matthieu Brucher, Matthieu Perrot, and {\'E}douard Duchesnay.
+\newblock Scikit-learn: Machine learning in {P}ython.
+\newblock \emph{Journal of Machine Learning Research}, 12:\penalty0 2825--2830,
+  2011.
+
 \bibitem[Peyr{\'e} \& Cuturi(2019)Peyr{\'e} and Cuturi]{peyre2019}
 Gabriel Peyr{\'e} and Marco Cuturi.
 \newblock Computational optimal transport: With applications to data science.
-\newblock \emph{Foundations and Trends in Machine Learning}, 12\penalty0
-  (4--5):\penalty0 354--607, 2019.
+\newblock \emph{Foundations and Trends in Machine Learning}, 11\penalty0
+  (5--6):\penalty0 355--607, 2019.
 
-\bibitem[Tang et~al.(2025)Tang, Rahmanian, Shavlovsky, Thekumparampil, Xiao,
+\bibitem[Tang et~al.(2024)Tang, Rahmanian, Shavlovsky, Thekumparampil, Xiao,
   and Ying]{tang2025sinkhorn}
 Xun Tang, Holakou Rahmanian, Michael Shavlovsky, Kiran~Koshy Thekumparampil,
   Tesi Xiao, and Lexing Ying.
 \newblock A {S}inkhorn-type algorithm for constrained optimal transport.
-\newblock In \emph{International Conference on Learning Representations
-  (ICLR)}, 2025.
+\newblock \emph{arXiv preprint arXiv:2403.05054}, 2024.
 
 \bibitem[Tsochantaridis et~al.(2005)Tsochantaridis, Joachims, Hofmann, and
   Altun]{tsochantaridis2005}
@@ -130,10 +148,27 @@ Ioannis Tsochantaridis, Thorsten Joachims, Thomas Hofmann, and Yasemin Altun.
 \newblock \emph{Journal of Machine Learning Research}, 6:\penalty0 1453--1484,
   2005.
 
+\bibitem[Virtanen et~al.(2020)Virtanen, Gommers, Oliphant, Haberland, Reddy,
+  Cournapeau, Burovski, Peterson, Weckesser, Bright, van~der Walt, Brett,
+  Wilson, Millman, Mayorov, Nelson, Jones, Kern, Larson, Carey, Polat, Feng,
+  Moore, VanderPlas, Laxalde, Perktold, Cimrman, Henriksen, Quintero, Harris,
+  Archibald, Ribeiro, Pedregosa, and van Mulbregt]{virtanen2020scipy}
+Pauli Virtanen, Ralf Gommers, Travis~E. Oliphant, Matt Haberland, Tyler Reddy,
+  David Cournapeau, Evgeni Burovski, Pearu Peterson, Warren Weckesser, Jonathan
+  Bright, St{\'e}fan~J. van~der Walt, Matthew Brett, Joshua Wilson, K.~Jarrod
+  Millman, Nikolay Mayorov, Andrew R.~J. Nelson, Eric Jones, Robert Kern, Eric
+  Larson, C.~J. Carey, {\.I}lhan Polat, Yu~Feng, Eric~W. Moore, Jake
+  VanderPlas, Denis Laxalde, Josef Perktold, Robert Cimrman, Ian Henriksen,
+  E.~A. Quintero, Charles~R. Harris, Anne~M. Archibald, Ant{\^o}nio~H. Ribeiro,
+  Fabian Pedregosa, and Paul van Mulbregt.
+\newblock {SciPy} 1.0: Fundamental algorithms for scientific computing in
+  {P}ython.
+\newblock \emph{Nature Methods}, 17\penalty0 (3):\penalty0 261--272, 2020.
+
 \bibitem[Wang et~al.(2025)Wang, Li, Li, Chen, Gong, Chen, and
   Chen]{wang2025otimpute}
-Hao Wang, {zhengnan li} Li, Haoxuan Li, Xu~Chen, Mingming Gong, {BinChen} Chen,
-  and Zhichao Chen.
+Hao Wang, Zhengnan Li, Haoxuan Li, Xu~Chen, Mingming Gong, Bin Chen, and
+  Zhichao Chen.
 \newblock Optimal transport for time series imputation.
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2025.

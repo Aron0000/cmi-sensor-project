@@ -1,0 +1,1332 @@
+﻿PAGES: 110
+=== PAGE 1 ===
+EE8403 
+Machine Learning for Signal Processing 
+Applications
+Dr. LI Haoliang
+Department of Electrical Engineering 
+
+=== PAGE 2 ===
+Course Instructors
+• Prof. Haoliang LI: Overview
+• Prof. Yanni SUN: Bioinformatics and healthcare
+• Prof. Gengbo Wu: Microwave and wireless communication
+• Prof. Qun SONG: AIoT and security
+• Prof. Chaojie LI: Smart energy system
+• Prof. Yue ZHU: Power system stabilization and control
+
+=== PAGE 3 ===
+Who should not take this course 
+• This course may not be a good fit if you are looking for:
+• Already have strong, in-depth expertise in machine learning and a specialised signal-processing 
+application area.
+• Are looking for an advanced, research-intensive course that develops one topic in substantial technical 
+depth.
+• Have limited preparation in programming, mathematics, or computer-science-style logical reasoning.
+• Are not comfortable reading technical material, understanding machine-learning concepts, and writing 
+analytical reports.
+• Prefer learning through only step-by-step instruction rather than applying concepts across different 
+application domains.
+• This course is best for students who are interested in broad, application-driven machine-
+learning perspectives and are comfortable with independent reading, critical thinking, 
+and report writing.
+
+=== PAGE 4 ===
+Course Project on Kaggle
+• Select one of the following Kaggle competitions for the course 
+project:
+• https://www.kaggle.com/code/pythonafroz/solar-power-generation-
+forecast
+• https://www.kaggle.com/code/nina2025/cmi-detect-behavior-with-
+sensor-data
+• https://www.kaggle.com/datasets/samira1992/gene-expression-
+bioinformatics-dataset
+• Projects should be done in groups of 1-3.
+• Submission: Project report in the format of ICLR conference submission.  
+We will evaluate based on ICLR standard. 
+
+=== PAGE 5 ===
+Final Examination
+•The final assessment is a report-based examination
+•Duration: 2 hours
+•Each teaching module contributes one open-ended question.
+•Choose either:
+•One question for an in-depth analysis, or
+•Two questions for a comparative analysis.
+•You may use generative-AI tools during the examination.
+•Submit:
+•Your final report, and
+•The complete AI conversation log used in preparing it.
+•The instructor who sets the question will mark the corresponding response.
+•A common marking rubric will be applied across all modules.
+
+=== PAGE 6 ===
+
+=== PAGE 7 ===
+What is machine learning?
+
+=== PAGE 8 ===
+Why Machine Learning? 
+• Computers can simulate anything 
+• So why can’t computers do everything? 
+• Writing programs is difficult 
+• Input data can be really complicated 
+• That’s why we have a software industry 
+• Is there a better way? –
+• Let’s have computers come up with their own programs
+
+=== PAGE 9 ===
+What Can it Do?
+
+=== PAGE 10 ===
+What can it do?
+
+=== PAGE 11 ===
+What can it do?
+Hong Kong Smart City Blueprint
+
+=== PAGE 12 ===
+What can’t it do? 
+• Not so great at deeper understanding (yet)
+On the way…
+
+=== PAGE 13 ===
+Machine learning: 
+an interdisciplinary and exciting field
+
+=== PAGE 14 ===
+
+=== PAGE 15 ===
+Spam filtering 
+
+=== PAGE 16 ===
+Object classification
+
+=== PAGE 17 ===
+Weather prediction
+
+=== PAGE 18 ===
+Stock market
+
+=== PAGE 19 ===
+Weather prediction revisited 
+
+=== PAGE 20 ===
+
+=== PAGE 21 ===
+Clustering Data: Group similar things
+
+=== PAGE 22 ===
+
+=== PAGE 23 ===
+Clustering News
+
+=== PAGE 24 ===
+Embedding images 
+
+=== PAGE 25 ===
+
+=== PAGE 26 ===
+
+=== PAGE 27 ===
+Another example: Robotics
+From Chelsea Finn
+
+=== PAGE 28 ===
+Another example: ChatGPT
+
+=== PAGE 29 ===
+• Can even help to 
+debug and 
+generate code!!
+
+=== PAGE 30 ===
+Another example: software debugging
+Wuji: Automatic Online Combat Game Testing Using Evolutionary Deep Reinforcement 
+Learning, ASE’19
+
+=== PAGE 31 ===
+Using a validation set
+• Divide the total dataset into three subsets:
+• Training data is used for learning the parameters of the 
+model.
+• Validation data is not used of learning but is used for 
+deciding what type of model and what amount of 
+regularization works best.
+• Test data is used to get a final, unbiased estimate of how 
+well the network works. We expect this estimate to be 
+worse than on the validation data.
+• We could then re-divide the total dataset to get 
+another unbiased estimate of the true error rate.
+
+=== PAGE 32 ===
+Regression
+
+=== PAGE 33 ===
+A Motivated Example
+𝑦= 𝑤1𝑥1 + 𝑤2𝑥2 + 𝑏
+Living area 𝑓𝑒𝑒𝑡2, #bedrooms=4, price=?
+
+=== PAGE 34 ===
+Polynomial Curve Fitting
+= 𝒘𝑇𝐱
+Question: how to find w?
+
+=== PAGE 35 ===
+The loss function
+• Fitting a model to data is typically done by finding the 
+parameter values that minimize some loss function.
+• There are many possible loss functions. What criterion should 
+we use for choosing one?
+• Choose one that makes the math easy (squared error)
+• Choose one that makes the fitting correspond to 
+maximizing the likelihood of the training data given some 
+noise model for the observed outputs. 
+• Choose one that makes it easy to interpret the learned 
+coefficients (easy if mostly zeros)
+• Choose one that corresponds to the real loss on a 
+practical application (losses are often asymmetric)
+
+=== PAGE 36 ===
+Sum-of-Squares Error Function
+y: predicted output,     t: groundtruth
+
+=== PAGE 37 ===
+Minimizing squared error
+
+=== PAGE 38 ===
+Minimizing squared error
+t
+X
+X
+X
+w
+x
+w
+x
+w
+T
+T
+n
+T
+n
+n
+T
+t
+error
+y
+1
+*
+2
+)
+(
+)
+(
+−
+=
+−
+=
+=
+
+optimal 
+weights
+inverse of the 
+covariance 
+matrix of the 
+input vectors
+the transposed  
+design matrix has 
+one input vector 
+per column
+vector of 
+target values
+Matrix formulation
+
+=== PAGE 39 ===
+Linear Regression - Derivation
+• Write the problem in matrix form: 
+  
+ ෠𝐿𝑓𝒘= 1
+N σ𝑖=1
+𝑁(𝒘𝑇𝒙𝒊−𝑦𝑖)2 =
+1
+N 𝑿𝒘−𝒚2
+2
+• Concatenate the rows:
+• Matrix 𝑿∈ 𝑅𝑁×(𝑑+1)
+• Vector 𝒚∈ 𝑅𝑁
+• Vector 𝒘∈ 𝑅𝑑+1
+39
+𝒚
+𝒙𝒊
+𝑦𝒊
+
+=== PAGE 40 ===
+Linear Regression - Derivation
+• Write the problem in matrix form: 
+  
+ ෠𝐿𝑓𝒘=
+1
+N σ𝑖=1
+𝑁(𝒘𝑇𝒙𝒊−𝑦𝑖)2 =
+1
+N 𝑿𝒘−𝒚22
+• Find the gradient w.r.t. 𝒘:
+  
+∇𝒘𝑿𝒘−𝒚2
+2 = ∇𝒘
+𝑿𝒘−𝒚𝑇𝑿𝒘−𝒚
+ 
+ 
+ 
+ 
+      = ∇𝑤𝒘𝑇𝑿𝑇𝑿𝒘−2𝒘𝑇𝑿𝑇𝒚
+ 
+ 
+                             = 2𝑿𝑇𝑿𝒘−2𝑿𝑇𝒚
+• Set gradient to zero to get the minimizer:
+  
+𝑿𝑇𝑿𝒘= 𝑿𝑇𝒚
+𝒘= (𝑿𝑇𝑿)−1𝑿𝑇𝒚
+  
+•
+Note: here we assume (𝑿𝑇𝑿)−1 exists unless otherwise specified.
+
+=== PAGE 41 ===
+Recap: When is minimizing the squared error equivalent 
+to Maximum Likelihood Learning?
+• Minimizing the squared residuals 
+is equivalent to maximizing the 
+log probability of the correct 
+answer under a Gaussian 
+centered at the model’s guess.
+t = the 
+correct
+answer
+y = model’s 
+estimate of most 
+probable value
+2
+2
+2
+)
+(
+2
+)
+(
+log
+2
+log
+)
+|
+(
+log
+2
+1
+)
+,
+|
+(
+)
+|
+(
+)
+,
+(
+2
+2
+
+
+
+
+
+
+n
+n
+n
+n
+y
+t
+n
+n
+n
+n
+n
+n
+n
+y
+t
+y
+t
+p
+t
+noise
+y
+p
+y
+t
+p
+y
+y
+n
+n
+e
+−
++
++
+=
+−
+=
+=
++
+=
+=
+−
+−
+w
+x
+w
+x
+can be ignored 
+if sigma is fixed
+can be ignored if 
+sigma is same for 
+every case
+
+=== PAGE 42 ===
+Multiple outputs
+• If there are multiple outputs we can often treat the learning 
+problem as a set of independent problems, one per output.
+• Not true if the output noise is correlated and changes 
+from case to case.
+• Even though they are independent problems we can save 
+work by only multiplying the input vectors by the inverse 
+covariance of the input components once. For output k we 
+have: 
+k
+T
+T
+k
+t
+X
+X
+X
+w
+1
+*
+)
+(
+−
+=
+does not 
+depend on a
+
+=== PAGE 43 ===
+Least mean squares: An alternative approach for really big datasets
+• This is called “online“ learning. It can be more efficient if the dataset is very 
+redundant and it is simple to implement in hardware.
+• It is also called stochastic gradient descent if the training cases are 
+picked at random.
+• Care must be taken with the learning rate to prevent divergent 
+oscillations, and the rate must decrease at the end to get a good fit.
+)
+(
+1
+
+
+
+
+n
+E
+
+−
+=
++
+w
+w
+weights after 
+seeing training 
+case  tau+1
+learning 
+rate
+vector of derivatives of  the 
+squared error w.r.t. the 
+weights on the training case 
+presented at time tau.
+
+=== PAGE 44 ===
+Illustrative Example
+
+=== PAGE 45 ===
+Illustrative Example
+How does learning rate influence the results?
+
+=== PAGE 46 ===
+Pseudo-code of incremental learning 
+
+=== PAGE 47 ===
+Beyond incremental learning:
+Overview of gradient descent methods
+• Momentum
+• Nesterov accelerated gradient
+• Adagrad
+• Adadelta
+• RMSprop
+• Adam
+• AdaMax
+• Nadam
+• AMSGrad
+
+=== PAGE 48 ===
+Polynomial Fitting
+
+=== PAGE 49 ===
+Polynomial Fitting
+
+=== PAGE 50 ===
+Polynomial Fitting
+
+=== PAGE 51 ===
+Polynomial Fitting
+Looks good!
+
+=== PAGE 52 ===
+Polynomial Fitting
+
+=== PAGE 53 ===
+Overfitting
+
+=== PAGE 54 ===
+Polynomial Coefficients
+Very large
+
+=== PAGE 55 ===
+Regularized least squares
+2
+1
+||
+||
+}
+)
+,
+(
+{
+)
+(
+~
+2
+2
+2
+1
+w
+w
+x
+w
+
++
+−
+
+=
+=
+n
+n
+t
+y
+E
+N
+n
+t
+X
+X
+X
+I
+w
+T
+T
+1
+*
+)
+(
+−
++
+=
+
+The penalty on the squared weights is mathematically compatible with 
+the squared error function, so we get a nice closed form for the optimal 
+weights with this regularizer:
+identity 
+matrix
+
+=== PAGE 56 ===
+Regularization
+
+=== PAGE 57 ===
+The lasso: penalizing the absolute values of the weights
+• Finding the minimum requires quadratic programming but 
+its still unique because the cost function is convex (a bowl 
+plus an inverted pyramid)
+• As lambda is increased, many of the weights go to exactly 
+zero. 
+• This is great for interpretation, and it is also pretty good 
+for preventing overfitting.
+
++
+−
+
+=
+=
+i
+i
+n
+n
+t
+y
+E
+N
+n
+|
+|
+}
+)
+,
+(
+{
+)
+(
+~
+2
+2
+1
+1
+w
+w
+x
+w
+
+
+=== PAGE 58 ===
+Increasing data size
+Another option to mitigate the problem of 
+overfitting
+
+=== PAGE 59 ===
+Classification
+
+=== PAGE 60 ===
+Logistic Regression
+One more dimension with value 1 is added to x.
+
+=== PAGE 61 ===
+Logistic Regression
+One more dimension with value 1 is added to x.
+Sigmoid 
+function
+
+=== PAGE 62 ===
+Logit
+In statistics, odds represent the likelihood that 
+an event will occur.
+
+=== PAGE 63 ===
+Likelihood
+
+=== PAGE 64 ===
+Likelihood
+
+=== PAGE 65 ===
+Gradient of NLL
+Using the chain rule to obtain the derivative of NLL on 
+w:
+
+=== PAGE 66 ===
+More details: Using the chain rule to get the error derivatives
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+n
+T
+n
+t
+y
+z
+dz
+dy
+y
+E
+E
+y
+y
+dz
+dy
+y
+y
+t
+y
+y
+E
+z
+w
+z
+x
+w
+w
+x
+w
+x
+w
+)
+(
+)
+1(
+,)
+1(
+,
+0
+−
+=
+
+
+
+
+=
+
+
+−
+=
+−
+−
+=
+
+
+=
+
+
++
+=
+
+=== PAGE 67 ===
+Hessian matrix of NNL
+(Second-order partial derivatives)
+where
+
+=== PAGE 68 ===
+Hessian matrix of NNL
+(Second-order partial derivatives)
+where
+
+=== PAGE 69 ===
+Gradient Descent
+Using gradient descent to search w:
+
+=== PAGE 70 ===
+Prediction 
+
+=== PAGE 71 ===
+Multi-class logistic regression
+Softmax function, widely adopted in DNN.
+
+=== PAGE 72 ===
+Multi-class logistic regression
+• Likelihood
+
+=== PAGE 73 ===
+Multi-class logistic regression
+• Likelihood
+
+=== PAGE 74 ===
+Multi-class logistic regression
+• Likelihood
+
+=== PAGE 75 ===
+A special case of softmax for two classes
+• So the logistic is just a special case that avoids 
+using redundant parameters: 
+• Adding the same constant to both z1 and z0 has no 
+effect.
+• The over-parameterization of the softmax is because the 
+probabilities must add to 1.
+)
+(
+1
+0
+1
+0
+1
+1
+1
+1
+z
+z
+z
+z
+z
+e
+e
+e
+e
+y
+−
+−
++
+=
++
+=
+
+=== PAGE 76 ===
+Multi-class logistic regression
+• Gradient
+
+=== PAGE 77 ===
+Multi-class logistic regression
+• Hessian matrix
+• The Hessian matrix has a submatrix (one d*d block)
+Positive definite: NLL(W) has unique minimum
+
+=== PAGE 78 ===
+Multi-class logistic regression
+• Learning and prediction
+
+=== PAGE 79 ===
+Summary
+• Target variable is not quantitative
+• Logistic Regression 
+• Target variable is categorical (nominal), e.g., married, single, divorced
+• Ordinal Logistic Regression
+• Target variable is ordinal, e.g., high, medium, low
+It is actually doing classification. 
+
+=== PAGE 80 ===
+Neural Networks
+• Basic building block for composition is a 
+perceptron (Rosenblatt c.1960)
+• Linear classifier – vector of weights w and a ‘bias’ 
+b
+𝒘= (𝑤1, 𝑤2, 𝑤3)
+𝒃= 0.3
+Output (binary)
+𝑥1
+𝑥2
+𝑥3
+
+=== PAGE 81 ===
+Neural Networks - multiclass
+• Add more perceptrons
+Binary output
+𝑥1
+𝑥2
+𝑥3
+Binary output
+Binary output
+
+=== PAGE 82 ===
+Composition
+Sets of layers and the connections (weights) between 
+them define the network architecture.
+Layer 1
+Layer 2
+Nielsen
+
+=== PAGE 83 ===
+Composition
+Layers that are in between the input and the output are 
+called hidden layers, because we are going to learn their 
+weights via an optimization process.
+Hidden 
+Layer 1
+Hidden 
+Layer 2
+Nielsen
+
+=== PAGE 84 ===
+Composition
+It’s all just matrix multiplication!
+GPUs -> special hardware for fast/large matrix multiplication.
+Hidden 
+Layer 1
+Hidden 
+Layer 2
+Matrix!
+Matrix!
+Matrix!
+Multiple
+Nielsen
+
+=== PAGE 85 ===
+Problem 1 with all linear functions
+• We have formed chains of linear functions.
+• We know that linear functions can be reduced
+• g = f(h(x))
+Our composition of functions is really 
+just a single function : (
+
+=== PAGE 86 ===
+Problem 2 with all linear functions
+• Linear classifiers: small change in input can cause large change in 
+binary output 
+= problem for composition of functions
+Activation 
+function
+Nielsen
+
+=== PAGE 87 ===
+Problem 2 with all linear functions
+• Linear classifiers: small change in input can cause large change in 
+binary output.
+• We want:
+Nielsen
+
+=== PAGE 88 ===
+Let’s introduce non-linearities 
+• We’re going to introduce non-linear functions to transform the 
+features.
+Nielsen
+
+=== PAGE 89 ===
+Rectified Linear Unit
+• ReLU
+
+=== PAGE 90 ===
+Multi-layer perceptron (MLP)
+• …is a ‘fully connected’ neural network with non-
+linear activation functions.
+• ‘Feed-forward’ neural network
+Nielson
+
+=== PAGE 91 ===
+MLP
+• Use is grounded in theory
+• Universal approximation theorem (Goodfellow 6.4.1)
+• Can represent a NAND circuit, from which any binary function can 
+be built by compositions of NANDs
+• With enough parameters, it can approximate 
+any function
+
+=== PAGE 92 ===
+Images as input to neural networks
+
+=== PAGE 93 ===
+Images as input to neural networks
+
+=== PAGE 94 ===
+Images as input to neural networks
+
+=== PAGE 95 ===
+Motivation
+• Sparse interactions – receptive fields
+• Assume that in an image, we care about ‘local neighborhoods’ only for a 
+given neural network layer.
+• Composition of layers will expand local -> global.
+
+=== PAGE 96 ===
+
+=== PAGE 97 ===
+
+=== PAGE 98 ===
+Motivation
+• Sparse interactions – receptive fields
+• Assume that in an image, we care about ‘local neighborhoods’ only for a 
+given neural network layer.
+• Composition of layers will expand local -> global.
+• Parameter sharing
+• ‘Tied weights’ – use same weights for more than one perceptron in the 
+neural network.
+• Leads to equivariant representation
+• If input changes (e.g., translates), then output changes similarly
+
+=== PAGE 99 ===
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+90
+90
+90
+90
+90
+0
+0
+0
+0
+0
+90
+90
+90
+90
+90
+0
+0
+0
+0
+0
+90
+90
+90
+90
+90
+0
+0
+0
+0
+0
+90
+0
+90
+90
+90
+0
+0
+0
+0
+0
+90
+90
+90
+90
+90
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+90
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+10
+20
+30
+30
+30
+20
+10
+0
+20
+40
+60
+60
+60
+40
+20
+0
+30
+60
+90
+90
+90
+60
+30
+0
+30
+50
+80
+80
+90
+60
+30
+0
+30
+50
+80
+80
+90
+60
+30
+0
+20
+30
+50
+50
+60
+40
+20
+10
+20
+30
+30
+30
+30
+20
+10
+10
+10
+10
+0
+0
+0
+0
+0
+[.,.]
+h
+[.,.]
+I
+Filtering reminder:
+Correlation (rotated convolution)
+1
+1
+1
+1
+1
+1
+1
+1
+1
+]
+,
+[ 
+
+f
+Credit: S. Seitz
+]
+,
+[
+]
+,
+[
+]
+,
+[
+,
+l
+n
+k
+m
+I
+l
+k
+f
+n
+m
+h
+l
+k
++
++
+=
+
+=== PAGE 100 ===
+Perceptron:
+This is 
+convolution!
+
+=== PAGE 101 ===
+Filter = ‘local’ perceptron.
+Also called kernel.
+
+=== PAGE 102 ===
+n = layer number
+K = kernel size
+j = # channels 
+(input) 
+or # filters (depth)
+
+=== PAGE 103 ===
+The whole CNN
+Convolution
+Max Pooling
+Convolution
+Max Pooling
+A new image
+The number of channels 
+is the number of filters
+Smaller than the original 
+image
+3
+0
+1
+3
+-1
+1
+3
+0
+
+=== PAGE 104 ===
+The whole CNN
+Fully Connected 
+Feedforward network
+cat dog ……
+Convolution
+Max Pooling
+Convolution
+Max Pooling
+Flattened
+A new image
+A new image
+Train with back-
+propagation
+
+=== PAGE 105 ===
+Flattening
+3
+0
+1
+3
+-1
+1
+3
+0
+Flattened
+3
+0
+1
+3
+-1
+1
+0
+3
+Fully Connected 
+Feedforward network
+
+=== PAGE 106 ===
+Fei-Fei Li & Justin Johnson & Serena
+Yeung
+Lecture 11 -
+Input:
+3 x H x W
+Predictions:  
+H x W
+Design network as a bunch of convolutional layers, with
+downsampling and upsampling inside the network!
+High-res:  
+D1 x H/2 x W/2
+May 10, 2017
+High-res:  
+D1 x H/2 x W/2
+Med-res:  
+D2 x H/4 x W/4
+Med-res:  
+D2 x H/4 x W/4
+Low-res:  
+D3 x H/4 x W/4
+Downsampling:  
+Pooling, strided  
+convolution
+Upsampling:
+Unpooling or strided  
+transpose convolution
+Semantic Segmentation Idea: 
+Fully Convolutional
+Slide by: Justin Johnson
+Long, Shelhamer, and Darrell, “Fully Convolutional Networks for Semantic Segmentation”, CVPR 2015
+Noh et al, “Learning Deconvolution Network for Semantic Segmentation”, ICCV 2015
+
+=== PAGE 107 ===
+Object Detection as Regression
+Fei-Fei Li & Justin Johnson & Serena
+Yeung
+Lecture 11 -
+CAT: (x, y, w, h)
+DOG: (x, y, w, h)
+DOG: (x, y, w, h)
+CAT: (x, y, w, h)
+DUCK: (x, y, w, h)
+DUCK: (x, y, w, h)
+….
+May 10, 2017
+Slide by: Justin Johnson
+
+=== PAGE 108 ===
+Object Detection as Classification: Sliding 
+Window
+Fei-Fei Li & Justin Johnson & Serena
+Yeung
+Lecture 11 -
+Dog? NO  Cat? 
+NO
+Background? YES
+Apply a CNN to many different crops of the  
+image, CNN classifies each crop as object  
+or background
+May 10, 2017
+Slide by: Justin Johnson
+
+=== PAGE 109 ===
+Fei-Fei Li & Justin Johnson & Serena
+Yeung
+Lecture 11 -
+Dog? YES
+Cat? NO  
+Background? NO
+Apply a CNN to many different crops of the  
+image, CNN classifies each crop as object  
+or background
+May 10, 2017
+Object Detection as Classification: Sliding 
+Window
+Slide by: Justin Johnson
+
+=== PAGE 110 ===
+Fei-Fei Li & Justin Johnson & Serena
+Yeung
+Lecture 11 -
+Dog? YES
+Cat? NO  
+Background? NO
+Apply a CNN to many different crops of the  
+image, CNN classifies each crop as object  
+or background
+May 10, 2017
+Object Detection as Classification: Sliding 
+Window
+Slide by: Justin Johnson
+

@@ -5,7 +5,8 @@ Kaggle「CMI - Detect Behavior with Sensor Data」课程项目，四阶段：数
 
 ## 环境
 - venv `E:/cmi-detect/.venv`（pandas 3.0.6, numpy 2.5.3, sklearn 1.9.1, lightgbm 4.7.0, pyarrow 25）
-- 运行：`cd /e/cmi-detect && ./.venv/Scripts/python.exe <script>`
+- **目录已于 2026-11-18 整理**：全部 49 个 `stage*/verify*/investigate*` 脚本移入 `src/`，日志移入 `logs/`。运行：`cd /e/cmi-detect && ./.venv/Scripts/python.exe src/<script>.py`（**必须从项目根目录运行**：脚本间平级 import + 多数用 `E:/cmi-detect/...` 绝对路径）。新 README.md / requirements.txt 已建。
+- 隐藏目录 `.thesis_read` 已重命名为 `figure_audit/`（配图数据反推脚本与 JSON；`paper/redraw_figures.py` 已同步改路径）。旧 `preview.pdf` 归档为 `paper/preview_legacy_20261011.pdf`。
 - 快速数据加载用 `outputs/stage1/train_cache.parquet`（123.7MB），避免重复读 1.12GB CSV。
 
 ## 关键实测结论（Stage 1，勿再重复计算）

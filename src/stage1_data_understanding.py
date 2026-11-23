@@ -86,7 +86,7 @@ THM_COLS = [f"thm_{i}" for i in range(1, 6)]
 TOF_COLS = [f"tof_{s}_v{p}" for s in range(1, 6) for p in range(64)]
 TOF_N_SENSOR, TOF_GRID = 5, 8          # 5 sensors, each an 8x8 pixel grid
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent.parent   # project root (scripts live in src/)
 DEFAULT_DATA_DIR = HERE / "cmi-detect-behavior-with-sensor-data"
 
 

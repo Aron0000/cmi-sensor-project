@@ -11,6 +11,24 @@ __pycache__/
 *.pyo
 .ipynb_checkpoints/
 
+# ---- Logs (regenerable) ----
+logs/
+*.log
+*.err
+
+# ---- LaTeX build intermediates ----
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.out
+paper/*.log
+
+# ---- Temporary browser / editor profiles ----
+.e_*/
+.edge_tmp*/
+
 # ---- OS / editor ----
 .DS_Store
 Thumbs.db
