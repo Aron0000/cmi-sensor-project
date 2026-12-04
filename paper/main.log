@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  23 NOV 2026 10:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.21)  4 DEC 2026 10:12
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -333,7 +333,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 \Hy@SectionHShift=\skip65
 )
 Package hyperref Info: Option `colorlinks' set `true' on input line 49.
-LaTeX Font Info:    Trying to load font information for T1+ptm on input line 75
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 79
 .
  (e:/TexLive/texlive/2026/texmf-dist/tex/latex/psnfss/t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
@@ -345,24 +345,24 @@ File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
 (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 75.
-LaTeX Font Info:    ... okay on input line 75.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 75.
-LaTeX Font Info:    ... okay on input line 75.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 75.
-LaTeX Font Info:    ... okay on input line 75.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 75.
-LaTeX Font Info:    ... okay on input line 75.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 75.
-LaTeX Font Info:    ... okay on input line 75.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 75.
-LaTeX Font Info:    ... okay on input line 75.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 75.
-LaTeX Font Info:    ... okay on input line 75.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 75.
-LaTeX Font Info:    ... okay on input line 75.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 75.
-LaTeX Font Info:    ... okay on input line 75.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 79.
+LaTeX Font Info:    ... okay on input line 79.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 79.
+LaTeX Font Info:    ... okay on input line 79.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 79.
+LaTeX Font Info:    ... okay on input line 79.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 79.
+LaTeX Font Info:    ... okay on input line 79.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 79.
+LaTeX Font Info:    ... okay on input line 79.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 79.
+LaTeX Font Info:    ... okay on input line 79.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 79.
+LaTeX Font Info:    ... okay on input line 79.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 79.
+LaTeX Font Info:    ... okay on input line 79.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 79.
+LaTeX Font Info:    ... okay on input line 79.
 
 (e:/TexLive/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
@@ -386,31 +386,31 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring ON on input line 75.
+Package hyperref Info: Link coloring ON on input line 79.
 
 (./main.out) (./main.out)
 \@outlinefile=\write3
 \openout3 = `main.out'.
 
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 80
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 84
 .
 
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
-LaTeX Font Info:    Trying to load font information for U+msa on input line 93.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 97.
 
 
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 93.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 97.
 
 
 (e:/TexLive/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-Underfull \hbox (badness 10000) in paragraph at lines 119--119
+Underfull \hbox (badness 10000) in paragraph at lines 123--123
 [][][][][]$\T1/pcr/m/n/9 https : / / www . kaggle . com / competitions / cmi -[
 ] detect -[] behavior -[] with -[] sensor -[]
  []
@@ -419,61 +419,68 @@ Underfull \hbox (badness 10000) in paragraph at lines 119--119
 
 {e:/TexLive/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{e:/TexLi
 ve/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc}] [2]
-<figures/fig4_1_overview.pdf, id=260, 570.08914pt x 294.2519pt>
+<figures/fig4_1_overview.pdf, id=279, 570.08914pt x 294.2519pt>
 File: figures/fig4_1_overview.pdf Graphic file (type pdf)
 <use figures/fig4_1_overview.pdf>
-Package pdftex.def Info: figures/fig4_1_overview.pdf  used on input line 268.
-(pdftex.def)             Requested size: 325.9406pt x 168.24167pt.
+Package pdftex.def Info: figures/fig4_1_overview.pdf  used on input line 273.
+(pdftex.def)             Requested size: 278.23827pt x 143.61896pt.
  [3] [4 <./figures/fig4_1_overview.pdf>] [5]
-<figures/fig6_1_perfold.pdf, id=388, 385.69312pt x 181.09492pt>
+<figures/fig6_1_perfold.pdf, id=399, 385.69312pt x 181.09492pt>
 File: figures/fig6_1_perfold.pdf Graphic file (type pdf)
 <use figures/fig6_1_perfold.pdf>
-Package pdftex.def Info: figures/fig6_1_perfold.pdf  used on input line 538.
+Package pdftex.def Info: figures/fig6_1_perfold.pdf  used on input line 554.
 (pdftex.def)             Requested size: 246.43874pt x 115.70967pt.
- [6]
-<figures/fig6_5_perclass.pdf, id=401, 512.97087pt x 222.48843pt>
-File: figures/fig6_5_perclass.pdf Graphic file (type pdf)
-<use figures/fig6_5_perclass.pdf>
-Package pdftex.def Info: figures/fig6_5_perclass.pdf  used on input line 588.
-(pdftex.def)             Requested size: 254.39014pt x 110.3341pt.
- [7 <./figures/fig6_1_perfold.pdf> <./figures/fig6_5_perclass.pdf>]
-<figures/fig6_6_orisens.pdf, id=429, 385.69312pt x 193.76874pt>
-File: figures/fig6_6_orisens.pdf Graphic file (type pdf)
-<use figures/fig6_6_orisens.pdf>
-Package pdftex.def Info: figures/fig6_6_orisens.pdf  used on input line 611.
-(pdftex.def)             Requested size: 246.43874pt x 123.80754pt.
- [8 <./figures/fig6_6_orisens.pdf>]
-Underfull \vbox (badness 1097) has occurred while \output is active []
-
- [9]
-(./main.bbl [10] [11])
-<figures/fig4_3_cells.pdf, id=501, 411.31456pt x 183.9516pt>
+ [6] [7 <./figures/fig6_1_perfold.pdf>] [8] [9]
+(./main.bbl [10] [11]) [12]
+<figures/fig4_3_cells.pdf, id=509, 411.31456pt x 183.9516pt>
 File: figures/fig4_3_cells.pdf Graphic file (type pdf)
 <use figures/fig4_3_cells.pdf>
-Package pdftex.def Info: figures/fig4_3_cells.pdf  used on input line 913.
+Package pdftex.def Info: figures/fig4_3_cells.pdf  used on input line 958.
 (pdftex.def)             Requested size: 397.48499pt x 177.76477pt.
-<figures/fig6_7_oriacc.pdf, id=505, 350.72601pt x 147.20586pt>
+<figures/fig6_7_oriacc.pdf, id=516, 350.72601pt x 147.20586pt>
 File: figures/fig6_7_oriacc.pdf Graphic file (type pdf)
 <use figures/fig6_7_oriacc.pdf>
-Package pdftex.def Info: figures/fig6_7_oriacc.pdf  used on input line 936.
+Package pdftex.def Info: figures/fig6_7_oriacc.pdf  used on input line 1004.
 (pdftex.def)             Requested size: 397.48499pt x 166.83258pt.
- [12] [13 <./figures/fig4_3_cells.pdf>] [14 <./figures/fig6_7_oriacc.pdf>] [15]
- [16] (./main.aux)
+<figures/fig6_5_perclass.pdf, id=517, 512.97087pt x 222.48843pt>
+File: figures/fig6_5_perclass.pdf Graphic file (type pdf)
+<use figures/fig6_5_perclass.pdf>
+Package pdftex.def Info: figures/fig6_5_perclass.pdf  used on input line 1014.
+(pdftex.def)             Requested size: 254.39014pt x 110.3341pt.
+
+Underfull \hbox (badness 2012) in paragraph at lines 1021--1031
+\T1/ptm/m/it/10 skin $\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 6808\O
+ML/cmm/m/it/10 =\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 7432\OML/cmm
+/m/it/10 =\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 8413$\T1/ptm/m/n/1
+0 , \T1/ptm/m/it/10 Neck - scratch $\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr
+/m/n/10 7380\OML/cmm/m/it/10 =\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/1
+0 7888\OML/cmm/m/it/10 =\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 8606
+$\T1/ptm/m/n/10 , \T1/ptm/m/it/10 Fore-head - pull hair-
+ []
+
+[13 <./figures/fig4_3_cells.pdf>] [14 <./figures/fig6_7_oriacc.pdf> <./figures/
+fig6_5_perclass.pdf>]
+<figures/fig6_6_orisens.pdf, id=564, 385.69312pt x 193.76874pt>
+File: figures/fig6_6_orisens.pdf Graphic file (type pdf)
+<use figures/fig6_6_orisens.pdf>
+Package pdftex.def Info: figures/fig6_6_orisens.pdf  used on input line 1157.
+(pdftex.def)             Requested size: 246.43874pt x 123.80754pt.
+ [15] [16 <./figures/fig6_6_orisens.pdf>] [17] (./main.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: E35958C64085853BCED6E23B9E3F1D9A;6865.
+(rerunfilecheck)             Checksum: BFF3C074B45A42770C6DC382F552E240;7512.
  ) 
 Here is how much of TeX's memory you used:
- 11495 strings out of 467050
- 172521 string characters out of 5406317
- 614550 words of memory out of 5000000
- 40586 multiletter control sequences out of 15000+600000
- 685087 words of font info for 100 fonts, out of 8000000 for 9000
+ 11509 strings out of 467050
+ 172713 string characters out of 5406317
+ 618055 words of memory out of 5000000
+ 40595 multiletter control sequences out of 15000+600000
+ 688511 words of font info for 102 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,11n,90p,697b,596s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,12n,90p,697b,592s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <e:/TexLive/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ><e:/TexLive/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb><
 e:/TexLive/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb><e
@@ -487,18 +494,21 @@ exlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><e:/TexLive/texl
 ive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><e:/TexLive/texlive
 /2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><e:/TexLive/texlive/20
 26/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><e:/TexLive/texlive/202
-6/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><e:/TexLive/texlive/2026/
-texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><e:/TexLive/texlive/2026/te
-xmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><e:/TexLive/texlive/2026/texm
-f-dist/fonts/type1/urw/courier/ucrr8a.pfb><e:/TexLive/texlive/2026/texmf-dist/f
-onts/type1/urw/times/utmb8a.pfb><e:/TexLive/texlive/2026/texmf-dist/fonts/type1
-/urw/times/utmbi8a.pfb><e:/TexLive/texlive/2026/texmf-dist/fonts/type1/urw/time
-s/utmr8a.pfb><e:/TexLive/texlive/2026/texmf-dist/fonts/type1/urw/times/utmri8a.
-pfb>
-Output written on main.pdf (16 pages, 592360 bytes).
+6/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb><e:/TexLive/texlive/2026/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb><e:/TexLive/texlive/2026/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><e:/TexLive/texlive/2026/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb><e:/TexLive/texlive/2026/texmf-
+dist/fonts/type1/public/amsfonts/symbols/msam10.pfb><e:/TexLive/texlive/2026/te
+xmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><e:/TexLive/texlive/202
+6/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><e:/TexLive/texlive/2026/texmf-
+dist/fonts/type1/urw/times/utmb8a.pfb><e:/TexLive/texlive/2026/texmf-dist/fonts
+/type1/urw/times/utmbi8a.pfb><e:/TexLive/texlive/2026/texmf-dist/fonts/type1/ur
+w/times/utmr8a.pfb><e:/TexLive/texlive/2026/texmf-dist/fonts/type1/urw/times/ut
+mri8a.pfb>
+Output written on main.pdf (17 pages, 628065 bytes).
 PDF statistics:
- 675 PDF objects out of 1000 (max. 8388607)
- 566 compressed objects within 6 object streams
- 126 named destinations out of 1000 (max. 500000)
- 327 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 733 PDF objects out of 1000 (max. 8388607)
+ 614 compressed objects within 7 object streams
+ 131 named destinations out of 1000 (max. 500000)
+ 351 words of extra memory for PDF output out of 10000 (max. 10000000)
 

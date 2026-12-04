@@ -37,10 +37,12 @@ from lightgbm import LGBMClassifier
 
 warnings.filterwarnings("ignore")
 
-DATA = Path("E:/cmi-detect/cmi-detect-behavior-with-sensor-data")
-CACHE = Path("E:/cmi-detect/outputs/stage1/train_cache.parquet")
-OUT = Path("E:/cmi-detect/outputs/stage2")
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "cmi-detect-behavior-with-sensor-data"
+CACHE = ROOT / "outputs/stage1/train_cache.parquet"
+OUT = ROOT / "outputs/stage2"
 OUT.mkdir(parents=True, exist_ok=True)
+(OUT / "figures").mkdir(parents=True, exist_ok=True)
 
 IMU = ["acc_x", "acc_y", "acc_z", "rot_w", "rot_x", "rot_y", "rot_z"]
 THM = [f"thm_{i}" for i in range(1, 6)]

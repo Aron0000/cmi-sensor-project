@@ -41,14 +41,12 @@
 \citation{kuhn1955}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview of the decoding framework. A six-member ensemble and a posture model score one subject's $N_s$ sequences into $N_s\times 18$ gesture and $N_s\times 4$ posture posteriors. A \emph  {slot multiset} of $N_s$ slots follows the acquisition protocol --- one slot per gesture repetition (Quota-OT) or realised (gesture, posture) pair (OriOT) --- with cost $-\log P_{i,g}$ or $-\log P_{i,g}-\lambda \log P^{o}_{i,o}$, assigned by one Hungarian solve. Right: decoded composition; argmax mis-allocates whole classes, the constrained decoders recover them.}}{4}{figure.1}\protected@file@percent }
 \newlabel{fig:overview}{{1}{4}{Overview of the decoding framework. A six-member ensemble and a posture model score one subject's $N_s$ sequences into $N_s\times 18$ gesture and $N_s\times 4$ posture posteriors. A \emph {slot multiset} of $N_s$ slots follows the acquisition protocol --- one slot per gesture repetition (Quota-OT) or realised (gesture, posture) pair (OriOT) --- with cost $-\log P_{i,g}$ or $-\log P_{i,g}-\lambda \log P^{o}_{i,o}$, assigned by one Hungarian solve. Right: decoded composition; argmax mis-allocates whole classes, the constrained decoders recover them}{figure.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces The three decoders as instances of Eq.~\eqref  {eq:framework}.}}{4}{table.1}\protected@file@percent }
-\newlabel{tab:slots}{{1}{4}{The three decoders as instances of Eq.~\eqref {eq:framework}}{table.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Structural prior in the acquisition protocol}{4}{subsection.4.2}\protected@file@percent }
 \newlabel{sec:prior}{{4.2}{4}{Structural prior in the acquisition protocol}{subsection.4.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Quota-OT: gesture-level slots}{4}{subsection.4.3}\protected@file@percent }
 \newlabel{sec:quotaot}{{4.3}{4}{Quota-OT: gesture-level slots}{subsection.4.3}{}}
 \newlabel{eq:quota}{{3}{4}{Quota-OT: gesture-level slots}{equation.3}{}}
-\@writefile{toc}{\contentsline {paragraph}{Relation to the winning solution.}{5}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Relation to the winning solution.}{4}{section*.7}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{What Quota-OT cannot do --- and why OriOT exists.}{5}{section*.8}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Posture prediction from the IMU signal}{5}{subsection.4.4}\protected@file@percent }
 \newlabel{sec:posture}{{4.4}{5}{Posture prediction from the IMU signal}{subsection.4.4}{}}
@@ -67,46 +65,45 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Implementation}{6}{subsection.5.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Evaluation protocol}{6}{subsection.5.3}\protected@file@percent }
 \newlabel{sec:protocol}{{5.3}{6}{Evaluation protocol}{subsection.5.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Reproducibility artifact.}{6}{section*.13}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {6}Results}{6}{section.6}\protected@file@percent }
 \newlabel{sec:results}{{6}{6}{Results}{section.6}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Main results}{6}{subsection.6.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Main results under the subject-grouped five-fold protocol; all quantities dimensionless in $[0,1]$.}}{6}{table.2}\protected@file@percent }
-\newlabel{tab:main}{{2}{6}{Main results under the subject-grouped five-fold protocol; all quantities dimensionless in $[0,1]$}{table.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Main results under the subject-grouped five-fold protocol; all quantities dimensionless in $[0,1]$.}}{7}{table.1}\protected@file@percent }
+\newlabel{tab:main}{{1}{7}{Main results under the subject-grouped five-fold protocol; all quantities dimensionless in $[0,1]$}{table.1}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Per-fold Hierarchical F1 for argmax, Quota-OT and OriOT; folds are grouped by subject. All five paired Quota-OT $\to $ OriOT differences are positive.}}{7}{figure.2}\protected@file@percent }
 \newlabel{fig:perfold}{{2}{7}{Per-fold Hierarchical F1 for argmax, Quota-OT and OriOT; folds are grouped by subject. All five paired Quota-OT $\to $ OriOT differences are positive}{figure.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Isolating the contribution of the posture term}{7}{subsection.6.2}\protected@file@percent }
 \newlabel{sec:isolate}{{6.2}{7}{Isolating the contribution of the posture term}{subsection.6.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Decoder information content; every row decodes the identical posterior. Rows 3--6 are OriOT variants and rows 7--8 are hard-bucket references, so this is a decoder ablation.}}{7}{table.3}\protected@file@percent }
-\newlabel{tab:info}{{3}{7}{Decoder information content; every row decodes the identical posterior. Rows 3--6 are OriOT variants and rows 7--8 are hard-bucket references, so this is a decoder ablation}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Decoder information content; every row decodes the identical posterior of Table~\ref {tab:main}. Rows 3--5 test whether \emph  {any} second likelihood helps, row 6 isolates the slot structure, and rows 10--11 are hard-bucket references.}}{7}{table.2}\protected@file@percent }
+\newlabel{tab:info}{{2}{7}{Decoder information content; every row decodes the identical posterior of Table~\ref {tab:main}. Rows 3--5 test whether \emph {any} second likelihood helps, row 6 isolates the slot structure, and rows 10--11 are hard-bucket references}{table.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Per-class effect}{7}{subsection.6.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Per-class F1 under identical out-of-fold posteriors, ordered by the OriOT $-$ Quota-OT difference; the eight BFRB classes (left) all improve, the ten non-target classes (right) are unchanged or marginally lower.}}{7}{figure.3}\protected@file@percent }
-\newlabel{fig:perclass}{{3}{7}{Per-class F1 under identical out-of-fold posteriors, ordered by the OriOT $-$ Quota-OT difference; the eight BFRB classes (left) all improve, the ten non-target classes (right) are unchanged or marginally lower}{figure.3}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Robustness: how wrong can the posture be?}{8}{subsection.6.4}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Sensitivity to orientation-prediction error. Horizontal axis: probability that a sequence's posture label is flipped to a random other posture. Blue: OriOT with soft fusion. Orange dashed: hard bucketing given the \emph  {oracle} posture (independent of the horizontal axis). Grey dotted: Quota-OT (posture-free baseline). Shaded band: the $7.16\%$ error rate achieved by the Section~\ref {sec:posture} classifier.}}{8}{figure.4}\protected@file@percent }
-\newlabel{fig:orisens}{{4}{8}{Sensitivity to orientation-prediction error. Horizontal axis: probability that a sequence's posture label is flipped to a random other posture. Blue: OriOT with soft fusion. Orange dashed: hard bucketing given the \emph {oracle} posture (independent of the horizontal axis). Grey dotted: Quota-OT (posture-free baseline). Shaded band: the $7.16\%$ error rate achieved by the Section~\ref {sec:posture} classifier}{figure.4}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Statistical significance}{8}{subsection.6.5}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.6}Ablations}{8}{subsection.6.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Computational cost.}{8}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Computational cost.}{8}{section*.14}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.7}Positioning against published methods}{8}{subsection.6.7}\protected@file@percent }
-\citation{ke2017lightgbm}
-\citation{pedregosa2011scikit}
-\citation{virtanen2020scipy}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.8}How wrong can the cell prior be?}{8}{subsection.6.8}\protected@file@percent }
+\newlabel{sec:replicate}{{6.8}{8}{How wrong can the cell prior be?}{subsection.6.8}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {7}Discussion}{9}{section.7}\protected@file@percent }
 \newlabel{sec:discussion}{{7}{9}{Discussion}{section.7}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Why the posture term helps}{9}{subsection.7.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Limitations}{9}{subsection.7.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{9}{section.8}\protected@file@percent }
 \newlabel{sec:conclusion}{{8}{9}{Conclusion}{section.8}{}}
+\citation{ke2017lightgbm}
+\citation{pedregosa2011scikit}
+\citation{virtanen2020scipy}
 \bibstyle{iclr2026_conference}
 \bibdata{refs}
 \bibcite{chen2021deep}{{1}{2021}{{Chen et~al.}}{{Chen, Zhang, Yao, Guo, Yu, and Liu}}}
 \bibcite{cui2021}{{2}{2021}{{Cui et~al.}}{{Cui, Zhong, Liu, Yu, and Jia}}}
 \bibcite{cuturi2013}{{3}{2013}{{Cuturi}}{{}}}
 \bibcite{frogner2015wasserstein}{{4}{2015}{{Frogner et~al.}}{{Frogner, Zhang, Mobahi, Araya-Polo, and Poggio}}}
+\@writefile{toc}{\contentsline {section}{Reproducibility Statement}{10}{section*.15}\protected@file@percent }
 \bibcite{guo2017calibration}{{5}{2017}{{Guo et~al.}}{{Guo, Pleiss, Sun, and Weinberger}}}
 \bibcite{he2009learning}{{6}{2009}{{He \& Garcia}}{{He and Garcia}}}
 \bibcite{huang2017snapshot}{{7}{2017}{{Huang et~al.}}{{Huang, Li, Pleiss, Liu, Hopcroft, and Weinberger}}}
-\@writefile{toc}{\contentsline {section}{Reproducibility Statement}{10}{section*.14}\protected@file@percent }
 \bibcite{fawaz2019deep}{{8}{2019}{{Ismail~Fawaz et~al.}}{{Ismail~Fawaz, Forestier, Weber, Idoumghar, and Muller}}}
 \bibcite{ke2017lightgbm}{{9}{2017}{{Ke et~al.}}{{Ke, Meng, Finley, Wang, Chen, Ma, Ye, and Liu}}}
 \bibcite{kuhn1955}{{10}{1955}{{Kuhn}}{{}}}
@@ -131,29 +128,43 @@
 \newlabel{app:setup}{{B}{12}{Ensemble members}{appendix.B}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {A2}{\ignorespaces Ensemble members. ``Budget'' is the training budget; ``weight'' is the frozen probability-average weight. The blend renormalises by the sum of the weights ($1.15$), so the effective convex weights are $0.48 / 0.17 / 0.13 / 0.09 / 0.09 / 0.04$; only the ratios matter --- a per-row constant in the cost leaves an assignment optimal and leaves argmax unchanged, so the normalisation is immaterial to every decoder in this paper.}}{12}{table.A2}\protected@file@percent }
 \newlabel{tab:members}{{A2}{12}{Ensemble members. ``Budget'' is the training budget; ``weight'' is the frozen probability-average weight. The blend renormalises by the sum of the weights ($1.15$), so the effective convex weights are $0.48 / 0.17 / 0.13 / 0.09 / 0.09 / 0.04$; only the ratios matter --- a per-row constant in the cost leaves an assignment optimal and leaves argmax unchanged, so the normalisation is immaterial to every decoder in this paper}{table.A2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {C}Structural prior at the cell level}{12}{appendix.C}\protected@file@percent }
-\newlabel{app:cells}{{C}{12}{Structural prior at the cell level}{appendix.C}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Structural prior at the cell level}{13}{appendix.C}\protected@file@percent }
+\newlabel{app:cells}{{C}{13}{Structural prior at the cell level}{appendix.C}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {A3}{\ignorespaces Structure of the acquisition protocol. Top block: per-subject gesture quota (unit: instances per subject), derived from the training corpus; at inference only $N_s$ is needed. Bottom block: cell-level structure --- a ``triple'' is a (subject, gesture, posture) combination with at least one sequence.}}{13}{table.A3}\protected@file@percent }
 \newlabel{tab:quota}{{A3}{13}{Structure of the acquisition protocol. Top block: per-subject gesture quota (unit: instances per subject), derived from the training corpus; at inference only $N_s$ is needed. Bottom block: cell-level structure --- a ``triple'' is a (subject, gesture, posture) combination with at least one sequence}{table.A3}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {A1}{\ignorespaces Mean sequences per (gesture, posture) cell over subjects realising the pair. Blue: realised cells (mean 2.0); grey dash: pair never performed by any subject. Each gesture is performed in a fixed subset of the four postures, at exactly two repetitions each.}}{13}{figure.A1}\protected@file@percent }
 \newlabel{fig:cells}{{A1}{13}{Mean sequences per (gesture, posture) cell over subjects realising the pair. Blue: realised cells (mean 2.0); grey dash: pair never performed by any subject. Each gesture is performed in a fixed subset of the four postures, at exactly two repetitions each}{figure.A1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {D}Additional results}{14}{appendix.D}\protected@file@percent }
-\newlabel{app:extra}{{D}{14}{Additional results}{appendix.D}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {D.1}The posture classifier}{14}{subsection.D.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {D}Additional results}{13}{appendix.D}\protected@file@percent }
+\newlabel{app:extra}{{D}{13}{Additional results}{appendix.D}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.1}The posture classifier}{13}{subsection.D.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.2}Per-class effect}{13}{subsection.D.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {A4}{\ignorespaces Posture is carried by sensor-frame acceleration and attitude, not by world-frame gravity. Same folds, same LightGBM budget, same 7{,}947 sequences as Section~\ref {sec:posture}; only the feature group changes.}}{14}{table.A4}\protected@file@percent }
+\newlabel{tab:feat}{{A4}{14}{Posture is carried by sensor-frame acceleration and attitude, not by world-frame gravity. Same folds, same LightGBM budget, same 7{,}947 sequences as Section~\ref {sec:posture}; only the feature group changes}{table.A4}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {A2}{\ignorespaces Posture classifier: per-class recall (out-of-fold; $n$ = sequences per class). Overall accuracy 0.9284. Recall is above 0.90 in every class.}}{14}{figure.A2}\protected@file@percent }
 \newlabel{fig:oriacc}{{A2}{14}{Posture classifier: per-class recall (out-of-fold; $n$ = sequences per class). Overall accuracy 0.9284. Recall is above 0.90 in every class}{figure.A2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {D.2}Per-class effect}{14}{subsection.D.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {D.3}Test battery for the main comparison}{14}{subsection.D.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {A4}{\ignorespaces Significance and stability of the main result (OriOT, nested $\lambda $, vs. Quota-OT; identical fixed posterior, identical folds).}}{14}{table.A4}\protected@file@percent }
-\newlabel{tab:stats}{{A4}{14}{Significance and stability of the main result (OriOT, nested $\lambda $, vs. Quota-OT; identical fixed posterior, identical folds)}{table.A4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {D.4}Leave-one-member-out and rejected directions}{14}{subsection.D.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {D.5}Positioning against published methods}{14}{subsection.D.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {E}Robustness to a mis-specified slot multiset}{14}{appendix.E}\protected@file@percent }
-\newlabel{app:robust}{{E}{14}{Robustness to a mis-specified slot multiset}{appendix.E}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {A5}{\ignorespaces Auxiliary ablations under the same fixed-posterior protocol. Top block: leave-one-member-out under OriOT; $\Delta $ is relative to the full ensemble ($0.9416$, $\lambda =0.75$). The member set and weights are those of the fixed posterior shared by all decoders, so this block characterises the posterior, not the decoder. Bottom block: decoding directions tested and rejected, $\Delta $ relative to OriOT.}}{15}{table.A5}\protected@file@percent }
-\newlabel{tab:loo}{{A5}{15}{Auxiliary ablations under the same fixed-posterior protocol. Top block: leave-one-member-out under OriOT; $\Delta $ is relative to the full ensemble ($0.9416$, $\lambda =0.75$). The member set and weights are those of the fixed posterior shared by all decoders, so this block characterises the posterior, not the decoder. Bottom block: decoding directions tested and rejected, $\Delta $ relative to OriOT}{table.A5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {A6}{\ignorespaces Positioning. External references are listed above the rule, the three decoders of this work below it. The protocol column is essential: cross-validation and leaderboard scores are not interchangeable --- every row of the lower block is a local 5-fold grouped CV number on the same posterior. External numbers are transcribed from the public writeups and the official leaderboard (sources below the table).}}{15}{table.A6}\protected@file@percent }
-\newlabel{tab:published}{{A6}{15}{Positioning. External references are listed above the rule, the three decoders of this work below it. The protocol column is essential: cross-validation and leaderboard scores are not interchangeable --- every row of the lower block is a local 5-fold grouped CV number on the same posterior. External numbers are transcribed from the public writeups and the official leaderboard (sources below the table)}{table.A6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {A7}{\ignorespaces Sensitivity of Quota-OT to a mis-specified slot multiset. Top block: the quota vector is replaced by the stated alternative (argmax $= 0.8720$). Bottom block: the quota is randomly permuted across gestures for a fraction $\rho $ of subjects (mean $\pm $ s.d. over seeds).}}{15}{table.A7}\protected@file@percent }
-\newlabel{tab:robust}{{A7}{15}{Sensitivity of Quota-OT to a mis-specified slot multiset. Top block: the quota vector is replaced by the stated alternative (argmax $= 0.8720$). Bottom block: the quota is randomly permuted across gestures for a fraction $\rho $ of subjects (mean $\pm $ s.d. over seeds)}{table.A7}{}}
-\gdef \@abspage@last{16}
+\@writefile{lof}{\contentsline {figure}{\numberline {A3}{\ignorespaces Per-class F1 under identical out-of-fold posteriors, ordered by the OriOT $-$ Quota-OT difference; the eight BFRB classes (left) all improve, the ten non-target classes (right) are unchanged or marginally lower.}}{14}{figure.A3}\protected@file@percent }
+\newlabel{fig:perclass}{{A3}{14}{Per-class F1 under identical out-of-fold posteriors, ordered by the OriOT $-$ Quota-OT difference; the eight BFRB classes (left) all improve, the ten non-target classes (right) are unchanged or marginally lower}{figure.A3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.3}Feature-level fusion baselines}{15}{subsection.D.3}\protected@file@percent }
+\newlabel{app:featstack}{{D.3}{15}{Feature-level fusion baselines}{subsection.D.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A5}{\ignorespaces Feature-level fusion on the frozen posteriors. Within the stacking family --- which controls for the stack's own loss relative to the decoded posterior --- adding the posture posterior as an input is worth $+0.0014$.}}{15}{table.A5}\protected@file@percent }
+\newlabel{tab:featstack}{{A5}{15}{Feature-level fusion on the frozen posteriors. Within the stacking family --- which controls for the stack's own loss relative to the decoded posterior --- adding the posture posterior as an input is worth $+0.0014$}{table.A5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.4}Test battery for the main comparison}{15}{subsection.D.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {A6}{\ignorespaces Significance and stability of the main result (OriOT, nested $\lambda $, vs. Quota-OT; identical fixed posterior, identical folds).}}{15}{table.A6}\protected@file@percent }
+\newlabel{tab:stats}{{A6}{15}{Significance and stability of the main result (OriOT, nested $\lambda $, vs. Quota-OT; identical fixed posterior, identical folds)}{table.A6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.5}Leave-one-member-out and rejected directions}{15}{subsection.D.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {A7}{\ignorespaces Leave-one-member-out under the same fixed-posterior protocol; $\Delta $ is relative to the full ensemble ($0.9385$, $\lambda =0.5$). The member set and weights are those of the fixed posterior shared by all decoders, so this table characterises the posterior, not the decoder.}}{15}{table.A7}\protected@file@percent }
+\newlabel{tab:loo}{{A7}{15}{Leave-one-member-out under the same fixed-posterior protocol; $\Delta $ is relative to the full ensemble ($0.9385$, $\lambda =0.5$). The member set and weights are those of the fixed posterior shared by all decoders, so this table characterises the posterior, not the decoder}{table.A7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.6}Positioning against published methods}{15}{subsection.D.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {E}Robustness to a mis-specified slot multiset}{15}{appendix.E}\protected@file@percent }
+\newlabel{app:robust}{{E}{15}{Robustness to a mis-specified slot multiset}{appendix.E}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A8}{\ignorespaces Positioning. External references are listed above the rule, the three decoders of this work below it. The protocol column is essential: cross-validation and leaderboard scores are not interchangeable --- every row of the lower block is a local 5-fold grouped CV number on the same posterior. External numbers are transcribed from the public writeups and the official leaderboard (sources below the table).}}{16}{table.A8}\protected@file@percent }
+\newlabel{tab:published}{{A8}{16}{Positioning. External references are listed above the rule, the three decoders of this work below it. The protocol column is essential: cross-validation and leaderboard scores are not interchangeable --- every row of the lower block is a local 5-fold grouped CV number on the same posterior. External numbers are transcribed from the public writeups and the official leaderboard (sources below the table)}{table.A8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {A4}{\ignorespaces Sensitivity to orientation-prediction error. Horizontal axis: probability that a sequence's posture label is flipped to a random other posture. Blue: OriOT with soft fusion. Orange dashed: hard bucketing given the \emph  {oracle} posture (independent of the horizontal axis). Grey dotted: Quota-OT (posture-free baseline). Shaded band: the $7.16\%$ error rate achieved by the Section~\ref {sec:posture} classifier.}}{16}{figure.A4}\protected@file@percent }
+\newlabel{fig:orisens}{{A4}{16}{Sensitivity to orientation-prediction error. Horizontal axis: probability that a sequence's posture label is flipped to a random other posture. Blue: OriOT with soft fusion. Orange dashed: hard bucketing given the \emph {oracle} posture (independent of the horizontal axis). Grey dotted: Quota-OT (posture-free baseline). Shaded band: the $7.16\%$ error rate achieved by the Section~\ref {sec:posture} classifier}{figure.A4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {A9}{\ignorespaces Sensitivity of Quota-OT to a mis-specified slot multiset. Top block: the quota vector is replaced by the stated alternative (argmax $= 0.8701$). Bottom block: the quota is randomly permuted across gestures for a fraction $\rho $ of subjects (mean $\pm $ s.d. over seeds).}}{16}{table.A9}\protected@file@percent }
+\newlabel{tab:robust}{{A9}{16}{Sensitivity of Quota-OT to a mis-specified slot multiset. Top block: the quota vector is replaced by the stated alternative (argmax $= 0.8701$). Bottom block: the quota is randomly permuted across gestures for a fraction $\rho $ of subjects (mean $\pm $ s.d. over seeds)}{table.A9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {F}A rank-shift characterisation}{17}{appendix.F}\protected@file@percent }
+\newlabel{app:prop}{{F}{17}{A rank-shift characterisation}{appendix.F}{}}
+\@writefile{toc}{\contentsline {paragraph}{Proposition 1 (rank shift).}{17}{section*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Corollary 1 (where the crossover is).}{17}{section*.20}\protected@file@percent }
+\gdef \@abspage@last{17}

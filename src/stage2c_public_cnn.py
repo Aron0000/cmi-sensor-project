@@ -71,7 +71,7 @@ from torch.utils.data import Dataset, DataLoader
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path("E:/cmi-detect")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "cmi-detect-behavior-with-sensor-data"
 CACHE = ROOT / "outputs/stage1/train_cache.parquet"
 OUT = ROOT / "outputs/stage2c"
@@ -607,6 +607,17 @@ def main():
     fold_rows = []
 
     for fold, (tr, va) in enumerate(sgkf.split(np.arange(len(y)), strat, groups=groups)):
+        ffull = OUT / f"{args.tag}_oof_fold{fold}_full.npy"
+        fimu = OUT / f"{args.tag}_oof_fold{fold}_imu.npy"
+        fmet = OUT / f"{args.tag}_fold{fold}_meta.json"
+        if ffull.exists() and fimu.exists() and fmet.exists():
+            pf, pi = np.load(ffull), np.load(fimu)
+            if pf.shape != (len(va), K) or pi.shape != (len(va), K):
+                raise RuntimeError(f"cached fold {fold} has invalid shape: {pf.shape}, {pi.shape}")
+            oof_full[va], oof_imu[va] = pf, pi
+            fold_rows.append(json.load(open(fmet)))
+            print(f"[fold {fold}] cached -> H-F1={fold_rows[-1]['h_f1_full']:.4f} (skipped)")
+            continue
         tf = time.time()
         # ---- per-fold scaler (D1) ------------------------------------------
         all_tr = np.concatenate([seqs[i] for i in tr], axis=0).astype(np.float64)
@@ -706,6 +717,8 @@ def main():
                               best_epoch=best_ep,
                               h_f1_full=round(h_full, 4), h_f1_imu=round(h_imu, 4),
                               bin_f1_full=round(b_full, 4), macro9_full=round(m_full, 4)))
+        np.save(ffull, Pf); np.save(fimu, Pi)
+        json.dump(fold_rows[-1], open(fmet, "w"), indent=2)
         print(f"[fold {fold}] n={len(va)} best_H-F1={best_h:.4f} "
               f"| full H-F1={h_full:.4f} | IMU-only H-F1={h_imu:.4f} "
               f"({time.time()-tf:.0f}s)")

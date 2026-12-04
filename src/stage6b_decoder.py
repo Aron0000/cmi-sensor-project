@@ -28,7 +28,7 @@ import pandas as pd
 from scipy.optimize import linear_sum_assignment
 from sklearn.model_selection import StratifiedGroupKFold
 
-ROOT = Path("E:/cmi-detect")
+ROOT = Path(__file__).resolve().parents[1]
 S2C = ROOT / "outputs/stage2c"
 S2E = ROOT / "outputs/stage2e"
 S6 = ROOT / "outputs/stage6"

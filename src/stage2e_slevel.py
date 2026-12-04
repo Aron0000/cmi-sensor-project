@@ -20,6 +20,7 @@ No GPU, no CNN retraining. All numbers are produced by running this script.
 
 Run:  cd /e/cmi-detect && ./.venv/Scripts/python.exe stage2e_slevel.py
 """
+import argparse
 import json
 import time
 import warnings
@@ -34,7 +35,7 @@ from lightgbm import LGBMClassifier
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path("E:/cmi-detect")
+ROOT = Path(__file__).resolve().parents[1]
 S1 = ROOT / "outputs/stage1"
 S2 = ROOT / "outputs/stage2"
 S2C = ROOT / "outputs/stage2c"
@@ -189,6 +190,38 @@ def build_variants(idxk, classes, y, groups):
     return v0, v1
 
 
+def fit_gbt_slevel(v1, y, classes, splits):
+    """B4 member required by stage6h; skips unrelated blend/stack searches."""
+    eps = 0.05
+    weak_ids = np.array([classes.index(g) for g in WEAK])
+    oof = np.zeros((len(y), len(classes)))
+    for fold, (tr, va) in enumerate(splits):
+        fp = OUT / f"gbt_slevel_oof_fold{fold}.npy"
+        fm = OUT / f"gbt_slevel_fold{fold}_meta.json"
+        if fp.exists() and fm.exists():
+            p = np.load(fp)
+            if p.shape != (len(va), len(classes)):
+                raise RuntimeError(f"cached GBT fold {fold} has invalid shape {p.shape}")
+            oof[va] = p
+            print(f"[fold {fold}] cached GBT-S (skipped)")
+            continue
+        sw = np.ones(len(tr))
+        for c in range(len(classes)):
+            m = (y[tr] == c)
+            sw[m] = (1 - eps) * 1.8 * (1.8 if c in weak_ids else 1.0) + eps / (len(classes) - 1) * 2.0
+        model = LGBMClassifier(**LGB_BASE)
+        model.fit(v1.iloc[tr].values, y[tr], sample_weight=sw)
+        pr = model.predict_proba(v1.iloc[va].values)
+        full = np.zeros((len(va), len(classes)))
+        full[:, model.classes_.astype(int)] = pr
+        oof[va] = full
+        np.save(fp, full)
+        json.dump(dict(fold=fold, n_val=len(va), n_train=len(tr),
+                       n_estimators=LGB_BASE["n_estimators"]), open(fm, "w"), indent=2)
+        print(f"[fold {fold}] GBT-S trained ({len(tr)}/{len(va)})")
+    return oof
+
+
 # ---------------------------------------------------------------------------
 # CV
 # ---------------------------------------------------------------------------
@@ -219,6 +252,10 @@ def global_robust_scale(Xtr, Xva):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only-gbt-slevel", action="store_true",
+                    help="only rebuild the B4 posterior required by stage6h")
+    args = ap.parse_args()
     t0 = time.time()
     rows = []
     idxk, classes, y, groups = load_meta()
@@ -232,6 +269,16 @@ def main():
 
     v0, v1 = build_variants(idxk, classes, y, groups)
     print(f"[feat] V0={v0.shape}  V1={v1.shape}")
+
+    if args.only_gbt_slevel:
+        P = {}
+        P["b4"] = fit_gbt_slevel(v1, y, classes, splits)
+        report(hf1, y, P["b4"], rows, "GBT V1 + B2 + B4 label-smoothing eps=0.05")
+        np.save(OUT / "gbt_slevel_oof.npy", P["b4"])
+        json.dump({"classes": classes}, open(OUT / "classes.json", "w"), indent=2)
+        pd.DataFrame(rows).to_csv(OUT / "slevel_gbt_comparison.csv", index=False)
+        print(f"[done] GBT-S only ({time.time()-t0:.0f}s)")
+        return
 
     # ---------------- B1 / B5 : GBT variants ---------------------------
     P = {}
@@ -282,21 +329,7 @@ def main():
     P["b2"] = Pb2b
 
     # ---------------- B4 : label smoothing (soft target approx) ---------
-    eps = 0.05
-    Xb2 = best_feat
-    oof = np.zeros((len(y), K))
-    for tr, va in splits:
-        # soft targets: weight (1-eps) on the true class + eps/(K-1) spread
-        sw = np.ones(len(tr))
-        for c in range(K):
-            m = (y[tr] == c)
-            sw[m] = (1 - eps) * 1.8 * (1.8 if c in weak_ids else 1.0) + eps / (K - 1) * 2.0
-        p = LGBMClassifier(**LGB_BASE)
-        p.fit(Xb2.iloc[tr].values, y[tr], sample_weight=sw)
-        pr = p.predict_proba(Xb2.iloc[va].values)
-        full = np.zeros((len(va), K)); full[:, p.classes_.astype(int)] = pr
-        oof[va] = full
-    P["b4"] = oof
+    P["b4"] = fit_gbt_slevel(best_feat, y, classes, splits)
     report(hf1, y, P["b4"], rows, f"GBT V1 + B2 + B4 label-smoothing eps={eps}")
 
     np.save(OUT / "gbt_slevel_oof.npy", P["b4"])

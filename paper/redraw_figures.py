@@ -24,11 +24,11 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpat
 import numpy as np
 
-ROOT = Path("E:/cmi-detect")
+ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "paper" / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 DATA = json.load(open(ROOT / "figure_audit" / "bars_data.json", encoding="utf-8"))
-SVD = json.load(open(ROOT / "figure_audit" / "svg_data.json", encoding="utf-8"))
+RESULT = json.load(open(ROOT / "artifacts/stage6h/results/stage6h_freeze.json", encoding="utf-8"))
 
 # ---- Okabe-Ito palette (colour-blind safe; ICLR-friendly) ----------------
 C = dict(blue="#0072B2", orange="#E69F00", green="#009E73", verm="#D55E00",
@@ -180,7 +180,7 @@ def fig_overview():
 # =========================================================== Figure 2 =====
 def fig_perfold():
     print("[2] fig6_1_perfold")
-    s = SVD["per_fold_from_svg"]
+    s = RESULT["per_fold"]
     xs = np.arange(5)
     fig, a = plt.subplots(figsize=(6.2, 2.7))
     for nm, key, col, mk in [("argmax", "argmax", C["grey"], "o"),
@@ -202,7 +202,9 @@ def fig_perfold():
 # =========================================================== Figure 3 =====
 def fig_perclass():
     print("[3] fig6_5_perclass")
-    d = DATA["per_class"]
+    raw = RESULT["per_class"]
+    d = {key: [[i, raw[CLASSES[i]][key]] for i in range(len(CLASSES))]
+         for key in ["argmax", "quota_ot", "oriot"]}
     order = sorted(range(len(CLASSES)),
                    key=lambda i: -(d["oriot"][i][1] - d["quota_ot"][i][1]))
     names = [SHORT[CLASSES[i]] for i in order]
@@ -234,16 +236,18 @@ def fig_perclass():
 # =========================================================== Figure 4 =====
 def fig_orisens():
     print("[4] fig6_6_orisens")
-    s = SVD["sensitivity_from_svg"]
+    sens = RESULT["sensitivity"]
+    sx = np.array([float(k) for k in sens])
+    sy = np.array([sens[k] for k in sens])
     fig, a = plt.subplots(figsize=(6.2, 2.7))
-    a.plot(s["x"], s["y"], marker="o", color=C["blue"], lw=1.8, ms=6,
+    a.plot(sx, sy, marker="o", color=C["blue"], lw=1.8, ms=6,
            label="OriOT, soft fusion", zorder=4)
-    a.axhline(0.9436, color=C["orange"], ls="--", lw=1.4,
+    a.axhline(RESULT["info"]["hard_bucket_true"], color=C["orange"], ls="--", lw=1.4,
               label="hard bucket, oracle posture", zorder=3)
-    a.axhline(0.9079, color=C["grey"], ls=":", lw=1.4,
+    a.axhline(RESULT["headline"]["quota_ot"]["h_f1"], color=C["grey"], ls=":", lw=1.4,
               label="Quota-OT", zorder=3)
     a.axvspan(0, 0.0716, color=C["green"], alpha=0.10, zorder=1)
-    a.text(0.076, 0.9105, "achieved\nerror 7.16%", fontsize=7.6,
+    a.text(0.076, 0.905, "achieved\nerror 7.16%", fontsize=7.6,
            color=C["green"], va="bottom")
     a.set_xlabel("posture-label error rate")
     a.set_ylabel("Hierarchical F1")

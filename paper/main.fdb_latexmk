@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1795401099.63561 "main.aux" "main.bbl" "main" 1795401103.12899 0
+["bibtex main"] 1796336609.59477 "main.aux" "main.bbl" "main" 1796336808.05595 0
   "./iclr2026_conference.bst" 1792541834 26973 af983813ca1a1414954dbceae7baa2a1 ""
   "./refs.bib" 1795397882 8586 7fa2432f05c27691719b2633eddc2d36 ""
-  "main.aux" 1795401101 21985 98c73ceed451e6dcde825c21fc5d33ba "pdflatex"
+  "main.aux" 1796336806 22912 9565888be84d5c63937d55573a4ee21f "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1795401100.17763 "main.tex" "main.pdf" "main" 1795401103.13035 0
+["pdflatex"] 1796336805.64956 "main.tex" "main.pdf" "main" 1796336808.05754 0
   "e:/TexLive/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1792512501 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "e:/TexLive/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1792512765 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "e:/TexLive/texlive/2026/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm" 1792512304 1292 bd42be2f344128bff6d35d98474adfe3 ""
@@ -47,7 +47,6 @@
   "e:/TexLive/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1792511588 30251 6afa5cb1d0204815a708a080681d4674 ""
   "e:/TexLive/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1792511588 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
   "e:/TexLive/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb" 1792511588 37912 07513ec114ac737ab54cea0152f4424b ""
-  "e:/TexLive/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb" 1792511588 37166 8ab3487cbe3ab49ebce74c29ea2418db ""
   "e:/TexLive/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb" 1792511588 36281 c355509802a035cadc5f15869451dcee ""
   "e:/TexLive/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb" 1792511588 36094 798f80770b3b148ceedd006d487db67c ""
   "e:/TexLive/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1792511588 35752 024fb6c41858982481f6968b5fc26508 ""
@@ -129,17 +128,17 @@
   "e:/TexLive/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1792515295 3668328 e5bf365f10154f26897456e721d46ca4 ""
   "e:/TexLive/texlive/2026/texmf.cnf" 1792515167 713 e69b156964470283e0530f5060668171 ""
   "fancyhdr.sty" 1792541834 20521 e5d13d98d57bd53d4fed3aa61bd29c86 ""
-  "figures/fig4_1_overview.pdf" 1795015292 109742 ff1f01d6802de432a9237360e95c2c24 ""
+  "figures/fig4_1_overview.pdf" 1796336597 109742 8e878cb80c3319c9c4295b2e815533c6 ""
   "figures/fig4_3_cells.pdf" 1795011921 42304 79effbc5ff2e1cffff8849dc03ace6bf ""
-  "figures/fig6_1_perfold.pdf" 1795015293 33616 139c08aa91d53252f9387a324537f7a2 ""
-  "figures/fig6_5_perclass.pdf" 1795015294 40382 5ca031b95e80dd70ffe9be582a55eb67 ""
-  "figures/fig6_6_orisens.pdf" 1795015294 33378 5e4a2a835f2bc626e68907b72509d085 ""
+  "figures/fig6_1_perfold.pdf" 1796336598 33656 6702c8b0ca2c31d6ddf5e443fd5db585 ""
+  "figures/fig6_5_perclass.pdf" 1796336599 40394 61dd307b2a12352bedef77efe6bd79c9 ""
+  "figures/fig6_6_orisens.pdf" 1796336599 33397 3873a2461ad60971edf10af1a9cb7aa3 ""
   "figures/fig6_7_oriacc.pdf" 1795011921 34388 f8ae8a511f4ecb8fae4c41d5922108d8 ""
   "iclr2026_conference.sty" 1792541833 9025 a040392a6cfee8dc54aae17eb2635282 ""
-  "main.aux" 1795401101 21985 98c73ceed451e6dcde825c21fc5d33ba "pdflatex"
-  "main.bbl" 1795401100 8502 f4f183b5746ce408e98b586e4a15a9d7 "bibtex main"
-  "main.out" 1795401101 6865 e35958c64085853bced6e23b9e3f1d9a "pdflatex"
-  "main.tex" 1795401094 57154 575164c03dedd31e7641135abee90996 ""
+  "main.aux" 1796336806 22912 9565888be84d5c63937d55573a4ee21f "pdflatex"
+  "main.bbl" 1796336610 8502 f4f183b5746ce408e98b586e4a15a9d7 "bibtex main"
+  "main.out" 1796336806 7080 74dd44e1b07f68a4dc8241fcf3603ada "pdflatex"
+  "main.tex" 1796336795 60987 a0b89d6b7ef6a8a394dcfb244818aec9 ""
   "natbib.sty" 1792541834 45154 40088ce024445d7ee2bca59e704cdd01 ""
   (generated)
   "main.aux"

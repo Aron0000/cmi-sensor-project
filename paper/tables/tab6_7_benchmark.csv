@@ -2,4 +2,4 @@ Reference,H-F1,Evaluation protocol,Comparability
 "Public single model, OOF (best of 4 configs)",0.8813,OOF CV,same protocol
 "TheoViel (3rd place), full-modality",0.897,CV,same protocol
 Competition winner,0.886193,Private LB,NOT comparable
-Proposed,0.9079150534784216,5-fold grouped CV,—
+OriOT (this work),0.938527,5-fold grouped CV,—

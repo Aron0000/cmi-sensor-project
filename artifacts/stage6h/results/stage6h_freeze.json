@@ -1,0 +1,332 @@
+{
+  "frozen_weights": {
+    "cnn_hier": 0.55,
+    "m43": 0.2,
+    "gbt_s": 0.15,
+    "m44": 0.1,
+    "tf42": 0.1,
+    "m42": 0.05
+  },
+  "nested_lambda_picks": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+  ],
+  "headline": {
+    "argmax": {
+      "h_f1": 0.870096,
+      "acc": 0.7912,
+      "binary": 0.9938,
+      "macro9": 0.7464,
+      "bfrb8": 0.716
+    },
+    "quota_ot": {
+      "h_f1": 0.902119,
+      "acc": 0.8486,
+      "binary": 0.9972,
+      "macro9": 0.807,
+      "bfrb8": 0.7835
+    },
+    "oriot": {
+      "h_f1": 0.938527,
+      "binary": 0.997,
+      "macro9": 0.8801,
+      "bfrb8": 0.8657,
+      "acc": 0.9003
+    }
+  },
+  "delta": {
+    "h_f1": 0.036408
+  },
+  "per_fold": {
+    "argmax": [
+      0.897535,
+      0.861644,
+      0.85351,
+      0.879266,
+      0.857289
+    ],
+    "quota_ot": [
+      0.930506,
+      0.892172,
+      0.884431,
+      0.909428,
+      0.893515
+    ],
+    "oriot": [
+      0.952129,
+      0.922488,
+      0.93363,
+      0.947098,
+      0.937034
+    ]
+  },
+  "sd": {
+    "quota_ot": 0.018337,
+    "oriot": 0.01164
+  },
+  "paired_t": {
+    "t": 7.5105,
+    "p": 0.0016819244743019352
+  },
+  "wilcoxon": {
+    "W": 0.0,
+    "p": 0.0625
+  },
+  "folds_improved": 5,
+  "bootstrap": {
+    "B": 4000,
+    "quota_ot_ci": [
+      0.8893,
+      0.9141
+    ],
+    "oriot_ci": [
+      0.9259,
+      0.95
+    ],
+    "delta_mean": 0.0364,
+    "delta_ci": [
+      0.0307,
+      0.042
+    ],
+    "p_delta_le_0": 0.0
+  },
+  "info": {
+    "lambda0_structure_only": 0.902122,
+    "oracle_posture": 0.944467,
+    "hard_bucket_true": 0.942797,
+    "hard_bucket_pred": 0.909112
+  },
+  "sensitivity": {
+    "0.0": 0.944467,
+    "0.02": 0.933834,
+    "0.05": 0.916307,
+    "0.1": 0.896877,
+    "0.15": 0.88262,
+    "0.2": 0.870623
+  },
+  "lambda_surface": {
+    "0.25": 0.934073,
+    "0.5": 0.938527,
+    "0.75": 0.937755,
+    "1.0": 0.937072,
+    "1.5": 0.933864,
+    "2.0": 0.93214
+  },
+  "weight_refit": {
+    "frozen_inplace": 0.938527,
+    "tuned_inplace": 0.939092,
+    "delta": 0.000564,
+    "tuned_weights": {
+      "cnn_hier": 0.5,
+      "m43": 0.2,
+      "gbt_s": 0.15,
+      "m44": 0.1,
+      "tf42": 0.1,
+      "m42": 0.0
+    }
+  },
+  "leave_one_member_out": {
+    "full": 0.938527,
+    "cnn_hier": 0.931759,
+    "m43": 0.936627,
+    "m44": 0.938676,
+    "m42": 0.938438,
+    "tf42": 0.936241,
+    "gbt_s": 0.933509
+  },
+  "quota_robustness": {
+    "exact": 0.902119,
+    "oracle_subject_counts": 0.902891,
+    "uniform": 0.781476,
+    "swap_8_6": 0.845522,
+    "corrupted_quota": {
+      "0.1": [
+        0.88813,
+        0.004415
+      ],
+      "0.25": [
+        0.864616,
+        0.008791
+      ],
+      "0.5": [
+        0.825009,
+        0.008443
+      ],
+      "0.75": [
+        0.787731,
+        0.012043
+      ],
+      "1.0": [
+        0.742194,
+        0.006169
+      ]
+    },
+    "placebo_permutation": [
+      0.721734,
+      0.064996,
+      0.593838,
+      0.824441
+    ]
+  },
+  "per_class": {
+    "Above ear - pull hair": {
+      "argmax": 0.8202,
+      "quota_ot": 0.8732,
+      "oriot": 0.9303,
+      "n": 622
+    },
+    "Cheek - pinch skin": {
+      "argmax": 0.6762,
+      "quota_ot": 0.7363,
+      "oriot": 0.8418,
+      "n": 621
+    },
+    "Drink from bottle/cup": {
+      "argmax": 0.9872,
+      "quota_ot": 0.9968,
+      "oriot": 0.9968,
+      "n": 157
+    },
+    "Eyebrow - pull hair": {
+      "argmax": 0.5627,
+      "quota_ot": 0.6752,
+      "oriot": 0.7881,
+      "n": 622
+    },
+    "Eyelash - pull hair": {
+      "argmax": 0.606,
+      "quota_ot": 0.7127,
+      "oriot": 0.8077,
+      "n": 624
+    },
+    "Feel around in tray and pull out an object": {
+      "argmax": 0.9118,
+      "quota_ot": 0.9904,
+      "oriot": 0.9904,
+      "n": 157
+    },
+    "Forehead - pull hairline": {
+      "argmax": 0.7886,
+      "quota_ot": 0.8429,
+      "oriot": 0.9087,
+      "n": 624
+    },
+    "Forehead - scratch": {
+      "argmax": 0.8558,
+      "quota_ot": 0.8958,
+      "oriot": 0.9471,
+      "n": 624
+    },
+    "Glasses on/off": {
+      "argmax": 0.9937,
+      "quota_ot": 0.9968,
+      "oriot": 0.9968,
+      "n": 157
+    },
+    "Neck - pinch skin": {
+      "argmax": 0.6808,
+      "quota_ot": 0.7432,
+      "oriot": 0.8413,
+      "n": 624
+    },
+    "Neck - scratch": {
+      "argmax": 0.738,
+      "quota_ot": 0.7888,
+      "oriot": 0.8606,
+      "n": 624
+    },
+    "Pinch knee/leg skin": {
+      "argmax": 0.7278,
+      "quota_ot": 0.8498,
+      "oriot": 0.8498,
+      "n": 157
+    },
+    "Pull air toward your face": {
+      "argmax": 0.9759,
+      "quota_ot": 0.9925,
+      "oriot": 0.9925,
+      "n": 465
+    },
+    "Scratch knee/leg skin": {
+      "argmax": 0.6316,
+      "quota_ot": 0.7668,
+      "oriot": 0.7732,
+      "n": 157
+    },
+    "Text on phone": {
+      "argmax": 0.9703,
+      "quota_ot": 0.9856,
+      "oriot": 0.9904,
+      "n": 624
+    },
+    "Wave hello": {
+      "argmax": 0.9552,
+      "quota_ot": 0.9829,
+      "oriot": 0.9839,
+      "n": 466
+    },
+    "Write name in air": {
+      "argmax": 0.9285,
+      "quota_ot": 0.9796,
+      "oriot": 0.9752,
+      "n": 465
+    },
+    "Write name on leg": {
+      "argmax": 0.6852,
+      "quota_ot": 0.7987,
+      "oriot": 0.7935,
+      "n": 157
+    }
+  },
+  "count_L1": {
+    "argmax": 25.6456,
+    "quota_ot": 0.4051,
+    "oriot": 0.3797
+  },
+  "runtime": {
+    "decode_ms": 56.4,
+    "us_per_sequence": 7.1
+  },
+  "provenance": {
+    "source": "training_outputs",
+    "n_sequences": 7947,
+    "n_subjects": 79,
+    "classes": [
+      "Above ear - pull hair",
+      "Cheek - pinch skin",
+      "Drink from bottle/cup",
+      "Eyebrow - pull hair",
+      "Eyelash - pull hair",
+      "Feel around in tray and pull out an object",
+      "Forehead - pull hairline",
+      "Forehead - scratch",
+      "Glasses on/off",
+      "Neck - pinch skin",
+      "Neck - scratch",
+      "Pinch knee/leg skin",
+      "Pull air toward your face",
+      "Scratch knee/leg skin",
+      "Text on phone",
+      "Wave hello",
+      "Write name in air",
+      "Write name on leg"
+    ],
+    "members": [
+      "cnn_hier",
+      "m43",
+      "m44",
+      "m42",
+      "tf42",
+      "gbt_s"
+    ],
+    "historical_reference": {
+      "argmax": 0.872,
+      "quota_ot": 0.9079,
+      "oriot": 0.9416
+    },
+    "note": "Historical reference is not an acceptance target. This file records the metrics of the inputs actually loaded."
+  }
+}
