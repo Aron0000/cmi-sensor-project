@@ -6,6 +6,8 @@ cmi-detect-behavior-with-sensor-data/train_demographics.csv
 
 # ---- Python ----
 .venv/
+.workbuddy/
+.workbuddy-ai/
 __pycache__/
 *.pyc
 *.pyo
